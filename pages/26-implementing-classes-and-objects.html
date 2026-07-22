@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>2.6 实现类与对象 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第2章：用数据构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/21-introduction.html">2.1 引言</a></h3>
+				<li><a href="../pages/21-introduction.html#native-data-types">2.1.1 原生数据类型</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/22-data-abstraction.html">2.2 数据抽象</a></h3>
+				<li><a href="../pages/22-data-abstraction.html#example-rational-numbers">2.2.1 示例：有理数</a>
+				<li><a href="../pages/22-data-abstraction.html#pairs">2.2.2 序对</a>
+				<li><a href="../pages/22-data-abstraction.html#abstraction-barriers">2.2.3 抽象屏障</a>
+				<li><a href="../pages/22-data-abstraction.html#the-properties-of-data">2.2.4 数据的性质</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/23-sequences.html">2.3 序列</a></h3>
+				<li><a href="../pages/23-sequences.html#lists">2.3.1 列表</a>
+				<li><a href="../pages/23-sequences.html#sequence-iteration">2.3.2 序列迭代</a>
+				<li><a href="../pages/23-sequences.html#sequence-processing">2.3.3 序列处理</a>
+				<li><a href="../pages/23-sequences.html#sequence-abstraction">2.3.4 序列抽象</a>
+				<li><a href="../pages/23-sequences.html#strings">2.3.5 字符串</a>
+				<li><a href="../pages/23-sequences.html#trees">2.3.6 树</a>
+				<li><a href="../pages/23-sequences.html#linked-lists">2.3.7 链表</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/24-mutable-data.html">2.4 可变数据</a></h3>
+				<li><a href="../pages/24-mutable-data.html#the-object-metaphor">2.4.1 对象隐喻</a>
+				<li><a href="../pages/24-mutable-data.html#sequence-objects">2.4.2 序列对象</a>
+				<li><a href="../pages/24-mutable-data.html#dictionaries">2.4.3 字典</a>
+				<li><a href="../pages/24-mutable-data.html#local-state">2.4.4 局部状态</a>
+				<li><a href="../pages/24-mutable-data.html#the-benefits-of-non-local-assignment">2.4.5 非局部赋值的益处</a>
+				<li><a href="../pages/24-mutable-data.html#the-cost-of-non-local-assignment">2.4.6 非局部赋值的代价</a>
+				<li><a href="../pages/24-mutable-data.html#implementing-lists-and-dictionaries">2.4.7 实现列表与字典</a>
+				<li><a href="../pages/24-mutable-data.html#dispatch-dictionaries">2.4.8 调度字典</a>
+				<li><a href="../pages/24-mutable-data.html#propagating-constraints">2.4.9 约束传播</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/25-object-oriented-programming.html">2.5 面向对象编程</a></h3>
+				<li><a href="../pages/25-object-oriented-programming.html#objects-and-classes">2.5.1 对象与类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#defining-classes">2.5.2 定义类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#message-passing-and-dot-expressions">2.5.3 消息传递与点表达式</a>
+				<li><a href="../pages/25-object-oriented-programming.html#class-attributes">2.5.4 类属性</a>
+				<li><a href="../pages/25-object-oriented-programming.html#inheritance">2.5.5 继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#using-inheritance">2.5.6 使用继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#multiple-inheritance">2.5.7 多重继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#the-role-of-objects">2.5.8 对象的作用</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/26-implementing-classes-and-objects.html" class="active">2.6 实现类与对象</a></h3>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#instances">2.6.1 实例</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#classes">2.6.2 类</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#using-implemented-objects">2.6.3 使用已实现的对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/27-object-abstraction.html">2.7 对象抽象</a></h3>
+				<li><a href="../pages/27-object-abstraction.html#string-conversion">2.7.1 字符串转换</a>
+				<li><a href="../pages/27-object-abstraction.html#special-methods">2.7.2 特殊方法</a>
+				<li><a href="../pages/27-object-abstraction.html#multiple-representations">2.7.3 多重表示</a>
+				<li><a href="../pages/27-object-abstraction.html#generic-functions">2.7.4 泛用函数</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/28-efficiency.html">2.8 效率</a></h3>
+				<li><a href="../pages/28-efficiency.html#measuring-efficiency">2.8.1 度量效率</a>
+				<li><a href="../pages/28-efficiency.html#memoization">2.8.2 记忆化</a>
+				<li><a href="../pages/28-efficiency.html#orders-of-growth">2.8.3 增长阶</a>
+				<li><a href="../pages/28-efficiency.html#example-exponentiation">2.8.4 示例：幂运算</a>
+				<li><a href="../pages/28-efficiency.html#growth-categories">2.8.5 增长类别</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/29-recursive-objects.html">2.9 递归对象</a></h3>
+				<li><a href="../pages/29-recursive-objects.html#linked-list-class">2.9.1 链表类</a>
+				<li><a href="../pages/29-recursive-objects.html#tree-class">2.9.2 树类</a>
+				<li><a href="../pages/29-recursive-objects.html#sets">2.9.3 集合</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="implementing-classes-and-objects">
+<h2>2.6&nbsp;&nbsp;&nbsp;&nbsp;实现类与对象</h2>
+<p>在面向对象编程范式中工作时，我们用对象隐喻来指导程序的组织。关于如何表示和操纵数据的大多数逻辑，都表达在类声明之中。在本节中我们会看到，类和对象本身可以只用函数和字典来表示。以这种方式实现一个对象系统，是为了说明：使用对象隐喻并不需要一门特殊的编程语言。即使在没有内置对象系统的编程语言中，程序也可以是面向对象的。</p>
+<p>为了实现对象，我们将放弃点号记法（它确实需要语言的内置支持），改为创建调度字典，使其行为与内置对象系统的元素非常相似。我们已经见过如何通过调度字典实现消息传递行为。要完整实现一个对象系统，我们需要在实例、类和基类之间传递消息，而这三者都是包含属性的字典。</p>
+<p>我们不会实现 Python 对象系统的全部内容（其中包含本书尚未涉及的特性，如元类和静态方法）。我们把重点放在没有多重继承、也没有内省行为（如返回实例所属的类）的用户定义类上。我们的实现无意严格遵循 Python 类型系统的精确规范，而是为了实现支撑对象隐喻的核心功能。</p>
+<div class="section" id="instances">
+<h3>2.6.1&nbsp;&nbsp;&nbsp;&nbsp;实例</h3>
+<p>我们从实例开始。实例拥有具名属性，比如账户的余额，这些属性可以被设置和读取。我们用一个调度字典来实现实例，它响应“获取”和“设置”属性值的消息。属性本身存储在一个名为 <tt class="docutils literal">attributes</tt> 的局部字典中。</p>
+<p>正如本章前文所述，字典本身就是抽象数据类型。我们用列表实现过字典，用对子实现过列表，又用函数实现过对子。在用字典实现对象系统时请记住：我们同样完全可以只用函数来实现对象。</p>
+<p>开始实现时，我们先假定已经有了一个类的实现，它能查找任何不属于实例的名字。我们把一个类作为参数 <tt class="docutils literal">cls</tt> 传入 <tt class="docutils literal">make_instance</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">make_instance</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a new object instance, which is a dispatch dictionary."""</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">attributes</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">attributes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">value</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="n">name</span><span class="p">)</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">bind_method</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">instance</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">set_value</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">attributes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+<span class="gp">    </span>    <span class="n">attributes</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">    </span>    <span class="n">instance</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'get'</span><span class="p">:</span> <span class="n">get_value</span><span class="p">,</span> <span class="s1">'set'</span><span class="p">:</span> <span class="n">set_value</span><span class="p">}</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">instance</span>
+</pre></div>
+
+<p><tt class="docutils literal">instance</tt> 是一个响应 <tt class="docutils literal">get</tt> 和 <tt class="docutils literal">set</tt> 消息的调度字典。<tt class="docutils literal">set</tt> 消息对应于 Python 对象系统中的属性赋值：所有被赋值的属性都直接存储在对象的局部属性字典中。在 <tt class="docutils literal">get</tt> 中，如果 <tt class="docutils literal">name</tt> 没有出现在局部的 <tt class="docutils literal">attributes</tt> 字典里，就去类中查找。如果 <tt class="docutils literal">cls</tt> 返回的 <tt class="docutils literal">value</tt> 是函数，就必须把它绑定到实例。</p>
+<p><strong>绑定方法值。</strong><tt class="docutils literal">make_instance</tt> 中的 <tt class="docutils literal">get_value</tt> 函数用 <tt class="docutils literal">get</tt> 在类中查找具名属性，然后调用 <tt class="docutils literal">bind_method</tt>。绑定方法只适用于函数值，它通过把实例插入为第一个参数，从函数值创建出一个绑定方法值：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">bind_method</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">instance</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a bound method if value is callable, or value otherwise."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">callable</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">def</span> <span class="nf">method</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">value</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">method</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">value</span>
+</pre></div>
+
+<p>当方法被调用时，根据这个定义，第一个参数 <tt class="docutils literal">self</tt> 将绑定到 <tt class="docutils literal">instance</tt> 的值。</p>
+</div>
+<div class="section" id="classes">
+<h3>2.6.2&nbsp;&nbsp;&nbsp;&nbsp;类</h3>
+<p>类也是对象——无论是在 Python 的对象系统中，还是在我们这里实现的系统中。为了简单起见，我们说类本身没有类。（在 Python 中，类确实有类；几乎所有的类共享同一个类，名为 <tt class="docutils literal">type</tt>。）类可以响应 <tt class="docutils literal">get</tt> 和 <tt class="docutils literal">set</tt> 消息，以及 <tt class="docutils literal">new</tt> 消息：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">make_class</span><span class="p">(</span><span class="n">attributes</span><span class="p">,</span> <span class="n">base_class</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a new class, which is a dispatch dictionary."""</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">attributes</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">attributes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+<span class="gp">    </span>        <span class="k">elif</span> <span class="n">base_class</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">base_class</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="n">name</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">set_value</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">attributes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">new</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">init_instance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="bp">cls</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'get'</span><span class="p">:</span> <span class="n">get_value</span><span class="p">,</span> <span class="s1">'set'</span><span class="p">:</span> <span class="n">set_value</span><span class="p">,</span> <span class="s1">'new'</span><span class="p">:</span> <span class="n">new</span><span class="p">}</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="bp">cls</span>
+</pre></div>
+
+<p>与实例不同，类的 <tt class="docutils literal">get</tt> 函数在找不到属性时不会去查询它的类，而是查询它的 <tt class="docutils literal">base_class</tt>。类不需要方法绑定。</p>
+<p><strong>初始化。</strong><tt class="docutils literal">make_class</tt> 中的 <tt class="docutils literal">new</tt> 函数调用 <tt class="docutils literal">init_instance</tt>，后者先创建一个新实例，然后调用名为 <tt class="docutils literal">__init__</tt> 的方法。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">init_instance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a new object with type cls, initialized with args."""</span>
+<span class="gp">    </span>    <span class="n">instance</span> <span class="o">=</span> <span class="n">make_instance</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">init</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'__init__'</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">init</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">init</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">instance</span>
+</pre></div>
+
+<p>这最后一个函数补全了我们的对象系统。现在，实例在 <tt class="docutils literal">set</tt> 时修改局部，在 <tt class="docutils literal">get</tt> 时回退到它的类。实例在类中查到名字之后，会把自身绑定到函数值上，从而创建方法。最后，类可以创建 <tt class="docutils literal">new</tt>（新）实例，并在实例创建之后立即应用它们的 <tt class="docutils literal">__init__</tt> 构造函数。</p>
+<p>在这个对象系统中，用户唯一应该调用的函数是 <tt class="docutils literal">make_class</tt>。其余所有功能都通过消息传递实现。类似地，Python 的对象系统通过 <tt class="docutils literal">class</tt> 语句启动，其余所有功能都通过点表达式和对类的调用来实现。</p>
+</div>
+<div class="section" id="using-implemented-objects">
+<h3>2.6.3&nbsp;&nbsp;&nbsp;&nbsp;使用我们实现的对象</h3>
+<p>现在我们回头使用上一节的银行账户例子。用我们实现的对象系统，我们将创建一个 <tt class="docutils literal">Account</tt> 类、一个 <tt class="docutils literal">CheckingAccount</tt> 子类，以及各自的一个实例。</p>
+<p><tt class="docutils literal">Account</tt> 类通过 <tt class="docutils literal">make_account_class</tt> 函数创建，它的结构与 Python 中的 <tt class="docutils literal">class</tt> 语句相似，但最后以调用 <tt class="docutils literal">make_class</tt> 收尾。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">make_account_class</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="sd">"""Return the Account class, which has deposit and withdraw methods."""</span>
+<span class="gp">    </span>    <span class="n">interest</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="p">[</span><span class="s1">'set'</span><span class="p">](</span><span class="s1">'holder'</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="p">[</span><span class="s1">'set'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="sd">"""Increase the account balance by amount and return the new balance."""</span>
+<span class="gp">    </span>        <span class="n">new_balance</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">)</span> <span class="o">+</span> <span class="n">amount</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="p">[</span><span class="s1">'set'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="sd">"""Decrease the account balance by amount and return the new balance."""</span>
+<span class="gp">    </span>        <span class="n">balance</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">balance</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="s1">'Insufficient funds'</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="p">[</span><span class="s1">'set'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">,</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'balance'</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">make_class</span><span class="p">(</span><span class="nb">locals</span><span class="p">())</span>
+</pre></div>
+
+<p>最后对 <tt class="docutils literal">locals</tt> 的调用返回一个以字符串为键的字典，其中包含当前局部帧中的名字-值绑定。</p>
+<p>最后通过赋值把 <tt class="docutils literal">Account</tt> 类实例化。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Account</span> <span class="o">=</span> <span class="n">make_account_class</span><span class="p">()</span>
+</pre></div>
+
+<p>然后，通过 <tt class="docutils literal">new</tt> 消息创建一个账户实例，该消息要求为新账户提供一个名字。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">[</span><span class="s1">'new'</span><span class="p">](</span><span class="s1">'Kirk'</span><span class="p">)</span>
+</pre></div>
+
+<p>接着，向 <tt class="docutils literal">kirk_account</tt> 传递 <tt class="docutils literal">get</tt> 消息即可获取属性和方法。调用方法可以更新账户余额。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'holder'</span><span class="p">)</span>
+<span class="go">'Kirk'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'interest'</span><span class="p">)</span>
+<span class="go">0.02</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'deposit'</span><span class="p">)(</span><span class="mi">20</span><span class="p">)</span>
+<span class="go">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'withdraw'</span><span class="p">)(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">15</span>
+</pre></div>
+
+<p>与 Python 的对象系统一样，设置实例的属性不会改变其类中对应的属性。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="p">[</span><span class="s1">'set'</span><span class="p">](</span><span class="s1">'interest'</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Account</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'interest'</span><span class="p">)</span>
+<span class="go">0.02</span>
+</pre></div>
+
+<p><strong>继承。</strong>通过覆盖类属性的一个子集，我们可以创建子类 <tt class="docutils literal">CheckingAccount</tt>。在这里，我们修改 <tt class="docutils literal">withdraw</tt> 方法以收取费用，并降低利率。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">make_checking_account_class</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="sd">"""Return the CheckingAccount class, which imposes a $1 withdrawal fee."""</span>
+<span class="gp">    </span>    <span class="n">interest</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="gp">    </span>    <span class="n">withdraw_fee</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">fee</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'withdraw_fee'</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Account</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'withdraw'</span><span class="p">)(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span> <span class="o">+</span> <span class="n">fee</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">make_class</span><span class="p">(</span><span class="nb">locals</span><span class="p">(),</span> <span class="n">Account</span><span class="p">)</span>
+</pre></div>
+
+<p>在这个实现中，我们从子类的 <tt class="docutils literal">withdraw</tt> 函数中调用基类 <tt class="docutils literal">Account</tt> 的 <tt class="docutils literal">withdraw</tt> 函数，正如在 Python 内置对象系统中所做的那样。子类本身和实例的创建方式与之前相同。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">CheckingAccount</span> <span class="o">=</span> <span class="n">make_checking_account_class</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">jack_acct</span> <span class="o">=</span> <span class="n">CheckingAccount</span><span class="p">[</span><span class="s1">'new'</span><span class="p">](</span><span class="s1">'Spock'</span><span class="p">)</span>
+</pre></div>
+
+<p>存款的行为完全一样，构造函数也是如此。取款会通过特化的 <tt class="docutils literal">withdraw</tt> 方法收取 1 美元费用，而 <tt class="docutils literal">interest</tt> 取的是来自 <tt class="docutils literal">CheckingAccount</tt> 的新的更低值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">jack_acct</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'interest'</span><span class="p">)</span>
+<span class="go">0.01</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">jack_acct</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'deposit'</span><span class="p">)(</span><span class="mi">20</span><span class="p">)</span>
+<span class="go">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">jack_acct</span><span class="p">[</span><span class="s1">'get'</span><span class="p">](</span><span class="s1">'withdraw'</span><span class="p">)(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">14</span>
+</pre></div>
+
+<p>我们这个建立在字典之上的对象系统，在实现上与 Python 的内置对象系统相当相似。在 Python 中，任何用户定义类的实例都有一个特殊属性 <tt class="docutils literal">__dict__</tt>，它用一个字典存储该对象的局部实例属性，很像我们的 <tt class="docutils literal">attributes</tt> 字典。Python 的不同之处在于，它区分了某些与内置函数交互的特殊方法，以确保这些函数对许多不同类型的参数都能正确工作。作用于不同类型的函数正是下一节的主题。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/27-object-abstraction.html">
+  		2.7 对象抽象
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

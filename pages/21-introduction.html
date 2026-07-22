@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>2.1 引言 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第2章：用数据构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/21-introduction.html" class="active">2.1 引言</a></h3>
+				<li><a href="../pages/21-introduction.html#native-data-types">2.1.1 原生数据类型</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/22-data-abstraction.html">2.2 数据抽象</a></h3>
+				<li><a href="../pages/22-data-abstraction.html#example-rational-numbers">2.2.1 示例：有理数</a>
+				<li><a href="../pages/22-data-abstraction.html#pairs">2.2.2 序对</a>
+				<li><a href="../pages/22-data-abstraction.html#abstraction-barriers">2.2.3 抽象屏障</a>
+				<li><a href="../pages/22-data-abstraction.html#the-properties-of-data">2.2.4 数据的性质</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/23-sequences.html">2.3 序列</a></h3>
+				<li><a href="../pages/23-sequences.html#lists">2.3.1 列表</a>
+				<li><a href="../pages/23-sequences.html#sequence-iteration">2.3.2 序列迭代</a>
+				<li><a href="../pages/23-sequences.html#sequence-processing">2.3.3 序列处理</a>
+				<li><a href="../pages/23-sequences.html#sequence-abstraction">2.3.4 序列抽象</a>
+				<li><a href="../pages/23-sequences.html#strings">2.3.5 字符串</a>
+				<li><a href="../pages/23-sequences.html#trees">2.3.6 树</a>
+				<li><a href="../pages/23-sequences.html#linked-lists">2.3.7 链表</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/24-mutable-data.html">2.4 可变数据</a></h3>
+				<li><a href="../pages/24-mutable-data.html#the-object-metaphor">2.4.1 对象隐喻</a>
+				<li><a href="../pages/24-mutable-data.html#sequence-objects">2.4.2 序列对象</a>
+				<li><a href="../pages/24-mutable-data.html#dictionaries">2.4.3 字典</a>
+				<li><a href="../pages/24-mutable-data.html#local-state">2.4.4 局部状态</a>
+				<li><a href="../pages/24-mutable-data.html#the-benefits-of-non-local-assignment">2.4.5 非局部赋值的益处</a>
+				<li><a href="../pages/24-mutable-data.html#the-cost-of-non-local-assignment">2.4.6 非局部赋值的代价</a>
+				<li><a href="../pages/24-mutable-data.html#implementing-lists-and-dictionaries">2.4.7 实现列表与字典</a>
+				<li><a href="../pages/24-mutable-data.html#dispatch-dictionaries">2.4.8 调度字典</a>
+				<li><a href="../pages/24-mutable-data.html#propagating-constraints">2.4.9 约束传播</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/25-object-oriented-programming.html">2.5 面向对象编程</a></h3>
+				<li><a href="../pages/25-object-oriented-programming.html#objects-and-classes">2.5.1 对象与类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#defining-classes">2.5.2 定义类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#message-passing-and-dot-expressions">2.5.3 消息传递与点表达式</a>
+				<li><a href="../pages/25-object-oriented-programming.html#class-attributes">2.5.4 类属性</a>
+				<li><a href="../pages/25-object-oriented-programming.html#inheritance">2.5.5 继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#using-inheritance">2.5.6 使用继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#multiple-inheritance">2.5.7 多重继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#the-role-of-objects">2.5.8 对象的作用</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/26-implementing-classes-and-objects.html">2.6 实现类与对象</a></h3>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#instances">2.6.1 实例</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#classes">2.6.2 类</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#using-implemented-objects">2.6.3 使用已实现的对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/27-object-abstraction.html">2.7 对象抽象</a></h3>
+				<li><a href="../pages/27-object-abstraction.html#string-conversion">2.7.1 字符串转换</a>
+				<li><a href="../pages/27-object-abstraction.html#special-methods">2.7.2 特殊方法</a>
+				<li><a href="../pages/27-object-abstraction.html#multiple-representations">2.7.3 多重表示</a>
+				<li><a href="../pages/27-object-abstraction.html#generic-functions">2.7.4 泛用函数</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/28-efficiency.html">2.8 效率</a></h3>
+				<li><a href="../pages/28-efficiency.html#measuring-efficiency">2.8.1 度量效率</a>
+				<li><a href="../pages/28-efficiency.html#memoization">2.8.2 记忆化</a>
+				<li><a href="../pages/28-efficiency.html#orders-of-growth">2.8.3 增长阶</a>
+				<li><a href="../pages/28-efficiency.html#example-exponentiation">2.8.4 示例：幂运算</a>
+				<li><a href="../pages/28-efficiency.html#growth-categories">2.8.5 增长类别</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/29-recursive-objects.html">2.9 递归对象</a></h3>
+				<li><a href="../pages/29-recursive-objects.html#linked-list-class">2.9.1 链表类</a>
+				<li><a href="../pages/29-recursive-objects.html#tree-class">2.9.2 树类</a>
+				<li><a href="../pages/29-recursive-objects.html#sets">2.9.3 集合</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+	<h1>第 2 章：用数据构建抽象</h1>
+  <div class="section" id="introduction">
+<h2>2.1&nbsp;&nbsp;&nbsp;&nbsp;引言</h2>
+<p>第 1 章我们集中讨论了计算过程以及函数在程序设计中的作用。我们学习了如何使用基本数据（数字）和基本操作（算术），如何通过复合与控制构造复合函数，以及如何为过程命名来创建函数抽象。我们还看到，高阶函数让我们能够以通用的计算方法为单位进行操纵和推理，从而增强语言的表达能力。这些就是编程的精髓所在。</p>
+<p>本章聚焦于数据。我们将要研究的技术，能让我们表示和操纵来自许多不同领域的信息。由于互联网的爆炸式增长，海量的结构化信息在线免费开放给我们所有人，计算可以被应用到范围极广的各种问题上。有效运用内置的和用户自定义的数据类型，是数据处理应用的根基。</p>
+<div class="section" id="native-data-types">
+<h3>2.1.1&nbsp;&nbsp;&nbsp;&nbsp;原生数据类型</h3>
+<p>Python 中的每个值都有一个<em>类</em>（class），它决定了这个值是什么类型。共享同一个类的值也共享行为。例如，整数 <tt class="docutils literal">1</tt> 和 <tt class="docutils literal">2</tt> 都是 <tt class="docutils literal">int</tt> 类的实例。这两个值可以被同等对待：它们都可以取负，都可以与另一个整数相加。内置的 <tt class="docutils literal">type</tt> 函数让我们可以查看任何值的类。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">&lt;class 'int'&gt;</span>
+</pre></div>
+
+<p>到目前为止我们使用的值，都属于少数几种内置于 Python 语言中的<em>原生</em>数据类型。原生数据类型具有以下性质：</p>
+<ol class="arabic simple">
+<li>存在求值为原生类型值的表达式，称为<em>字面值</em>（literal）。</li>
+<li>存在操纵原生类型值的内置函数和运算符。</li>
+</ol>
+<p><tt class="docutils literal">int</tt> 类是用来表示整数的原生数据类型。整数字面值（相邻数符的序列）求值为 <tt class="docutils literal">int</tt> 值，数学运算符操纵这些值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">12</span> <span class="o">+</span> <span class="mi">3000000000000000000000000</span>
+<span class="go">3000000000000000000000012</span>
+</pre></div>
+
+<p>Python 包含三种原生数值类型：整数（<tt class="docutils literal">int</tt>）、实数（<tt class="docutils literal">float</tt>）和复数（<tt class="docutils literal">complex</tt>）。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="go">&lt;class 'float'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="mi">1</span><span class="n">j</span><span class="p">)</span>
+<span class="go">&lt;class 'complex'&gt;</span>
+</pre></div>
+
+<p><strong>浮点数。</strong><tt class="docutils literal">float</tt> 这个名字来自 Python 和许多其他编程语言表示实数的方式："浮点"表示法。数字表示的细节不是本书的话题，但 <tt class="docutils literal">int</tt> 和 <tt class="docutils literal">float</tt> 对象之间的一些高层差别是必须了解的。具体地说，<tt class="docutils literal">int</tt> 对象精确地表示整数，没有任何近似，也不限制大小。另一方面，<tt class="docutils literal">float</tt> 对象能表示范围很广的小数，但并非所有数字都能被精确表示，而且存在最小值和最大值。因此，<tt class="docutils literal">float</tt> 值应当被当作实数值的近似。这些近似只有有限的精度。对 <tt class="docutils literal">float</tt> 值进行组合运算可能产生近似误差；如果没有近似，下面两个表达式都会求值为 <tt class="docutils literal">7</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">7</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="go">7.0</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="go">6.999999999999999</span>
+</pre></div>
+
+<p>虽然上面组合的都是 <tt class="docutils literal">int</tt> 值，但一个 <tt class="docutils literal">int</tt> 除以另一个 <tt class="docutils literal">int</tt> 得到的是 <tt class="docutils literal">float</tt> 值：对两整数真实比值的一个截断的有限近似。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">&lt;class 'float'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span>
+<span class="go">0.3333333333333333</span>
+</pre></div>
+
+<p>这种近似带来的问题会在相等性测试中显现。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span> <span class="o">==</span> <span class="mf">0.333333333333333312345</span>  <span class="c1"># 当心浮点近似</span>
+<span class="go">True</span>
+</pre></div>
+
+<p><tt class="docutils literal">int</tt> 和 <tt class="docutils literal">float</tt> 类之间这些微妙的差异对编写程序影响深远，因此是程序员必须记住的细节。幸运的是，原生数据类型屈指可数，这限制了精通一门编程语言所需的记忆量。而且，这些细节在许多编程语言中是一致的，由 <a class="reference external" href="http://en.wikipedia.org/wiki/IEEE_floating_point">IEEE 754 浮点标准</a>等社区规范所保证。</p>
+<p><strong>非数值类型。</strong>值还可以表示许多其他类型的数据，比如声音、图像、位置、网址、网络连接等等。其中少数由原生数据类型表示，例如用 <tt class="docutils literal">bool</tt> 类表示 <tt class="docutils literal">True</tt> 和 <tt class="docutils literal">False</tt> 这两个值。其余大多数值的类型，必须由程序员运用本章将要展开的组合与抽象手段来定义。</p>
+<p>接下来的几节将介绍更多 Python 原生数据类型，重点讨论它们在创建有用的数据抽象时所扮演的角色。想了解更深细节的读者，可以阅读在线书籍《Dive Into Python 3》中关于<a class="reference external" href="http://getpython3.com/diveintopython3/native-datatypes.html">原生数据类型</a>的一章，它务实地概览了 Python 的全部原生数据类型及其操纵方法，包含大量使用示例和实用技巧。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/22-data-abstraction.html">
+  		2.2 数据抽象
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

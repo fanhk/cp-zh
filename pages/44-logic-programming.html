@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.4 逻辑编程 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html" class="active">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="logic-programming">
+<h2>4.4&nbsp;&nbsp;&nbsp;&nbsp;逻辑编程</h2>
+<p>在本节中，我们介绍一种专为本文设计的声明式查询语言 <tt class="docutils literal">logic</tt>。它基于 <a class="reference external" href="http://en.wikipedia.org/wiki/Prolog">Prolog</a> 以及 <a class="reference external" href="http://mitpress.mit.edu/sicp/full-text/book/book-Z-H-29.html#%_sec_4.4.1">《计算机程序的构造和解释》</a>中的声明式语言。数据记录表示为 Scheme 列表，查询表示为 Scheme 值。<a class="reference external" href="http://composingprograms.com/examples/logic/logic.py.html">logic</a> 解释器是一个完整的实现，依赖于上一章的 Scheme 项目。</p>
+<div class="section" id="facts-and-queries">
+<h3>4.4.1&nbsp;&nbsp;&nbsp;&nbsp;事实与查询</h3>
+<p>数据库存储表示系统事实的记录。查询解释器的目的是检索直接取自数据库记录的事实集合，以及使用逻辑推理从数据库中推导出新的事实。<tt class="docutils literal">logic</tt> 语言中的 <tt class="docutils literal">fact</tt> 语句由关键字 <tt class="docutils literal">fact</tt> 后面的一个或多个列表组成。一个简单的事实是单个列表。一位对美国总统感兴趣的养犬人可能会用 <tt class="docutils literal">logic</tt> 语言记录她收藏的小狗的谱系，如下所示：</p>
+<pre id="Coding-JS-parent-def">
+(fact (parent abraham barack))
+(fact (parent abraham clinton))
+(fact (parent delano herbert))
+(fact (parent fillmore abraham))
+(fact (parent fillmore delano))
+(fact (parent fillmore grover))
+(fact (parent eisenhower fillmore))
+</pre>
+<script>$c.prompt("Coding-JS-parent-def", [], "logic");</script>
+<p>每个事实不是像 Scheme 表达式那样的过程调用，而是一个被声明的<em>关系</em>（relation）。第一个事实声明了"小狗 Abraham 是 Barack 的父亲"。关系类型不需要提前定义。关系不是被调用的，而是与查询进行匹配的。</p>
+<p>查询也由一个或多个列表组成，但以关键字 <tt class="docutils literal">query</tt> 开头。查询可以包含变量，变量是以问号开头的符号。变量由查询解释器与事实进行匹配：</p>
+<pre id="Coding-JS-parent-eg">
+(query (parent abraham ?child))
+</pre>
+<script>$c.prompt("Coding-JS-parent-eg", ["Coding-JS-parent-def"], "logic");</script>
+<p>查询解释器用 <tt class="docutils literal">Success!</tt> 响应，表示该查询匹配到了某个事实。后面的几行展示变量 <tt class="docutils literal"><span class="pre">?child</span></tt> 的替换，它们使查询与数据库中的事实相匹配。</p>
+<p><strong>复合事实。</strong>事实也可以包含变量以及多个子表达式。多表达式事实以一个结论开头，后面跟着若干假设。要使结论为真，所有假设都必须被满足：</p>
+<pre id="Coding-JS-fact-syntax">
+(fact &lt;conclusion&gt; &lt;hypothesis0&gt; &lt;hypothesis1&gt; ... &lt;hypothesisN&gt;)
+</pre>
+<script>$c.no_output_frozen_prompt("Coding-JS-fact-syntax", [], "logic");</script>
+<p>例如，关于孩子的关系可以基于数据库中已有的关于父母的事实来声明：</p>
+<pre id="Coding-JS-child-def">
+(fact (child ?c ?p) (parent ?p ?c))
+</pre>
+<script>$c.prompt("Coding-JS-child-def", [], "logic");</script>
+<p>上面的事实可以读作："只要 <tt class="docutils literal"><span class="pre">?p</span></tt> 是 <tt class="docutils literal"><span class="pre">?c</span></tt> 的父母，<tt class="docutils literal"><span class="pre">?c</span></tt> 就是 <tt class="docutils literal"><span class="pre">?p</span></tt> 的孩子。"查询现在可以引用这个事实：</p>
+<pre id="Coding-JS-child-eg-1">
+(query (child ?child fillmore))
+</pre>
+<script>$c.prompt("Coding-JS-child-eg-1", ["Coding-JS-child-def", "Coding-JS-parent-def"], "logic");</script>
+<p>上面的查询要求查询解释器把定义 <tt class="docutils literal">child</tt> 的事实与关于 <tt class="docutils literal">fillmore</tt> 的各个 parent 事实组合起来。语言的使用者不需要知道这些信息是如何组合的，只需要知道结果具有特定的形式。给定可用的事实，证明 <tt class="docutils literal">(child abraham fillmore)</tt> 为真是查询解释器的职责。</p>
+<p>查询不一定要包含变量；它可以只是验证一个事实：</p>
+<pre id="Coding-JS-child-eg-2">
+(query (child herbert delano))
+</pre>
+<script>$c.prompt("Coding-JS-child-eg-2", ["Coding-JS-child-def", "Coding-JS-parent-def"], "logic");</script>
+<p>不匹配任何事实的查询将返回失败：</p>
+<pre id="Coding-JS-child-eg-3">
+(query (child eisenhower ?parent))
+</pre>
+<script>$c.prompt("Coding-JS-child-eg-3", ["Coding-JS-child-def", "Coding-JS-parent-def"], "logic");</script>
+<p><strong>否定。</strong>我们可以使用特殊关键字 <tt class="docutils literal">not</tt> 来检查某个查询是否不匹配任何事实：</p>
+<pre id="Coding-JS-negation-syntax">
+(query (not &lt;relation&gt;))
+</pre>
+<script>$c.no_output_frozen_prompt("Coding-JS-negation-syntax", [], "logic");</script>
+<p>如果 <tt class="docutils literal">&lt;relation&gt;</tt> 失败，这个查询就成功；如果 <tt class="docutils literal">&lt;relation&gt;</tt> 成功，它就失败。这一思想被称为<em>以失败为否定</em>（negation as failure）。</p>
+<pre id="Coding-JS-negation-eg">
+(query (not (parent abraham clinton)))
+</pre>
+<script>$c.prompt("Coding-JS-negation-eg", ["Coding-JS-parent-def"], "logic");</script>
+<pre id="Coding-JS-negation-eg2">
+(query (not (parent abraham barack)))
+</pre>
+<script>$c.prompt("Coding-JS-negation-eg2", ["Coding-JS-parent-def"], "logic");</script>
+<p>有时，以失败为否定可能与人们对否定工作方式的直觉相悖。想一想下面这个查询的结果：</p>
+<pre id="Coding-JS-negation-syntax">
+(query (not (parent abraham ?who)))
+</pre>
+<script>$c.prompt("Coding-JS-negation-syntax", ["Coding-JS-parent-def"], "logic");</script>
+<p>为什么这个查询会失败？肯定有许多可以绑定到 <tt class="docutils literal"><span class="pre">?who</span></tt> 的符号使这个关系成立。然而，否定的步骤表明，我们首先检查关系 <tt class="docutils literal">(parent abraham <span class="pre">?who)</span></tt>。这个关系是成功的，因为 <tt class="docutils literal"><span class="pre">?who</span></tt> 可以绑定到 <tt class="docutils literal">barack</tt> 或 <tt class="docutils literal">clinton</tt>。由于这个关系成功，对它的否定必然失败。</p>
+</div>
+<div class="section" id="recursive-facts">
+<h3>4.4.2&nbsp;&nbsp;&nbsp;&nbsp;递归事实</h3>
+<p><tt class="docutils literal">logic</tt> 语言也允许递归事实。也就是说，一个事实的结论可以依赖于包含相同符号的假设。例如，祖先（ancestor）关系用两个事实定义。某个 <tt class="docutils literal"><span class="pre">?a</span></tt> 是 <tt class="docutils literal"><span class="pre">?y</span></tt> 的祖先，如果它是 <tt class="docutils literal"><span class="pre">?y</span></tt> 的父母，或者它是 <tt class="docutils literal"><span class="pre">?y</span></tt> 的某个祖先的父母：</p>
+<pre id="Coding-JS-ancestor-def">
+(fact (ancestor ?a ?y) (parent ?a ?y))
+(fact (ancestor ?a ?y) (parent ?a ?z) (ancestor ?z ?y))
+</pre>
+<script>$c.prompt("Coding-JS-ancestor-def", ["Coding-JS-parent-def"], "logic");</script>
+<p>然后，单个查询就可以列出 <tt class="docutils literal">herbert</tt> 的所有祖先：</p>
+<pre id="Coding-JS-ancestor-eg-1">
+(query (ancestor ?a herbert))
+</pre>
+<script>$c.prompt("Coding-JS-ancestor-eg-1", ["Coding-JS-ancestor-def"], "logic");</script>
+<p><strong>复合查询。</strong>查询可以有多个子表达式，此时所有子表达式都必须被同一组符号到变量的赋值同时满足。如果一个变量在查询中出现多次，那么它在每个上下文中必须取相同的值。下面的查询找出既是 <tt class="docutils literal">herbert</tt> 又是 <tt class="docutils literal">barack</tt> 的祖先：</p>
+<pre id="Coding-JS-ancestor-eg-2">
+(query (ancestor ?a barack) (ancestor ?a herbert))
+</pre>
+<script>$c.prompt("Coding-JS-ancestor-eg-2", ["Coding-JS-ancestor-def"], "logic");</script>
+<p>递归事实可能需要很长的推理链才能把查询匹配到数据库中的现有事实。例如，要证明事实 <tt class="docutils literal">(ancestor fillmore herbert)</tt>，我们必须依次证明以下每一个事实：</p>
+<pre class="literal-block">
+(parent delano herbert)       ; (1)，一个简单事实
+(ancestor delano herbert)     ; (2)，由 (1) 和第 1 个 ancestor 事实得到
+(parent fillmore delano)      ; (3)，一个简单事实
+(ancestor fillmore herbert)   ; (4)，由 (2)、(3) 和第 2 个 ancestor 事实得到
+</pre>
+<p>通过这种方式，单个事实可以隐含大量额外的事实，甚至是无穷多个，只要查询解释器能够发现它们。</p>
+<p><strong>层次化事实。</strong>到目前为止，每个事实和查询表达式都是符号的列表。此外，事实和查询列表还可以包含列表，这为表示层次化数据提供了一种方式。每只小狗的颜色可以和名字一起存储在一条额外的记录中：</p>
+<pre id="Coding-JS-dog-def">
+(fact (dog (name abraham) (color white)))
+(fact (dog (name barack) (color tan)))
+(fact (dog (name clinton) (color white)))
+(fact (dog (name delano) (color white)))
+(fact (dog (name eisenhower) (color tan)))
+(fact (dog (name fillmore) (color brown)))
+(fact (dog (name grover) (color tan)))
+(fact (dog (name herbert) (color brown)))
+</pre>
+<script>$c.prompt("Coding-JS-dog-def", [], "logic");</script>
+<p>查询可以表述层次化事实的完整结构，也可以让变量匹配整个列表：</p>
+<pre id="Coding-JS-dog-eg-1">
+(query (dog (name clinton) (color ?color)))
+</pre>
+<script>$c.prompt("Coding-JS-dog-eg-1", ["Coding-JS-dog-def"], "logic");</script>
+<pre id="Coding-JS-dog-eg-2">
+(query (dog (name clinton) ?info))
+</pre>
+<script>$c.prompt("Coding-JS-dog-eg-2", ["Coding-JS-dog-def"], "logic");</script>
+<p>数据库的大部分能力在于查询解释器能够在单个查询中把多种事实连接在一起。下面的查询找出所有满足"一个是另一个的祖先且它们颜色相同"的小狗对：</p>
+<pre id="Coding-JS-dog-ancestor-eg">
+(query (dog (name ?name) (color ?color))
+       (ancestor ?ancestor ?name)
+       (dog (name ?ancestor) (color ?color)))
+</pre>
+<script>$c.prompt("Coding-JS-dog-ancestor-eg", ["Coding-JS-dog-def", "Coding-JS-ancestor-def"], "logic");</script>
+<p>变量可以在层次化记录中引用列表，也可以使用点记法。跟在点后面的变量匹配事实中列表的其余部分。点列表既可以出现在事实中，也可以出现在查询中。下面的例子通过列出小狗的祖先链来构造它们的谱系。年幼的 <tt class="docutils literal">barack</tt> 出自一脉尊贵的总统小狗：</p>
+<pre id="Coding-JS-dog-pedigree-def">
+(fact (pedigree ?name) (dog (name ?name) . ?details))
+(fact (pedigree ?child ?parent . ?rest)
+      (parent ?parent ?child)
+      (pedigree ?parent . ?rest))
+</pre>
+<script>$c.prompt("Coding-JS-dog-pedigree-def", ["Coding-JS-dog-def", "Coding-JS-parent-def"], "logic");</script>
+<pre id="Coding-JS-dog-pedigree-eg">
+(query (pedigree barack . ?lineage))
+</pre>
+<script>$c.prompt("Coding-JS-dog-pedigree-eg", ["Coding-JS-dog-pedigree-def"], "logic");</script>
+<p>声明式或逻辑编程能够以惊人的效率表达事实之间的关系。例如，如果我们想表达两个列表可以追加形成一个更长的列表——先是第一个列表的元素，然后是第二个列表的元素——我们陈述两条规则。首先，一个基础情形声明：把空列表追加到任何列表都得到那个列表：</p>
+<pre id="Coding-JS-atf-base">
+(fact (append-to-form () ?x ?x))
+</pre>
+<script>$c.prompt("Coding-JS-atf-base", [], "logic");</script>
+<p>其次，一个递归事实声明：首元素为 <tt class="docutils literal"><span class="pre">?a</span></tt>、其余部分为 <tt class="docutils literal"><span class="pre">?r</span></tt> 的列表，追加到列表 <tt class="docutils literal"><span class="pre">?y</span></tt> 上，形成一个首元素为 <tt class="docutils literal"><span class="pre">?a</span></tt>、追加后的其余部分为某个 <tt class="docutils literal"><span class="pre">?z</span></tt> 的列表。要使这个关系成立，<tt class="docutils literal"><span class="pre">?r</span></tt> 和 <tt class="docutils literal"><span class="pre">?y</span></tt> 必须追加形成 <tt class="docutils literal"><span class="pre">?z</span></tt>：</p>
+<pre id="Coding-JS-atf-recur">
+(fact (append-to-form (?a . ?r) ?y (?a . ?z)) (append-to-form ?r ?y ?z))
+</pre>
+<script>$c.prompt("Coding-JS-atf-recur", [], "logic");</script>
+<p>使用这两个事实，查询解释器可以计算把任意两个列表追加在一起的结果：</p>
+<pre id="Coding-JS-atf-eg-1">
+(query (append-to-form (a b c) (d e) ?result))
+</pre>
+<script>$c.prompt("Coding-JS-atf-eg-1", ["Coding-JS-atf-base", "Coding-JS-atf-recur"], "logic");</script>
+<p>此外，它还能计算所有可以追加形成列表 <tt class="docutils literal">(a b c d e)</tt> 的列表对 <tt class="docutils literal"><span class="pre">?left</span></tt> 和 <tt class="docutils literal"><span class="pre">?right</span></tt>：</p>
+<pre id="Coding-JS-atf-eg-2">
+(query (append-to-form ?left ?right (a b c d e)))
+</pre>
+<script>$c.prompt("Coding-JS-atf-eg-2", ["Coding-JS-atf-base", "Coding-JS-atf-recur"], "logic");</script>
+<p>尽管我们的查询解释器看起来非常聪明，但我们将看到，它是通过把一个简单的操作重复许多次来找到这些组合的：这个操作就是在环境中匹配两个包含变量的列表。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/45-unification.html">
+  		4.5 合一
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

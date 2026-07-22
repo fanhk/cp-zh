@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>1.2 编程要素 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第1章：用函数构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/11-getting-started.html">1.1 入门</a></h3>
+				<li><a href="../pages/11-getting-started.html#programming-in-python">1.1.1 用 Python 编程</a>
+				<li><a href="../pages/11-getting-started.html#installing-python-3">1.1.2 安装 Python 3</a>
+				<li><a href="../pages/11-getting-started.html#interactive-sessions">1.1.3 交互式会话</a>
+				<li><a href="../pages/11-getting-started.html#first-example">1.1.4 第一个例子</a>
+				<li><a href="../pages/11-getting-started.html#errors">1.1.5 错误</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/12-elements-of-programming.html" class="active">1.2 编程要素</a></h3>
+				<li><a href="../pages/12-elements-of-programming.html#expressions">1.2.1 表达式</a>
+				<li><a href="../pages/12-elements-of-programming.html#call-expressions">1.2.2 调用表达式</a>
+				<li><a href="../pages/12-elements-of-programming.html#importing-library-functions">1.2.3 导入库函数</a>
+				<li><a href="../pages/12-elements-of-programming.html#names-and-the-environment">1.2.4 名称与环境</a>
+				<li><a href="../pages/12-elements-of-programming.html#evaluating-nested-expressions">1.2.5 嵌套表达式的求值</a>
+				<li><a href="../pages/12-elements-of-programming.html#the-non-pure-print-function">1.2.6 非纯函数 print</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/13-defining-new-functions.html">1.3 定义新函数</a></h3>
+				<li><a href="../pages/13-defining-new-functions.html#environments">1.3.1 环境</a>
+				<li><a href="../pages/13-defining-new-functions.html#calling-user-defined-functions">1.3.2 调用用户定义的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#example-calling-a-user-defined-function">1.3.3 示例：调用用户定义的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#local-names">1.3.4 局部名称</a>
+				<li><a href="../pages/13-defining-new-functions.html#choosing-names">1.3.5 命名的选择</a>
+				<li><a href="../pages/13-defining-new-functions.html#functions-as-abstractions">1.3.6 作为抽象的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#operators">1.3.7 运算符</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/14-designing-functions.html">1.4 函数设计</a></h3>
+				<li><a href="../pages/14-designing-functions.html#documentation">1.4.1 文档</a>
+				<li><a href="../pages/14-designing-functions.html#default-argument-values">1.4.2 默认参数值</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/15-control.html">1.5 控制</a></h3>
+				<li><a href="../pages/15-control.html#statements">1.5.1 语句</a>
+				<li><a href="../pages/15-control.html#compound-statements">1.5.2 复合语句</a>
+				<li><a href="../pages/15-control.html#defining-functions-ii-local-assignment">1.5.3 定义函数 II：局部赋值</a>
+				<li><a href="../pages/15-control.html#conditional-statements">1.5.4 条件语句</a>
+				<li><a href="../pages/15-control.html#iteration">1.5.5 迭代</a>
+				<li><a href="../pages/15-control.html#testing">1.5.6 测试</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/16-higher-order-functions.html">1.6 高阶函数</a></h3>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-arguments">1.6.1 作为参数的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-general-methods">1.6.2 作为通用方法的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#defining-functions-iii-nested-definitions">1.6.3 定义函数 III：嵌套定义</a>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-returned-values">1.6.4 作为返回值的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#example-newton-s-method">1.6.5 示例：牛顿法</a>
+				<li><a href="../pages/16-higher-order-functions.html#currying">1.6.6 柯里化</a>
+				<li><a href="../pages/16-higher-order-functions.html#lambda-expressions">1.6.7 Lambda 表达式</a>
+				<li><a href="../pages/16-higher-order-functions.html#abstractions-and-first-class-functions">1.6.8 抽象与一等函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#function-decorators">1.6.9 函数装饰器</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/17-recursive-functions.html">1.7 递归函数</a></h3>
+				<li><a href="../pages/17-recursive-functions.html#the-anatomy-of-recursive-functions">1.7.1 递归函数的剖析</a>
+				<li><a href="../pages/17-recursive-functions.html#mutual-recursion">1.7.2 互递归</a>
+				<li><a href="../pages/17-recursive-functions.html#printing-in-recursive-functions">1.7.3 递归函数中的打印</a>
+				<li><a href="../pages/17-recursive-functions.html#tree-recursion">1.7.4 树形递归</a>
+				<li><a href="../pages/17-recursive-functions.html#example-partitions">1.7.5 示例：整数划分</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="elements-of-programming">
+<h2>1.2&nbsp;&nbsp;&nbsp;&nbsp;编程要素</h2>
+<p>编程语言不仅仅是指挥计算机执行任务的手段，它还是我们组织关于计算过程之思想的框架。程序的作用是在编程社区的成员之间交流这些思想。因此，程序是写给人看的，只是附带地交给机器执行。</p>
+<p>当我们描述一门语言时，应当特别关注它提供的把简单思想组合成更复杂思想的手段。每一门强大的语言都有三种这样的机制：</p>
+<ul class="simple">
+<li><strong>基本表达式和语句</strong>，代表语言提供的最简单的构件；</li>
+<li><strong>组合手段</strong>，用较简单的元素构造复合元素；</li>
+<li><strong>抽象手段</strong>，为复合元素命名，并把它们当作整体来操纵。</li>
+</ul>
+<p>在编程中，我们要处理两类元素：函数和数据。（很快我们就会发现，它们其实并没有那么大的差别。）不严格地说，数据是我们想要操纵的东西，而函数描述操纵数据的规则。因此，任何强大的编程语言都应当能够描述基本数据和基本函数，并且拥有对函数和数据进行组合与抽象的方法。</p>
+<div class="section" id="expressions">
+<h3>1.2.1&nbsp;&nbsp;&nbsp;&nbsp;表达式</h3>
+<div align="center" class="youtube">
+<b>视频：</b>
+<a onclick="!document.querySelector('#avguCdBIHQmI').src &amp;&amp; (document.querySelector('#avguCdBIHQmI').src = 'http://www.youtube.com/embed/vguCdBIHQmI?rel=0&amp;showinfo=0&amp;enablejsapi=1'); document.querySelector('#avguCdBIHQmI').style.cssText = 'display:block';">显示</a>
+<a onclick="document.querySelector('#avguCdBIHQmI').style.cssText = 'display:none'; document.querySelector('#avguCdBIHQmI').contentWindow.postMessage('{&quot;event&quot;:&quot;command&quot;,&quot;func&quot;:&quot;pauseVideo&quot;,&quot;args&quot;:&quot;&quot;}', '*');">隐藏</a><iframe allowfullscreen="" frameborder="0" height="360" id="avguCdBIHQmI" style="display:none;" width="640"></iframe></div><p>上一节我们已经体验了完整的 Python 解释器，现在从头开始，有条不紊地逐个构建 Python 的语言元素。如果例子看起来过于简单，请耐心一点——更精彩的内容很快就来。</p>
+<p>我们从基本表达式开始。数字就是一种基本表达式。更确切地说，你输入的表达式由若干以十进制表示该数字的数符组成。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">42</span>
+<span class="go">42</span>
+</pre></div>
+
+<p>表示数字的表达式可以与数学运算符组合，形成复合表达式，解释器会对它求值：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="o">-</span><span class="mi">1</span> <span class="o">-</span> <span class="o">-</span><span class="mi">1</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">8</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">16</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">32</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">64</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">128</span>
+<span class="go">0.9921875</span>
+</pre></div>
+
+<p>这些数学表达式使用<em>中缀</em>记法，即<em>运算符</em>（如 <tt class="docutils literal">+</tt>、<tt class="docutils literal">-</tt>、<tt class="docutils literal">*</tt>、<tt class="docutils literal">/</tt>）出现在<em>操作数</em>（数字）之间。Python 提供了许多种构造复合表达式的方式。我们不打算立刻把它们全部列出来，而是随着所支持的语言特性逐步引入新的表达式形式。</p>
+</div>
+<div class="section" id="call-expressions">
+<h3>1.2.2&nbsp;&nbsp;&nbsp;&nbsp;调用表达式</h3>
+<div align="center" class="youtube">
+<b>视频：</b>
+<a onclick="!document.querySelector('#a2SopsFYlGr4').src &amp;&amp; (document.querySelector('#a2SopsFYlGr4').src = 'http://www.youtube.com/embed/2SopsFYlGr4?rel=0&amp;showinfo=0&amp;enablejsapi=1'); document.querySelector('#a2SopsFYlGr4').style.cssText = 'display:block';">显示</a>
+<a onclick="document.querySelector('#a2SopsFYlGr4').style.cssText = 'display:none'; document.querySelector('#a2SopsFYlGr4').contentWindow.postMessage('{&quot;event&quot;:&quot;command&quot;,&quot;func&quot;:&quot;pauseVideo&quot;,&quot;args&quot;:&quot;&quot;}', '*');">隐藏</a><iframe allowfullscreen="" frameborder="0" height="360" id="a2SopsFYlGr4" style="display:none;" width="640"></iframe></div><p>最重要的一类复合表达式是<em>调用表达式</em>，它把函数应用于一些实际参数。回忆一下代数知识：函数在数学上的概念是从若干输入参数到一个输出值的映射。例如，<tt class="docutils literal">max</tt> 函数把它的输入映射到唯一的输出，即输入中最大的那个。Python 表达函数应用的方式与传统数学相同。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span><span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">)</span>
+<span class="go">9.5</span>
+</pre></div>
+
+<p>这个调用表达式包含子表达式：<em>运算符</em>是括号之前的表达式，括号内是以逗号分隔的<em>操作数</em>表达式列表。</p>
+<div class="figure">
+<img alt="" src="../img/call_expression.png"/>
+</div>
+<p>运算符指定一个<em>函数</em>。当这个调用表达式被求值时，我们说函数 <tt class="docutils literal">max</tt> 以 7.5 和 9.5 为<em>实参</em>被<em>调用</em>，并<em>返回</em> 9.5 这个<em>值</em>。</p>
+<p>调用表达式中实参的顺序是有讲究的。例如，函数 <tt class="docutils literal">pow</tt> 把第一个实参提升到第二个实参所指定的幂次。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">pow</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">10000</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="go">1267650600228229401496703205376</span>
+</pre></div>
+
+<p>与数学上的中缀记法相比，函数记法有三个主要优点。第一，函数可以接受任意数量的实参：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>不会产生任何歧义，因为函数名总是出现在实参之前。</p>
+<p>第二，函数记法可以直截了当地扩展到<em>嵌套</em>表达式，即元素本身也是复合表达式。在嵌套的调用表达式中，与复合中缀表达式不同，嵌套的结构在括号中完全是显式的。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="o">-</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">-2</span>
+</pre></div>
+
+<p>这种嵌套的深度以及 Python 解释器所能求值的表达式的整体复杂度，（原则上）都没有限制。然而，人类很快就会被多层嵌套搞糊涂。作为程序员，你的重要职责之一就是组织好表达式，让它们对你自己、你的编程伙伴，以及将来可能阅读这些表达式的其他人来说，都保持可理解。</p>
+<p>第三，数学记法形式繁多：乘号出现在项之间，指数写在上标位置，除法用一条横线表示，平方根则像一个带斜边的屋顶。其中有些记法很难用键盘输入！然而，所有这些复杂性都可以用调用表达式的记法统一起来。虽然 Python 对常见的数学运算符使用中缀记法（如 <tt class="docutils literal">+</tt> 和 <tt class="docutils literal">-</tt>），但任何运算符都可以表示为一个有名字的函数。</p>
+</div>
+<div class="section" id="importing-library-functions">
+<h3>1.2.3&nbsp;&nbsp;&nbsp;&nbsp;导入库函数</h3>
+<p>Python 定义了数量庞大的函数，包括上一节提到的运算符函数，但默认并不会把所有这些名字都提供出来。相反，它把所知的函数和其他量组织进一个个模块，这些模块共同构成了 Python 库。要使用这些元素，需要先导入它们。例如，<tt class="docutils literal">math</tt> 模块提供了各种熟悉的数学函数：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">sqrt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="mi">256</span><span class="p">)</span>
+<span class="go">16.0</span>
+</pre></div>
+
+<p>而 <tt class="docutils literal">operator</tt> 模块提供了与中缀运算符对应的函数：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">operator</span> <span class="kn">import</span> <span class="n">add</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">mul</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">add</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>
+<span class="go">42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sub</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">mul</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">add</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span>
+<span class="go">16</span>
+</pre></div>
+
+<p><tt class="docutils literal">import</tt> 语句先指定一个模块名（如 <tt class="docutils literal">operator</tt> 或 <tt class="docutils literal">math</tt>），然后列出要从该模块导入的具名属性（如 <tt class="docutils literal">sqrt</tt>）。函数一经导入，就可以被多次调用。</p>
+<p>使用这些运算符函数（如 <tt class="docutils literal">add</tt>）与使用运算符符号本身（如 <tt class="docutils literal">+</tt>）没有任何区别。按照惯例，大多数程序员用符号和中缀记法来表达简单的算术运算。</p>
+<p><a class="reference external" href="http://docs.python.org/py3k/library/index.html">Python 3 库文档</a>列出了每个模块定义的函数，例如 <a class="reference external" href="http://docs.python.org/py3k/library/math.html">math 模块</a>。不过，这些文档是为精通整门语言的开发者写的。眼下你可能会发现，亲自试验一个函数比读文档更能了解它的行为。等你熟悉了 Python 的语言和词汇之后，这些文档就会成为宝贵的参考资料。</p>
+</div>
+<div class="section" id="names-and-the-environment">
+<h3>1.2.4&nbsp;&nbsp;&nbsp;&nbsp;名称与环境</h3>
+<div align="center" class="youtube">
+<b>视频：</b>
+<a onclick="!document.querySelector('#aJinchX1Vn-I').src &amp;&amp; (document.querySelector('#aJinchX1Vn-I').src = 'http://www.youtube.com/embed/JinchX1Vn-I?rel=0&amp;showinfo=0&amp;enablejsapi=1'); document.querySelector('#aJinchX1Vn-I').style.cssText = 'display:block';">显示</a>
+<a onclick="document.querySelector('#aJinchX1Vn-I').style.cssText = 'display:none'; document.querySelector('#aJinchX1Vn-I').contentWindow.postMessage('{&quot;event&quot;:&quot;command&quot;,&quot;func&quot;:&quot;pauseVideo&quot;,&quot;args&quot;:&quot;&quot;}', '*');">隐藏</a><iframe allowfullscreen="" frameborder="0" height="360" id="aJinchX1Vn-I" style="display:none;" width="640"></iframe></div><p>编程语言的一个关键方面，是它提供的用名称来指代计算对象的手段。如果一个值被赋予了名字，我们就说这个名称<em>绑定</em>到了这个值。</p>
+<p>在 Python 中，我们可以用赋值语句建立新的绑定：赋值语句在 <tt class="docutils literal">=</tt> 左边放一个名称，右边放一个值：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">radius</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">radius</span>
+<span class="go">10</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">*</span> <span class="n">radius</span>
+<span class="go">20</span>
+</pre></div>
+
+<p>名称也可以通过 <tt class="docutils literal">import</tt> 语句来绑定。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">pi</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pi</span> <span class="o">*</span> <span class="mi">71</span> <span class="o">/</span> <span class="mi">223</span>
+<span class="go">1.0002380197528042</span>
+</pre></div>
+
+<p><tt class="docutils literal">=</tt> 符号在 Python（以及许多其他语言）中称为<em>赋值</em>运算符。赋值是我们最简单的<em>抽象</em>手段，因为它让我们可以用简单的名称来指代复合运算的结果，比如上面算出的 <tt class="docutils literal">area</tt>。就这样，复杂的程序通过一步一步地构造复杂度递增的计算对象而搭建起来。</p>
+<p>既然可以把名称绑定到值、以后还能通过名称取回这些值，解释器就必须维护某种记忆来跟踪名称、值和绑定关系。这种记忆就叫做<em>环境</em>。</p>
+<p>名称也可以绑定到函数。例如，名称 <tt class="docutils literal">max</tt> 就绑定到我们一直在用的 max 函数。函数与数字不同，很难呈现为文本，所以当被要求描述一个函数时，Python 会打印一段标识性的描述：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span>
+<span class="go">&lt;built-in function max&gt;</span>
+</pre></div>
+
+<p>我们可以用赋值语句给已有的函数起新名字。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="nb">max</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span>
+<span class="go">&lt;built-in function max&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">4</span>
+</pre></div>
+
+<p>连续的赋值语句还可以把一个名称重新绑定到新的值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>在 Python 中，名称常被称为<em>变量名</em>或<em>变量</em>，因为在程序执行过程中它们可以被绑定到不同的值。当一个名称通过赋值绑定到新值时，它就不再绑定到之前的任何值。甚至连内置名称也可以被绑定到新值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span>
+<span class="go">5</span>
+</pre></div>
+
+<p>把 <tt class="docutils literal">max</tt> 赋值为 5 之后，名称 <tt class="docutils literal">max</tt> 就不再绑定到函数了，于是尝试调用 <tt class="docutils literal">max(2, 3, 4)</tt> 将会报错。</p>
+<p>执行赋值语句时，Python 会先对 <tt class="docutils literal">=</tt> 右边的表达式求值，然后再改变左边名称的绑定。因此，右侧表达式中可以引用某个名称，哪怕它正是要被这条赋值语句绑定的名称。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>我们还可以在一条语句中把多个值赋给多个名称：<tt class="docutils literal">=</tt> 左边的各个名称和 <tt class="docutils literal">=</tt> 右边的各个表达式都用逗号分隔。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">area</span><span class="p">,</span> <span class="n">circumference</span> <span class="o">=</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">radius</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span>
+<span class="go">314.1592653589793</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">circumference</span>
+<span class="go">62.83185307179586</span>
+</pre></div>
+
+<p>改变一个名称的值不会影响其他名称。下面，尽管名称 <tt class="docutils literal">area</tt> 绑定的值当初是用 <tt class="docutils literal">radius</tt> 定义的，但 <tt class="docutils literal">area</tt> 的值并没有随之改变。要更新 <tt class="docutils literal">area</tt> 的值，需要再来一条赋值语句。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">radius</span> <span class="o">=</span> <span class="mi">11</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span>
+<span class="go">314.1592653589793</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span> <span class="o">=</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span>
+<span class="go">380.132711084365</span>
+</pre></div>
+
+<p>在多重赋值中，<em>所有</em>位于 <tt class="docutils literal">=</tt> 右边的表达式都会先求值，然后<em>才</em>把左边的名称绑定到这些值。由于这条规则，交换两个名称所绑定的值用一条语句就能完成。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">4.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">4.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span>
+<span class="go">3</span>
+</pre></div>
+
+</div>
+<div class="section" id="evaluating-nested-expressions">
+<h3>1.2.5&nbsp;&nbsp;&nbsp;&nbsp;嵌套表达式的求值</h3>
+<p>本章的目标之一，是把程序式思维中的问题隔离出来。作为例证，让我们来考虑：在对嵌套的调用表达式求值时，解释器本身也在遵循一套过程。</p>
+<p>要对一个调用表达式求值，Python 会执行以下步骤：</p>
+<ol class="arabic simple">
+<li>对运算符子表达式和操作数子表达式求值，然后</li>
+<li>把运算符子表达式的值（即函数）应用于操作数子表达式的值（即实参）。</li>
+</ol>
+<p>即使是这样一个简单的过程，也说明了关于一般过程的若干重要要点。第一步规定：为了完成一个调用表达式的求值过程，我们必须先对其他表达式求值。因此，求值过程在本质上是<em>递归</em>的；也就是说，它的步骤之一就是要调用这条规则自身。</p>
+<p>例如，对</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sub</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)),</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="go">2016</span>
+</pre></div>
+
+<p>求值，需要把这个求值过程应用四次。如果把要求值的每个表达式都画出来，我们就能直观看到这个过程的层次结构。</p>
+<div class="figure">
+<img alt="" src="../img/expression_tree.png"/>
+</div>
+<p>这张图叫做<em>表达式树</em>。在计算机科学中，树按惯例是从上往下生长的。树中每个位置上的对象称为节点；在这里，它们是表达式与其值的配对。</p>
+<p>要求值根节点——即顶部的完整表达式——必须先对作为其子表达式的分支求值。叶子表达式（即没有分支从它们伸出的节点）表示函数或数字。内部节点有两个部分：应用我们这条求值规则的调用表达式，以及该表达式的结果。借助这棵树来看待求值，我们可以想象操作数的值向上渗透，从末端节点出发，在越来越高的层次上不断组合。</p>
+<p>接下来请注意，第一步的反复应用会把我们带到这样一个位置：需要求值的不再是调用表达式，而是诸如数符（如 2）和名称（如 <tt class="docutils literal">add</tt>）这样的基本表达式。我们对基本情形作如下规定：</p>
+<ul class="simple">
+<li>数符求值为它所命名的数字；</li>
+<li>名称求值为当前环境中与该名称关联的值。</li>
+</ul>
+<p>请注意环境在确定表达式中符号含义方面的重要作用。在 Python 中，如果不提供关于环境的任何信息——即无法为名称 <tt class="docutils literal">x</tt>（甚至名称 <tt class="docutils literal">add</tt>）提供含义——那么谈论下面这个表达式的值是毫无意义的：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+
+<p>环境为求值提供了上下文，它对我们理解程序的执行起着重要作用。</p>
+<p>这套求值过程并不足以对所有的 Python 代码求值，它只适用于调用表达式、数符和名称。例如，它不能处理赋值语句。执行</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="mi">3</span>
+</pre></div>
+
+<p>既不返回值，也不把函数应用于某些实参，因为赋值的目的是把名称绑定到值。一般来说，语句不是被求值，而是被<em>执行</em>；它们不产生值，而是造成某种改变。每种类型的表达式或语句都有自己的求值或执行过程。</p>
+<p>较真一点说：当我们说"数符求值为数字"时，实际意思是 Python 解释器把数符求值为数字。是解释器赋予了编程语言以含义。鉴于解释器是一个行为始终一致的固定程序，我们可以简略地说，在 Python 程序的语境下，数符（以及表达式）自身求值为值。</p>
+</div>
+<div class="section" id="the-non-pure-print-function">
+<h3>1.2.6&nbsp;&nbsp;&nbsp;&nbsp;非纯函数 print</h3>
+<div align="center" class="youtube">
+<b>视频：</b>
+<a onclick="!document.querySelector('#ajNYc5Gdwo3c').src &amp;&amp; (document.querySelector('#ajNYc5Gdwo3c').src = 'http://www.youtube.com/embed/jNYc5Gdwo3c?rel=0&amp;showinfo=0&amp;enablejsapi=1'); document.querySelector('#ajNYc5Gdwo3c').style.cssText = 'display:block';">显示</a>
+<a onclick="document.querySelector('#ajNYc5Gdwo3c').style.cssText = 'display:none'; document.querySelector('#ajNYc5Gdwo3c').contentWindow.postMessage('{&quot;event&quot;:&quot;command&quot;,&quot;func&quot;:&quot;pauseVideo&quot;,&quot;args&quot;:&quot;&quot;}', '*');">隐藏</a><iframe allowfullscreen="" frameborder="0" height="360" id="ajNYc5Gdwo3c" style="display:none;" width="640"></iframe></div><p>在本书中，我们将区分两类函数。</p>
+<p><strong>纯函数。</strong>函数有若干输入（实参），并返回某个输出（应用它们的结果）。内置函数</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>可以描绘成一台小机器：接受输入，产生输出。</p>
+<div class="figure">
+<img alt="" src="../img/function_abs.png"/>
+</div>
+<p>函数 <tt class="docutils literal">abs</tt> 是<em>纯的</em>。纯函数具有这样的性质：应用它们除了返回一个值之外不产生任何其他效果。而且，用相同的实参两次调用纯函数，必须总是返回相同的值。</p>
+<p><strong>非纯函数。</strong>除了返回值之外，应用非纯函数还可能产生<em>副作用</em>，即对解释器或计算机的状态造成某种改变。一种常见的副作用是借助 <tt class="docutils literal">print</tt> 函数在返回值之外产生额外的输出。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">1 2 3</span>
+</pre></div>
+
+<p>在这些例子中，<tt class="docutils literal">print</tt> 和 <tt class="docutils literal">abs</tt> 看起来很相似，但它们的工作方式有根本区别。<tt class="docutils literal">print</tt> 返回的值永远是 <tt class="docutils literal">None</tt>——一个表示"什么也没有"的特殊 Python 值。交互式 Python 解释器不会自动打印 <tt class="docutils literal">None</tt> 这个值。就 <tt class="docutils literal">print</tt> 而言，是函数自身在被调用时以副作用的方式打印了输出。</p>
+<div class="figure">
+<img alt="" src="../img/function_print.png"/>
+</div>
+<p>一个嵌套调用 <tt class="docutils literal">print</tt> 的表达式能凸显这个函数的非纯特性。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">print</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="nb">print</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">None None</span>
+</pre></div>
+
+<p>如果你觉得这个输出出乎意料，不妨画一棵表达式树，弄清楚为什么对这个表达式求值会产生这样奇特的输出。</p>
+<p>使用 <tt class="docutils literal">print</tt> 要小心！它返回 <tt class="docutils literal">None</tt> 这一事实意味着它<em>不应该</em>出现在赋值语句的表达式中。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">two</span> <span class="o">=</span> <span class="nb">print</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">two</span><span class="p">)</span>
+<span class="go">None</span>
+</pre></div>
+
+<p>纯函数受到的限制在于：它们不能有副作用，行为也不能随时间改变。施加这些限制会带来巨大的好处。第一，纯函数可以更可靠地组合成复合的调用表达式。从上面非纯函数的例子可以看到，<tt class="docutils literal">print</tt> 用在操作数表达式中时并不会返回有用的结果。相反，我们已经看到 <tt class="docutils literal">max</tt>、<tt class="docutils literal">pow</tt>、<tt class="docutils literal">sqrt</tt> 这类函数可以有效地用在嵌套表达式中。</p>
+<p>第二，纯函数往往更容易测试。一组实参总是导致相同的返回值，可以把它与预期的返回值比较。本章稍后会详细讨论测试。</p>
+<p>第三，第 4 章将说明，纯函数对于编写<em>并发</em>程序至关重要——在这类程序中，多个调用表达式可能被同时求值。</p>
+<p>作为对照，第 2 章将考察一系列非纯函数并介绍它们的用途。</p>
+<p>基于这些原因，在本章其余部分我们将集中精力创建和使用纯函数。<tt class="docutils literal">print</tt> 函数只在我们需要查看计算的中间结果时才使用。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/13-defining-new-functions.html">
+  		1.3 定义新函数
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

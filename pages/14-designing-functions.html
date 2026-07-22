@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>1.4 函数设计 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第1章：用函数构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/11-getting-started.html">1.1 入门</a></h3>
+				<li><a href="../pages/11-getting-started.html#programming-in-python">1.1.1 用 Python 编程</a>
+				<li><a href="../pages/11-getting-started.html#installing-python-3">1.1.2 安装 Python 3</a>
+				<li><a href="../pages/11-getting-started.html#interactive-sessions">1.1.3 交互式会话</a>
+				<li><a href="../pages/11-getting-started.html#first-example">1.1.4 第一个例子</a>
+				<li><a href="../pages/11-getting-started.html#errors">1.1.5 错误</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/12-elements-of-programming.html">1.2 编程要素</a></h3>
+				<li><a href="../pages/12-elements-of-programming.html#expressions">1.2.1 表达式</a>
+				<li><a href="../pages/12-elements-of-programming.html#call-expressions">1.2.2 调用表达式</a>
+				<li><a href="../pages/12-elements-of-programming.html#importing-library-functions">1.2.3 导入库函数</a>
+				<li><a href="../pages/12-elements-of-programming.html#names-and-the-environment">1.2.4 名称与环境</a>
+				<li><a href="../pages/12-elements-of-programming.html#evaluating-nested-expressions">1.2.5 嵌套表达式的求值</a>
+				<li><a href="../pages/12-elements-of-programming.html#the-non-pure-print-function">1.2.6 非纯函数 print</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/13-defining-new-functions.html">1.3 定义新函数</a></h3>
+				<li><a href="../pages/13-defining-new-functions.html#environments">1.3.1 环境</a>
+				<li><a href="../pages/13-defining-new-functions.html#calling-user-defined-functions">1.3.2 调用用户定义的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#example-calling-a-user-defined-function">1.3.3 示例：调用用户定义的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#local-names">1.3.4 局部名称</a>
+				<li><a href="../pages/13-defining-new-functions.html#choosing-names">1.3.5 命名的选择</a>
+				<li><a href="../pages/13-defining-new-functions.html#functions-as-abstractions">1.3.6 作为抽象的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#operators">1.3.7 运算符</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/14-designing-functions.html" class="active">1.4 函数设计</a></h3>
+				<li><a href="../pages/14-designing-functions.html#documentation">1.4.1 文档</a>
+				<li><a href="../pages/14-designing-functions.html#default-argument-values">1.4.2 默认参数值</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/15-control.html">1.5 控制</a></h3>
+				<li><a href="../pages/15-control.html#statements">1.5.1 语句</a>
+				<li><a href="../pages/15-control.html#compound-statements">1.5.2 复合语句</a>
+				<li><a href="../pages/15-control.html#defining-functions-ii-local-assignment">1.5.3 定义函数 II：局部赋值</a>
+				<li><a href="../pages/15-control.html#conditional-statements">1.5.4 条件语句</a>
+				<li><a href="../pages/15-control.html#iteration">1.5.5 迭代</a>
+				<li><a href="../pages/15-control.html#testing">1.5.6 测试</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/16-higher-order-functions.html">1.6 高阶函数</a></h3>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-arguments">1.6.1 作为参数的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-general-methods">1.6.2 作为通用方法的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#defining-functions-iii-nested-definitions">1.6.3 定义函数 III：嵌套定义</a>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-returned-values">1.6.4 作为返回值的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#example-newton-s-method">1.6.5 示例：牛顿法</a>
+				<li><a href="../pages/16-higher-order-functions.html#currying">1.6.6 柯里化</a>
+				<li><a href="../pages/16-higher-order-functions.html#lambda-expressions">1.6.7 Lambda 表达式</a>
+				<li><a href="../pages/16-higher-order-functions.html#abstractions-and-first-class-functions">1.6.8 抽象与一等函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#function-decorators">1.6.9 函数装饰器</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/17-recursive-functions.html">1.7 递归函数</a></h3>
+				<li><a href="../pages/17-recursive-functions.html#the-anatomy-of-recursive-functions">1.7.1 递归函数的剖析</a>
+				<li><a href="../pages/17-recursive-functions.html#mutual-recursion">1.7.2 互递归</a>
+				<li><a href="../pages/17-recursive-functions.html#printing-in-recursive-functions">1.7.3 递归函数中的打印</a>
+				<li><a href="../pages/17-recursive-functions.html#tree-recursion">1.7.4 树形递归</a>
+				<li><a href="../pages/17-recursive-functions.html#example-partitions">1.7.5 示例：整数划分</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="designing-functions">
+<h2>1.4&nbsp;&nbsp;&nbsp;&nbsp;函数设计</h2>
+<div align="center" class="youtube">
+<b>视频：</b>
+<a onclick="!document.querySelector('#aFzbVzGnVBB4').src &amp;&amp; (document.querySelector('#aFzbVzGnVBB4').src = 'http://www.youtube.com/embed/FzbVzGnVBB4?rel=0&amp;showinfo=0&amp;enablejsapi=1'); document.querySelector('#aFzbVzGnVBB4').style.cssText = 'display:block';">显示</a>
+<a onclick="document.querySelector('#aFzbVzGnVBB4').style.cssText = 'display:none'; document.querySelector('#aFzbVzGnVBB4').contentWindow.postMessage('{&quot;event&quot;:&quot;command&quot;,&quot;func&quot;:&quot;pauseVideo&quot;,&quot;args&quot;:&quot;&quot;}', '*');">隐藏</a><iframe allowfullscreen="" frameborder="0" height="360" id="aFzbVzGnVBB4" style="display:none;" width="640"></iframe></div><p>函数是所有程序——无论大小——的基本要素，也是我们在编程语言中表达计算过程的主要媒介。到目前为止，我们已经讨论了函数的形式性质以及它们是如何被应用的。现在我们来谈谈：什么样的函数才是好函数。从根本上说，好函数的种种品质都强化了"函数是抽象"这一理念。</p>
+<ul class="simple">
+<li>每个函数应当只做一件事。这件事应当能用一个简短的名字来标识，并能用一行文字来刻画。顺序执行多件事的函数应当拆分成多个函数。</li>
+<li><em>不要重复自己</em>（Don't repeat yourself）是软件工程的核心信条。所谓的 DRY 原则指出：多处代码片段不应描述重复的逻辑。相反，这种逻辑应当只实现一次，赋予一个名字，然后多次应用。如果你发现自己在复制粘贴一段代码，那你很可能找到了一个函数抽象的机会。</li>
+<li>函数应当定义得通用。平方运算之所以不在 Python 库中，恰恰因为它是 <tt class="docutils literal">pow</tt> 函数（可以把数字提升到任意幂次）的一个特例。</li>
+</ul>
+<p>这些准则能提升代码的可读性、减少错误数量，还常常能让编写的代码总量最少。把复杂任务分解成简洁的函数是一项需要经验才能掌握的技能。幸运的是，Python 提供了若干特性来支持你的努力。</p>
+<div class="section" id="documentation">
+<h3>1.4.1&nbsp;&nbsp;&nbsp;&nbsp;文档</h3>
+<p>函数定义中常会包含描述该函数的文档，称为<em>文档字符串</em>（docstring），它必须与函数体一起缩进。文档字符串按惯例使用三引号。第一行用一句话描述函数的职责；随后的行可以描述参数并阐明函数的行为：</p>
+<pre class="literal-block">
+&gt;&gt;&gt; def pressure(v, t, n):
+        """Compute the pressure in pascals of an ideal gas.
+
+        Applies the ideal gas law: http://en.wikipedia.org/wiki/Ideal_gas_law
+
+        v -- volume of gas, in cubic meters
+        t -- absolute temperature in degrees kelvin
+        n -- particles of gas
+        """
+        k = 1.38e-23  # Boltzmann's constant
+        return n * k * t / v
+</pre>
+<p>以函数名为实参调用 <tt class="docutils literal">help</tt>，就能看到它的文档字符串（输入 <tt class="docutils literal">q</tt> 退出 Python 帮助）。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">help</span><span class="p">(</span><span class="n">pressure</span><span class="p">)</span>
+</pre></div>
+
+<p>编写 Python 程序时，除了最简单的函数之外，都应当包含文档字符串。请记住：代码只写一次，却会被阅读许多次。Python 文档中包含<a class="reference external" href="http://www.python.org/dev/peps/pep-0257/">文档字符串准则</a>，用以保持不同 Python 项目之间的一致性。</p>
+<p><strong>注释。</strong>Python 中的注释可以跟在 <tt class="docutils literal">#</tt> 符号之后，附在一行的末尾。例如，上面 <tt class="docutils literal">Boltzmann's constant</tt>（玻尔兹曼常数）这条注释就是在描述 <tt class="docutils literal">k</tt>。这些注释永远不会出现在 Python 的 <tt class="docutils literal">help</tt> 中，也会被解释器忽略——它们只为人类而存在。</p>
+</div>
+<div class="section" id="default-argument-values">
+<h3>1.4.2&nbsp;&nbsp;&nbsp;&nbsp;默认参数值</h3>
+<p>把函数定义得通用，会带来一个结果：引入额外的参数。参数很多的函数调用起来别扭，读起来也费劲。</p>
+<p>在 Python 中，我们可以为函数的参数提供默认值。调用该函数时，带默认值的参数是可选的。如果没有提供，就会把默认值绑定到形式参数名上。例如，如果某个应用通常计算一摩尔粒子的压强，就可以把这个值设为默认值：</p>
+<pre class="literal-block">
+&gt;&gt;&gt; def pressure(v, t, n=6.022e23):
+        """Compute the pressure in pascals of an ideal gas.
+
+        v -- volume of gas, in cubic meters
+        t -- absolute temperature in degrees kelvin
+        n -- particles of gas (default: one mole)
+        """
+        k = 1.38e-23  # Boltzmann's constant
+        return n * k * t / v
+</pre>
+<p>在这个例子中，<tt class="docutils literal">=</tt> 符号根据所处的语境有两种不同的含义。在 <tt class="docutils literal">def</tt> 语句的头部，<tt class="docutils literal">=</tt> 并不执行赋值，而是指明调用 <tt class="docutils literal">pressure</tt> 函数时使用的默认值。相比之下，函数体中对 <tt class="docutils literal">k</tt> 的赋值语句则把名称 <tt class="docutils literal">k</tt> 绑定到玻尔兹曼常数的近似值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pressure</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">273.15</span><span class="p">)</span>
+<span class="go">2269.974834</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pressure</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">273.15</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="mf">6.022e23</span><span class="p">)</span>
+<span class="go">6809.924502</span>
+</pre></div>
+
+<p><tt class="docutils literal">pressure</tt> 函数定义为接受三个参数，但上面第一个调用表达式只提供了两个。此时，<tt class="docutils literal">n</tt> 的值取自 <tt class="docutils literal">def</tt> 语句中的默认值。如果提供了第三个实参，默认值就被忽略。</p>
+<p>作为一条准则，函数体中用到的大多数数据值应当表达为具名参数的默认值，这样既便于查看，也方便函数的调用者修改。而像基本常数 <tt class="docutils literal">k</tt> 这样永不改变的值，可以绑定在函数体内或全局帧中。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/15-control.html">
+  		1.5 控制
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

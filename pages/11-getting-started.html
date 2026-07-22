@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>1.1 入门 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第1章：用函数构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/11-getting-started.html" class="active">1.1 入门</a></h3>
+				<li><a href="../pages/11-getting-started.html#programming-in-python">1.1.1 用 Python 编程</a>
+				<li><a href="../pages/11-getting-started.html#installing-python-3">1.1.2 安装 Python 3</a>
+				<li><a href="../pages/11-getting-started.html#interactive-sessions">1.1.3 交互式会话</a>
+				<li><a href="../pages/11-getting-started.html#first-example">1.1.4 第一个例子</a>
+				<li><a href="../pages/11-getting-started.html#errors">1.1.5 错误</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/12-elements-of-programming.html">1.2 编程要素</a></h3>
+				<li><a href="../pages/12-elements-of-programming.html#expressions">1.2.1 表达式</a>
+				<li><a href="../pages/12-elements-of-programming.html#call-expressions">1.2.2 调用表达式</a>
+				<li><a href="../pages/12-elements-of-programming.html#importing-library-functions">1.2.3 导入库函数</a>
+				<li><a href="../pages/12-elements-of-programming.html#names-and-the-environment">1.2.4 名称与环境</a>
+				<li><a href="../pages/12-elements-of-programming.html#evaluating-nested-expressions">1.2.5 嵌套表达式的求值</a>
+				<li><a href="../pages/12-elements-of-programming.html#the-non-pure-print-function">1.2.6 非纯函数 print</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/13-defining-new-functions.html">1.3 定义新函数</a></h3>
+				<li><a href="../pages/13-defining-new-functions.html#environments">1.3.1 环境</a>
+				<li><a href="../pages/13-defining-new-functions.html#calling-user-defined-functions">1.3.2 调用用户定义的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#example-calling-a-user-defined-function">1.3.3 示例：调用用户定义的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#local-names">1.3.4 局部名称</a>
+				<li><a href="../pages/13-defining-new-functions.html#choosing-names">1.3.5 命名的选择</a>
+				<li><a href="../pages/13-defining-new-functions.html#functions-as-abstractions">1.3.6 作为抽象的函数</a>
+				<li><a href="../pages/13-defining-new-functions.html#operators">1.3.7 运算符</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/14-designing-functions.html">1.4 函数设计</a></h3>
+				<li><a href="../pages/14-designing-functions.html#documentation">1.4.1 文档</a>
+				<li><a href="../pages/14-designing-functions.html#default-argument-values">1.4.2 默认参数值</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/15-control.html">1.5 控制</a></h3>
+				<li><a href="../pages/15-control.html#statements">1.5.1 语句</a>
+				<li><a href="../pages/15-control.html#compound-statements">1.5.2 复合语句</a>
+				<li><a href="../pages/15-control.html#defining-functions-ii-local-assignment">1.5.3 定义函数 II：局部赋值</a>
+				<li><a href="../pages/15-control.html#conditional-statements">1.5.4 条件语句</a>
+				<li><a href="../pages/15-control.html#iteration">1.5.5 迭代</a>
+				<li><a href="../pages/15-control.html#testing">1.5.6 测试</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/16-higher-order-functions.html">1.6 高阶函数</a></h3>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-arguments">1.6.1 作为参数的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-general-methods">1.6.2 作为通用方法的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#defining-functions-iii-nested-definitions">1.6.3 定义函数 III：嵌套定义</a>
+				<li><a href="../pages/16-higher-order-functions.html#functions-as-returned-values">1.6.4 作为返回值的函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#example-newton-s-method">1.6.5 示例：牛顿法</a>
+				<li><a href="../pages/16-higher-order-functions.html#currying">1.6.6 柯里化</a>
+				<li><a href="../pages/16-higher-order-functions.html#lambda-expressions">1.6.7 Lambda 表达式</a>
+				<li><a href="../pages/16-higher-order-functions.html#abstractions-and-first-class-functions">1.6.8 抽象与一等函数</a>
+				<li><a href="../pages/16-higher-order-functions.html#function-decorators">1.6.9 函数装饰器</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/17-recursive-functions.html">1.7 递归函数</a></h3>
+				<li><a href="../pages/17-recursive-functions.html#the-anatomy-of-recursive-functions">1.7.1 递归函数的剖析</a>
+				<li><a href="../pages/17-recursive-functions.html#mutual-recursion">1.7.2 互递归</a>
+				<li><a href="../pages/17-recursive-functions.html#printing-in-recursive-functions">1.7.3 递归函数中的打印</a>
+				<li><a href="../pages/17-recursive-functions.html#tree-recursion">1.7.4 树形递归</a>
+				<li><a href="../pages/17-recursive-functions.html#example-partitions">1.7.5 示例：整数划分</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+	<h1>第 1 章：用函数构建抽象</h1>
+  <div class="section" id="getting-started">
+<h2>1.1&nbsp;&nbsp;&nbsp;&nbsp;入门</h2>
+<p>计算机科学是一门极其宽广的学科。全球分布式系统、人工智能、机器人、图形学、安全、科学计算、计算机体系结构，以及数十个新兴的子领域，每年都在随着新技术和新发现不断扩展。计算机科学的迅猛发展几乎触及了人类生活的方方面面：商业、通信、科学、艺术、休闲和政治，都已被重塑为计算化的领域。</p>
+<p>计算机科学之所以能有如此高的生产力，是因为这门学科建立在一套优雅而强大的基本思想之上。一切计算都始于对信息的表示、对处理信息的逻辑的刻画，以及对管理这种逻辑之复杂度的抽象的设计。要掌握这些基本思想，我们就必须精确地理解计算机是如何解释程序、如何执行计算过程的。</p>
+<p>这些基本思想长期以来都是通过经典教材《计算机程序的构造和解释》（<a class="reference external" href="http://mitpress.mit.edu/sicp">SICP</a>，Harold Abelson、Gerald Jay Sussman 与 Julie Sussman 合著）来传授的。本书大量借鉴了该教材，原作者已友好地以知识共享许可协议授权他人改编和重用。本书以<a class="reference external" href="http://creativecommons.org/licenses/by-sa/3.0/deed.zh">知识共享 署名-相同方式共享 3.0 协议</a>发布。</p>
+<div class="section" id="programming-in-python">
+<h3>1.1.1&nbsp;&nbsp;&nbsp;&nbsp;用 Python 编程</h3>
+<blockquote class="epigraph">
+<p>语言与其说是学来的，不如说是融入其中的。</p>
+<p class="attribution">——<a class="reference external" href="http://arikaokrent.com/">Arika Okrent</a></p>
+</blockquote>
+<p>要定义计算过程，我们需要一门编程语言；最好是一门众多人类和各种各样的计算机都能理解的语言。在本书中，我们将主要使用 <a class="reference external" href="http://docs.python.org/py3k/">Python</a> 语言。</p>
+<p>Python 是一门应用广泛的编程语言，吸引了来自各行各业的爱好者：Web 程序员、游戏工程师、科学家、学者，甚至新编程语言的设计者。当你学习 Python 时，你就加入了一个拥有百万开发者的社区。开发者社区是极其重要的组织：成员们相互帮助解决问题，分享各自的项目与经验，并共同开发软件和工具。贡献突出的成员往往会声名远播，广受敬重。</p>
+<p>Python 语言本身就是一个<a class="reference external" href="http://www.python.org/psf/members/">大型志愿者社区</a>的产物，这个社区以其贡献者的<a class="reference external" href="http://python.org/community/diversity/">多样性</a>为荣。这门语言由 <a class="reference external" href="http://en.wikipedia.org/wiki/Guido_van_Rossum">Guido van Rossum</a> 于 20 世纪 80 年代末构思并首次实现。他的 <a class="reference external" href="http://docs.python.org/py3k/tutorial/appetite.html">Python 3 教程</a>第一章解释了在当今众多语言之中，Python 为何如此受欢迎。</p>
+<p>Python 之所以是出色的教学语言，是因为在其发展历程中，Python 的开发者始终强调代码对人类的可理解性，并以<a class="reference external" href="http://www.python.org/dev/peps/pep-0020/">Python 之禅</a>中优美、简单、易读的指导原则不断强化这一点。Python 尤其适合本书，因为它丰富的特性支持多种不同的编程风格，而这些我们都将逐一探索。用 Python 编程并没有唯一正确的方式，但开发者社区共享着一套约定俗成的惯例，方便人们阅读、理解和扩展现有程序。Python 将极大的灵活性与易用性集于一身，让学生可以探索多种编程范式，然后把新学到的知识应用到数以千计的<a class="reference external" href="http://pypi.python.org/pypi">进行中的项目</a>中去。</p>
+<p>本书秉承 <a class="reference external" href="http://mitpress.mit.edu/sicp">SICP</a> 的精神，将 Python 的语言特性与抽象技术、严格的计算模型同步展开。此外，本书还提供了对 Python 编程的实践性介绍，包括一些高级语言特性和示例。随着本书的推进，你对 Python 的熟练度会自然而然地提升。</p>
+<p>开始用 Python 编程的最好方式，就是直接与解释器交互。本节将介绍如何安装 Python 3、如何启动与解释器的交互式会话，并开始编程。</p>
+</div>
+<div class="section" id="installing-python-3">
+<h3>1.1.2&nbsp;&nbsp;&nbsp;&nbsp;安装 Python 3</h3>
+<p>和所有优秀的软件一样，Python 有许多版本。本书将使用 Python 3 最新的稳定版本。许多计算机预装了较旧的 Python 版本（如 Python 2.7），但它们与本书的描述并不一致。你可以使用任何计算机，但请安装 Python 3。（别担心，Python 是免费的。）</p>
+<p>你可以在 <cite>Python 下载页面</cite>点击以 3 开头（而不是 2）的版本下载 Python 3，然后按照安装程序的说明完成安装。</p>
+<p>如需更多指导，可以参考 Julia Oh 制作的 <a class="reference external" href="http://www.youtube.com/watch?v=54-wuFsPi0w">Windows 安装</a>与 <a class="reference external" href="http://www.youtube.com/watch?v=smHuBHxJdK8">Mac 安装</a> Python 3 的视频教程。</p>
+</div>
+<div class="section" id="interactive-sessions">
+<h3>1.1.3&nbsp;&nbsp;&nbsp;&nbsp;交互式会话</h3>
+<p>在交互式 Python 会话中，你在<em>提示符</em> <tt class="docutils literal">&gt;&gt;&gt;</tt> 之后输入 Python <em>代码</em>，Python <em>解释器</em>会读取并执行你输入的内容，完成你的各种指令。</p>
+<p>要启动交互式会话，请运行 Python 3 应用程序：在终端提示符下（Mac/Unix/Linux）输入 <tt class="docutils literal">python3</tt>，或在 Windows 中打开 Python 3 应用程序。</p>
+<p>如果你看到了 Python 提示符 <tt class="docutils literal">&gt;&gt;&gt;</tt>，说明交互式会话已成功启动。本书用提示符加输入的形式来展示示例交互。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="go">4</span>
+</pre></div>
+
+<p><strong>交互控制。</strong>每个会话都会保存你输入内容的历史记录。按 <tt class="docutils literal"><span class="pre">&lt;Control&gt;-P</span></tt>（上一条）和 <tt class="docutils literal"><span class="pre">&lt;Control&gt;-N</span></tt>（下一条）可以访问历史记录。<tt class="docutils literal"><span class="pre">&lt;Control&gt;-D</span></tt> 会退出会话并丢弃历史记录。在某些系统上，上下方向键也可以翻阅历史记录。</p>
+</div>
+<div class="section" id="first-example">
+<h3>1.1.4&nbsp;&nbsp;&nbsp;&nbsp;第一个例子</h3>
+<blockquote class="epigraph">
+<div class="line-block">
+<div class="line">想象把未知的事物赋形具状，</div>
+<div class="line">诗人的笔再使它们具有如实的形象，</div>
+<div class="line">空虚的无物也会有了居处和名字。</div>
+</div>
+<p class="attribution">——威廉·莎士比亚，《仲夏夜之梦》</p>
+</blockquote>
+<p>为了正式地介绍 Python，我们先从一个用到了多种语言特性的例子入手。在下一节，我们将从零开始，把这门语言一块一块地搭建起来。你可以把本节当作后续特性的预告片。</p>
+<p>Python 内置支持各种常见的编程活动，例如操作文本、显示图形以及通过互联网通信。下面这行 Python 代码</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">urllib.request</span> <span class="kn">import</span> <span class="n">urlopen</span>
+</pre></div>
+
+<p>是一条 <tt class="docutils literal">import</tt> 语句，它加载了访问互联网数据的功能。具体来说，它提供了一个名为 <tt class="docutils literal">urlopen</tt> 的函数，可以访问统一资源定位符（URL）——即互联网上某个资源的位置——处的内容。</p>
+<p><strong>语句与表达式。</strong>Python 代码由表达式和语句组成。广义上讲，计算机程序由两类指令构成：</p>
+<ol class="arabic simple">
+<li>计算某个值</li>
+<li>执行某个动作</li>
+</ol>
+<p>语句通常描述动作。当 Python 解释器执行一条语句时，它会完成相应的动作。而表达式通常描述计算。当 Python 对一个表达式求值时，它会算出该表达式的值。本章将介绍若干种语句和表达式。</p>
+<p>赋值语句</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">shakespeare</span> <span class="o">=</span> <span class="n">urlopen</span><span class="p">(</span><span class="s1">'http://composingprograms.com/shakespeare.txt'</span><span class="p">)</span>
+</pre></div>
+
+<p>把名称 <tt class="docutils literal">shakespeare</tt> 与 <tt class="docutils literal">=</tt> 之后那个表达式的值关联起来。那个表达式把 <tt class="docutils literal">urlopen</tt> 函数应用到一个 URL 上，该 URL 指向一个单独的文本文档，其中包含威廉·莎士比亚全部 37 部剧作的完整文本。</p>
+<p><strong>函数。</strong>函数封装了操纵数据的逻辑。<tt class="docutils literal">urlopen</tt> 就是一个函数。网址是一份数据，莎士比亚剧作的文本是另一份数据。从前者得到后者的过程可能很复杂，但我们只需一个简单的表达式就能运用这个过程，因为复杂性都被藏进了函数内部。函数是本章的主要话题。</p>
+<p>另一条赋值语句</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">shakespeare</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+</pre></div>
+
+<p>把名称 <tt class="docutils literal">words</tt> 关联到莎士比亚剧作中出现的所有不同单词的集合——共 33,721 个。<tt class="docutils literal">read</tt>、<tt class="docutils literal">decode</tt>、<tt class="docutils literal">split</tt> 这一串命令，每一个都作用于一个中间的计算实体：我们先从打开的 URL 中 <tt class="docutils literal">read</tt>（读取）数据，再把数据 <tt class="docutils literal">decode</tt>（解码）成文本，最后把文本 <tt class="docutils literal">split</tt>（切分）成单词。所有这些单词都被放进一个 <tt class="docutils literal">set</tt>（集合）中。</p>
+<p><strong>对象。</strong>集合（<tt class="docutils literal">set</tt>）是一种对象，它支持交集、成员判断等集合运算。对象把数据以及操纵这些数据的逻辑无缝地打包在一起，从而同时管理两者的复杂度。对象是第 2 章的主要话题。最后，表达式</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">{</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span> <span class="ow">and</span> <span class="n">w</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">words</span><span class="p">}</span>
+<span class="go">{'redder', 'drawer', 'reward', 'diaper', 'repaid'}</span>
+</pre></div>
+
+<p>是一个复合表达式，它的求值结果是所有"倒过来拼写仍然是一个单词"的莎士比亚用词所组成的集合。那段神秘的记号 <tt class="docutils literal"><span class="pre">w[::-1]</span></tt> 会枚举单词中的每个字母，而 <tt class="docutils literal"><span class="pre">-1</span></tt> 表示倒着走。在交互式会话中输入一个表达式时，Python 会把它的值打印在下一行。</p>
+<p><strong>解释器。</strong>对复合表达式求值需要一套精确的过程，以可预测的方式解释代码。实现这种过程——即对复合表达式求值——的程序就叫做解释器。解释器的设计与实现是第 3 章的主要话题。</p>
+<p>与其他计算机程序相比，编程语言的解释器在通用性上是独一无二的。Python 在设计时并没有考虑莎士比亚。然而，它极强的灵活性让我们只用寥寥几条语句和表达式就能处理海量文本。</p>
+<p>到最后，我们会发现所有这些核心概念都是紧密关联的：函数是对象，对象是函数，而解释器则兼具两者。不过，清晰地理解每一个概念及其在组织代码中的作用，才是掌握编程艺术的关键。</p>
+</div>
+<div class="section" id="errors">
+<h3>1.1.5&nbsp;&nbsp;&nbsp;&nbsp;错误</h3>
+<p>Python 正在等待你的指令。我们鼓励你大胆尝试这门语言，即使你还不了解它的全部词汇和结构。但要做好遇到错误的心理准备。计算机虽然极其快速和灵活，却也极其死板。<a class="reference external" href="http://web.stanford.edu/class/cs101/code-1-introduction.html">斯坦福大学的入门课程</a>这样描述计算机的本性：</p>
+<blockquote class="epigraph">
+<p>计算机的基本等式是：</p>
+<p><tt class="docutils literal">计算机 = 强大 + 愚蠢</tt></p>
+<p>计算机非常强大，能飞快地查看海量数据。它们每秒可以执行数十亿次操作，而每次操作都非常简单。</p>
+<p>计算机也愚蠢和脆弱得令人吃惊。它们能做的操作极其死板、简单、机械。计算机没有任何真正意义上的洞察力……它可不像电影里的 HAL 9000。至少，你不该把计算机当作某种大脑而对它心生畏惧。它骨子里是非常机械的。</p>
+<p>编程，就是一个人运用自己真正的洞察力，用计算机所能执行的这些微小而简单的操作，搭建出有用的东西。</p>
+<p class="attribution">——Francisco Cai 与 Nick Parlante，斯坦福 CS101</p>
+</blockquote>
+<p>只要你一动手试验 Python 解释器，计算机的死板就会立刻显现：哪怕是最微小的拼写和格式改动，都会导致意料之外的输出和错误。</p>
+<p>学会解读错误、诊断意外错误的成因，就叫做<em>调试</em>（debugging）。调试的一些指导原则如下：</p>
+<ol class="arabic simple">
+<li><strong>增量测试</strong>：每个写得好的程序都由小型、模块化的组件构成，这些组件可以单独测试。写完任何一段代码都要尽快试一试，以便及早发现问题，并对你的组件建立信心。</li>
+<li><strong>隔离错误</strong>：一条语句输出中的错误通常可以归咎于某个特定的模块化组件。在诊断问题时，先把错误追踪到尽可能小的代码片段，然后再着手修正。</li>
+<li><strong>检查你的假设</strong>：解释器确实会不折不扣地执行你的指令——不多也不少。当某段代码的行为与程序员所认为（或假设）的行为不符时，输出就会出乎意料。先弄清自己的假设，然后把调试精力集中在验证这些假设是否真正成立上。</li>
+<li><strong>请教他人</strong>：你不是一个人在战斗！如果看不懂某条错误信息，可以问朋友、问老师，或者问搜索引擎。如果已经定位了错误却不知道怎么修，也请别人看一眼。在集体解决问题的过程中，会分享出许多宝贵的编程知识。</li>
+</ol>
+<p>增量测试、模块化设计、精确的假设以及团队协作，是贯穿本书的主题。希望它们也能贯穿你的计算机科学生涯。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/12-elements-of-programming.html">
+  		1.2 编程要素
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

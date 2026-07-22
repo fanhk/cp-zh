@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.3 声明式编程 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html" class="active">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="declarative-programming">
+<h2>4.3&nbsp;&nbsp;&nbsp;&nbsp;声明式编程</h2>
+<p>除了流之外，数据值还经常存储在称为数据库的大型仓库中。数据库由包含数据值的数据存储以及用于检索和转换这些值的接口组成。数据库中存储的每个值称为一条<em>记录</em>（record）。结构相似的记录被分组到表中。记录通过查询（query）来检索和转换，查询是查询语言中的语句。迄今为止，当今使用最广泛的查询语言称为结构化查询语言（Structured Query Language），即 SQL（发音为 "sequel"）。</p>
+<p>SQL 是声明式编程语言的一个例子。语句并不直接描述计算，而是描述某个计算的期望结果。设计和执行产生这一结果的计算过程，是数据库系统的<em>查询解释器</em>的职责。</p>
+<p>这种交互方式与 Python 或 Scheme 的过程式编程范式有很大不同。在 Python 中，计算过程由程序员直接描述。声明式语言把过程细节抽象掉，转而专注于结果的形式。</p>
+<div class="section" id="tables">
+<h3>4.3.1&nbsp;&nbsp;&nbsp;&nbsp;表</h3>
+<p>SQL 语言是标准化的，但大多数数据库系统实现的是该语言的某种带有专有特性的自定义变体。在本文中，我们将介绍 <a class="reference external" href="http://sqlite.org">Sqlite</a> 中所实现的 SQL 的一个小子集。你可以通过<a href="http://sqlite.org/download.html">下载 Sqlite</a> 或使用这个<a class="reference external" href="http://kripken.github.io/sql.js/GUI/">在线 SQL 解释器</a>来跟随操作。</p>
+<p>表（table）也称为<em>关系</em>（relation），它有固定数量的命名且带类型的列。表的每一行表示一条数据记录，每一列都有一个值。例如，一个城市的表可能有 <tt class="docutils literal">latitude</tt>（纬度）和 <tt class="docutils literal">longitude</tt>（经度）两个存放数值的列，以及一个存放字符串的 <tt class="docutils literal">name</tt>（名称）列。每一行将通过其纬度和经度值表示一个城市的位置。</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="33%"/>
+<col width="36%"/>
+<col width="31%"/>
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head"><strong>纬度</strong></th>
+<th class="head"><strong>经度</strong></th>
+<th class="head"><strong>名称</strong></th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>38</td>
+<td>122</td>
+<td>Berkeley</td>
+</tr>
+<tr><td>42</td>
+<td>71</td>
+<td>Cambridge</td>
+</tr>
+<tr><td>45</td>
+<td>93</td>
+<td>Minneapolis</td>
+</tr>
+</tbody>
+</table>
+<p>在 SQL 语言中，可以使用 <tt class="docutils literal">select</tt> 语句创建一个单行的表，其中行值用逗号分隔，列名跟在关键字 "as" 之后。所有 SQL 语句都以分号结尾。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="mi">38</span> <span class="k">as</span> <span class="n">latitude</span><span class="p">,</span> <span class="mi">122</span> <span class="k">as</span> <span class="n">longitude</span><span class="p">,</span> <span class="ss">"Berkeley"</span> <span class="k">as</span> <span class="n">name</span><span class="p">;</span>
+<span class="go">38|122|Berkeley</span>
+</pre></div>
+<p>第二行是输出，每行对应一行数据，列之间用竖线分隔。</p>
+<p>可以通过 <cite>union</cite> 构造多行的表，它把两个表的行组合起来。构造出的表使用左表的列名。一行之内的空格不影响结果。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="mi">38</span> <span class="k">as</span> <span class="n">latitude</span><span class="p">,</span> <span class="mi">122</span> <span class="k">as</span> <span class="n">longitude</span><span class="p">,</span> <span class="ss">"Berkeley"</span> <span class="k">as</span> <span class="n">name</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span><span class="k">select</span> <span class="mi">42</span><span class="p">,</span>             <span class="mi">71</span><span class="p">,</span>               <span class="ss">"Cambridge"</span>        <span class="k">union</span>
+<span class="gp">   ...&gt; </span><span class="k">select</span> <span class="mi">45</span><span class="p">,</span>             <span class="mi">93</span><span class="p">,</span>               <span class="ss">"Minneapolis"</span><span class="p">;</span>
+<span class="go">38|122|Berkeley</span>
+<span class="go">42|71|Cambridge</span>
+<span class="go">45|93|Minneapolis</span>
+</pre></div>
+<p>可以使用 <tt class="docutils literal">create table</tt> 语句给表命名。虽然这个语句也可以用来创建空表，但我们将关注为已有的、由 <tt class="docutils literal">select</tt> 语句定义的表赋予名称的形式。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">cities</span> <span class="k">as</span>
+<span class="gp">   ...&gt; </span>   <span class="k">select</span> <span class="mi">38</span> <span class="k">as</span> <span class="n">latitude</span><span class="p">,</span> <span class="mi">122</span> <span class="k">as</span> <span class="n">longitude</span><span class="p">,</span> <span class="ss">"Berkeley"</span> <span class="k">as</span> <span class="n">name</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>   <span class="k">select</span> <span class="mi">42</span><span class="p">,</span>             <span class="mi">71</span><span class="p">,</span>               <span class="ss">"Cambridge"</span>        <span class="k">union</span>
+<span class="gp">   ...&gt; </span>   <span class="k">select</span> <span class="mi">45</span><span class="p">,</span>             <span class="mi">93</span><span class="p">,</span>               <span class="ss">"Minneapolis"</span><span class="p">;</span>
+</pre></div>
+<p>一旦表有了名字，这个名字就可以在 <tt class="docutils literal">select</tt> 语句的 <tt class="docutils literal">from</tt> 子句中使用。使用特殊的 <tt class="docutils literal">select *</tt> 形式可以显示表的所有列。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="o">*</span> <span class="k">from</span> <span class="n">cities</span><span class="p">;</span>
+<span class="go">38|122|Berkeley</span>
+<span class="go">42|71|Cambridge</span>
+<span class="go">45|93|Minneapolis</span>
+</pre></div>
+</div>
+<div class="section" id="select-statements">
+<h3>4.3.2&nbsp;&nbsp;&nbsp;&nbsp;Select 语句</h3>
+<p><tt class="docutils literal">select</tt> 语句定义一个新表，方式是列出一行中的各个值，或者更常见地，使用 <tt class="docutils literal">from</tt> 子句对现有表进行投影：</p>
+<pre class="literal-block">
+select [column description] from [existing table name]
+</pre>
+<p>结果表的列由一个逗号分隔的表达式列表描述，每个表达式对现有输入表的每一行求值。</p>
+<p>例如，我们可以创建一个两列的表，按每个城市在伯克利以北或以南多远来描述它。每一纬度对应向北 60 海里。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="mi">60</span><span class="o">*</span><span class="k">abs</span><span class="p">(</span><span class="n">latitude</span><span class="o">-</span><span class="mi">38</span><span class="p">)</span> <span class="k">from</span> <span class="n">cities</span><span class="p">;</span>
+<span class="go">Berkeley|0</span>
+<span class="go">Cambridge|240</span>
+<span class="go">Minneapolis|420</span>
+</pre></div>
+<p>列描述是一种与 Python 有许多共同特性的语言中的表达式：中缀运算符（如 + 和 %）、内置函数（如 <tt class="docutils literal">abs</tt> 和 <tt class="docutils literal">round</tt>），以及描述求值顺序的括号。这些表达式中的名字（如上面的 <tt class="docutils literal">latitude</tt>）求值为正在被投影的行中的列值。</p>
+<p>可选地，每个表达式后面可以跟关键字 <tt class="docutils literal">as</tt> 和一个列名。当整个表被赋予名字时，给每一列命名通常很有帮助，这样它就能在以后的 <tt class="docutils literal">select</tt> 语句中被引用。由简单名字描述的列会自动命名。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">distances</span> <span class="k">as</span>
+<span class="gp">   ...&gt; </span>  <span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="mi">60</span><span class="o">*</span><span class="k">abs</span><span class="p">(</span><span class="n">latitude</span><span class="o">-</span><span class="mi">38</span><span class="p">)</span> <span class="k">as</span> <span class="n">distance</span> <span class="k">from</span> <span class="n">cities</span><span class="p">;</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">distance</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span> <span class="n">name</span> <span class="k">from</span> <span class="n">distances</span><span class="p">;</span>
+<span class="go">0|Berkeley</span>
+<span class="go">48|Cambridge</span>
+<span class="go">84|Minneapolis</span>
+</pre></div>
+<p><strong>Where 子句。</strong><tt class="docutils literal">select</tt> 语句还可以包含一个带过滤表达式的 <tt class="docutils literal">where</tt> 子句。这个表达式过滤被投影的行。只有过滤表达式求值为真值的行，才会被用来产生结果表中的一行。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">cold</span> <span class="k">as</span>
+<span class="gp">   ...&gt; </span>  <span class="k">select</span> <span class="n">name</span> <span class="k">from</span> <span class="n">cities</span> <span class="k">where</span> <span class="n">latitude</span> <span class="o">&gt;</span> <span class="mi">43</span><span class="p">;</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="ss">"is cold!"</span> <span class="k">from</span> <span class="n">cold</span><span class="p">;</span>
+<span class="go">Minneapolis|is cold!</span>
+</pre></div>
+<p><strong>Order 子句。</strong><tt class="docutils literal">select</tt> 语句还可以表达对结果表的排序。<tt class="docutils literal">order</tt> 子句包含一个对每一个未被过滤的行求值的排序表达式。该表达式的结果值被用作结果表的排序标准。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">distance</span><span class="p">,</span> <span class="n">name</span> <span class="k">from</span> <span class="n">distances</span> <span class="k">order</span> <span class="k">by</span> <span class="o">-</span><span class="n">distance</span><span class="p">;</span>
+<span class="go">84|Minneapolis</span>
+<span class="go">48|Cambridge</span>
+<span class="go">0|Berkeley</span>
+</pre></div>
+<p>这些特性的组合使得 <tt class="docutils literal">select</tt> 语句能够表达把输入表投影到相关输出表的各种方式。</p>
+</div>
+<div class="section" id="joins">
+<h3>4.3.3&nbsp;&nbsp;&nbsp;&nbsp;连接</h3>
+<p>数据库通常包含多个表，而查询可能需要包含在不同表中的信息来计算期望的结果。例如，我们可能还有第二个表，描述不同城市的日均最高气温。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">temps</span> <span class="k">as</span>
+<span class="gp">   ...&gt; </span>  <span class="k">select</span> <span class="ss">"Berkeley"</span> <span class="k">as</span> <span class="n">city</span><span class="p">,</span> <span class="mi">68</span> <span class="k">as</span> <span class="n">temp</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>  <span class="k">select</span> <span class="ss">"Chicago"</span>         <span class="p">,</span> <span class="mi">59</span>         <span class="k">union</span>
+<span class="gp">   ...&gt; </span>  <span class="k">select</span> <span class="ss">"Minneapolis"</span>     <span class="p">,</span> <span class="mi">55</span><span class="p">;</span>
+</pre></div>
+<p>数据通过把多个表<em>连接</em>（join）成一个表来组合，这是数据库系统中的一项基本操作。连接的方法有很多，它们都密切相关，但在本文中我们只关注一种方法。当表被连接时，结果表为输入表中行的每一种组合包含一个新行。如果两个表连接，左表有 <span class="rawlatex">$m$</span> 行，右表有 <span class="rawlatex">$n$</span> 行，那么连接后的表将有 <span class="rawlatex">$m \cdot n$</span> 行。在 SQL 中，连接用 <tt class="docutils literal">select</tt> 语句的 <tt class="docutils literal">from</tt> 子句中以逗号分隔的表名来表达。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="o">*</span> <span class="k">from</span> <span class="n">cities</span><span class="p">,</span> <span class="n">temps</span><span class="p">;</span>
+<span class="go">38|122|Berkeley|Berkeley|68</span>
+<span class="go">38|122|Berkeley|Chicago|59</span>
+<span class="go">38|122|Berkeley|Minneapolis|55</span>
+<span class="go">42|71|Cambridge|Berkeley|68</span>
+<span class="go">42|71|Cambridge|Chicago|59</span>
+<span class="go">42|71|Cambridge|Minneapolis|55</span>
+<span class="go">45|93|Minneapolis|Berkeley|68</span>
+<span class="go">45|93|Minneapolis|Chicago|59</span>
+<span class="go">45|93|Minneapolis|Minneapolis|55</span>
+</pre></div>
+<p>连接通常伴随一个 <tt class="docutils literal">where</tt> 子句，它表达两个表之间的关系。例如，如果我们想把数据收集到一个能把纬度和气温关联起来的表中，我们会从连接中选取两边提到同一个城市的行。在 <tt class="docutils literal">cities</tt> 表中，城市名存储在名为 <tt class="docutils literal">name</tt> 的列中；在 <tt class="docutils literal">temps</tt> 表中，城市名存储在名为 <tt class="docutils literal">city</tt> 的列中。<tt class="docutils literal">where</tt> 子句可以选取连接表中这些值相等的行。在 SQL 中，数值相等用单个 <tt class="docutils literal">=</tt> 符号测试。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="n">latitude</span><span class="p">,</span> <span class="n">temp</span> <span class="k">from</span> <span class="n">cities</span><span class="p">,</span> <span class="n">temps</span> <span class="k">where</span> <span class="n">name</span> <span class="o">=</span> <span class="n">city</span><span class="p">;</span>
+<span class="go">Berkeley|38|68</span>
+<span class="go">Minneapolis|45|55</span>
+</pre></div>
+<p>表之间可能有重名的列，因此我们需要一种按表来区分列名的方法。一个表也可以与自身连接，因此我们还需要一种区分表的方法。为此，SQL 允许我们在 <tt class="docutils literal">from</tt> 子句中使用关键字 <tt class="docutils literal">as</tt> 给表起别名，并使用点表达式引用特定表中的列。下面的 <tt class="docutils literal">select</tt> 语句计算不相等城市对之间的温差。<tt class="docutils literal">where</tt> 子句中的字母顺序约束确保每个城市对在结果中只出现一次。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">a</span><span class="p">.</span><span class="n">city</span><span class="p">,</span> <span class="n">b</span><span class="p">.</span><span class="n">city</span><span class="p">,</span> <span class="n">a</span><span class="p">.</span><span class="n">temp</span> <span class="o">-</span> <span class="n">b</span><span class="p">.</span><span class="n">temp</span>
+<span class="gp">   ...&gt; </span>       <span class="k">from</span> <span class="n">temps</span> <span class="k">as</span> <span class="n">a</span><span class="p">,</span> <span class="n">temps</span> <span class="k">as</span> <span class="n">b</span> <span class="k">where</span> <span class="n">a</span><span class="p">.</span><span class="n">city</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">.</span><span class="n">city</span><span class="p">;</span>
+<span class="go">Berkeley|Chicago|10</span>
+<span class="go">Berkeley|Minneapolis|15</span>
+<span class="go">Chicago|Minneapolis|5</span>
+</pre></div>
+<p>我们在 SQL 中组合表的两种手段——join 和 union——为语言提供了很强的表达能力。</p>
+</div>
+<div class="section" id="interpreting-sql">
+<h3>4.3.4&nbsp;&nbsp;&nbsp;&nbsp;解释 SQL</h3>
+<p>为了给我们目前介绍的 SQL 子集创建一个解释器，我们需要创建表的表示、针对文本形式语句的解析器，以及针对解析后语句的求值器。<a class="reference external" href="http://composingprograms.com/examples/sql/sql_exec.py">sql</a> 解释器示例包含了所有这些组件，提供了一个简单但功能完整的声明式语言解释器演示。</p>
+<p>在这个实现中，每个表有自己的类，表中的每一行用其表类的一个实例表示。一行对应表中每一列有一个属性，而一个表就是行的序列。</p>
+<p>表的类使用 Python 标准库 <tt class="docutils literal">collections</tt> 包中的 <a class="reference external" href="https://docs.python.org/3/library/collections.html#collections.namedtuple">namedtuple</a> 函数创建，它返回 <tt class="docutils literal">tuple</tt> 的一个新子类，为元组中的每个元素命名。</p>
+<p>考虑上一节中的 <tt class="docutils literal">cities</tt> 表，重复如下。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">cities</span> <span class="k">as</span>
+<span class="gp">   ...&gt; </span>   <span class="k">select</span> <span class="mi">38</span> <span class="k">as</span> <span class="n">latitude</span><span class="p">,</span> <span class="mi">122</span> <span class="k">as</span> <span class="n">longitude</span><span class="p">,</span> <span class="ss">"Berkeley"</span> <span class="k">as</span> <span class="n">name</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>   <span class="k">select</span> <span class="mi">42</span><span class="p">,</span>             <span class="mi">71</span><span class="p">,</span>               <span class="ss">"Cambridge"</span>        <span class="k">union</span>
+<span class="gp">   ...&gt; </span>   <span class="k">select</span> <span class="mi">45</span><span class="p">,</span>             <span class="mi">93</span><span class="p">,</span>               <span class="ss">"Minneapolis"</span><span class="p">;</span>
+</pre></div>
+<p>下面的 Python 语句为这个表构造一个表示。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">collections</span> <span class="kn">import</span> <span class="n">namedtuple</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CitiesRow</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Row"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="n">CitiesRow</span><span class="p">(</span><span class="mi">38</span><span class="p">,</span> <span class="mi">122</span><span class="p">,</span> <span class="s2">"Berkeley"</span><span class="p">),</span>
+<span class="gp">    </span>          <span class="n">CitiesRow</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span>  <span class="mi">71</span><span class="p">,</span> <span class="s2">"Cambridge"</span><span class="p">),</span>
+<span class="gp">    </span>          <span class="n">CitiesRow</span><span class="p">(</span><span class="mi">43</span><span class="p">,</span>  <span class="mi">93</span><span class="p">,</span> <span class="s2">"Minneapolis"</span><span class="p">)]</span>
+</pre></div>
+<p><tt class="docutils literal">select</tt> 语句的结果可以用序列操作来解释。考虑上一节中的 <tt class="docutils literal">distances</tt> 表，重复如下。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">distances</span> <span class="k">as</span>
+<span class="gp">   ...&gt; </span>  <span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="mi">60</span><span class="o">*</span><span class="k">abs</span><span class="p">(</span><span class="n">latitude</span><span class="o">-</span><span class="mi">38</span><span class="p">)</span> <span class="k">as</span> <span class="n">distance</span> <span class="k">from</span> <span class="n">cities</span><span class="p">;</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">distance</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span> <span class="n">name</span> <span class="k">from</span> <span class="n">distances</span><span class="p">;</span>
+<span class="go">0|Berkeley</span>
+<span class="go">48|Cambridge</span>
+<span class="go">84|Minneapolis</span>
+</pre></div>
+<p>这个表由 <tt class="docutils literal">cities</tt> 表的 <tt class="docutils literal">name</tt> 和 <tt class="docutils literal">latitude</tt> 列生成。这个结果表可以通过在输入表的行上映射一个函数来生成，这个函数为每个 <tt class="docutils literal">CitiesRow</tt> 返回一个 <tt class="docutils literal">DistancesRow</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">DistancesRow</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Row"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"distance"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">select</span><span class="p">(</span><span class="n">cities_row</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">latitude</span><span class="p">,</span> <span class="n">longitude</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">cities_row</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">DistancesRow</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mi">60</span><span class="o">*</span><span class="nb">abs</span><span class="p">(</span><span class="n">latitude</span><span class="o">-</span><span class="mi">38</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">distances</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">select</span><span class="p">,</span> <span class="n">cities</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">distances</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="go">Row(name='Berkeley', distance=0)</span>
+<span class="go">Row(name='Cambridge', distance=240)</span>
+<span class="go">Row(name='Minneapolis', distance=300)</span>
+</pre></div>
+<p>我们的 SQL 解释器的设计推广了这种方法。<tt class="docutils literal">select</tt> 语句表示为 <tt class="docutils literal">Select</tt> 类的一个实例，它由 select 语句的各个子句构造而成。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Select</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="sd">"""select [columns] from [tables] where [condition] order by [order]."""</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">order</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">columns</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">tables</span> <span class="o">=</span> <span class="n">tables</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">condition</span> <span class="o">=</span> <span class="n">condition</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span> <span class="o">=</span> <span class="n">order</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">make_row</span> <span class="o">=</span> <span class="n">create_make_row</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="sd">"""Join, filter, sort, and map rows from tables to columns."""</span>
+<span class="gp">    </span>        <span class="n">from_rows</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tables</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">filtered_rows</span> <span class="o">=</span> <span class="nb">filter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filter</span><span class="p">,</span> <span class="n">from_rows</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">ordered_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">filtered_rows</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">make_row</span><span class="p">,</span> <span class="n">ordered_rows</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">condition</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="nb">eval</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">condition</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">sort</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="nb">eval</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">rows</span>
+</pre></div>
+<p><tt class="docutils literal">execute</tt> 方法连接输入表，过滤并排序结果行，然后把一个名为 <tt class="docutils literal">make_row</tt> 的函数映射到这些结果行上。<tt class="docutils literal">make_row</tt> 函数在 <tt class="docutils literal">Select</tt> 构造器中通过调用 <tt class="docutils literal">create_make_row</tt> 创建——这是一个高阶函数，它为结果表创建一个新类，并定义如何把输入行投影为输出行。（该函数的一个带有更多错误处理和特殊情况的版本出现在 <a class="reference external" href="http://composingprograms.com/examples/sql/sql_exec.py">sql</a> 中。）</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">create_make_row</span><span class="p">(</span><span class="n">description</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a function from an input environment (dict) to an output row.</span>
+<span class="gp">    </span><span class="sd">    description -- a comma-separated list of [expression] as [column name]</span>
+<span class="gp">    </span><span class="sd">    """</span>
+<span class="gp">    </span>    <span class="n">columns</span> <span class="o">=</span> <span class="n">description</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">", "</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">expressions</span><span class="p">,</span> <span class="n">names</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="s2">" as "</span> <span class="ow">in</span> <span class="n">column</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">expression</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" as "</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">expression</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">column</span><span class="p">,</span> <span class="n">column</span>
+<span class="gp">    </span>        <span class="n">expressions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">expression</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">row</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Row"</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="k">lambda</span> <span class="n">env</span><span class="p">:</span> <span class="n">row</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="nb">eval</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">expressions</span><span class="p">])</span>
+</pre></div>
+<p>最后，我们需要定义创建输入行的 <tt class="docutils literal">join</tt> 函数。给定一个 <tt class="docutils literal">env</tt> 字典，其中包含以名字为键的现有表（行的列表），<tt class="docutils literal">join</tt> 函数使用 <tt class="docutils literal">itertools</tt> 包中的 <a class="reference external" href="https://docs.python.org/3/library/itertools.html#itertools.product">product</a> 函数把输入表中行的所有组合归集在一起。它在连接后的行上映射一个名为 <tt class="docutils literal">make_env</tt> 的函数，这个函数把行的每个组合转换成一个字典，以便用于表达式求值。（该函数的一个带有更多错误处理和特殊情况的版本出现在 <a class="reference external" href="http://composingprograms.com/examples/sql/sql_exec.py">sql</a> 中。）</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">itertools</span> <span class="kn">import</span> <span class="n">product</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">join</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return an iterator over dictionaries from names to values in a row.</span>
+<span class="gp">    </span><span class="sd">    tables -- a comma-separate sequences of table names</span>
+<span class="gp">    </span><span class="sd">    env    -- a dictionary from global names to tables</span>
+<span class="gp">    </span><span class="sd">    """</span>
+<span class="gp">    </span>    <span class="n">names</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">", "</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">joined_rows</span> <span class="o">=</span> <span class="n">product</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">env</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">])</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">rows</span><span class="p">:</span> <span class="n">make_env</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">names</span><span class="p">),</span> <span class="n">joined_rows</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">make_env</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">names</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Create an environment of names bound to values."""</span>
+<span class="gp">    </span>    <span class="n">env</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">rows</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">_fields</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">env</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">env</span>
+</pre></div>
+<p>上面，<tt class="docutils literal">row._fields</tt> 求值为包含该 <tt class="docutils literal">row</tt> 的表的列名。<tt class="docutils literal">_fields</tt> 属性之所以存在，是因为 <tt class="docutils literal">row</tt> 的类型是一个 <tt class="docutils literal">namedtuple</tt> 类。</p>
+<p>我们的解释器已经完整到足以执行 <tt class="docutils literal">select</tt> 语句了。例如，我们可以计算所有其他城市距伯克利的纬度距离，并按它们的经度排序。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">env</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cities"</span><span class="p">:</span> <span class="n">cities</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">select</span> <span class="o">=</span> <span class="n">Select</span><span class="p">(</span><span class="s2">"name, 60*abs(latitude-38) as distance"</span><span class="p">,</span>
+<span class="gp">    </span>                <span class="s2">"cities"</span><span class="p">,</span> <span class="s2">"name != 'Berkeley'"</span><span class="p">,</span> <span class="s2">"-longitude"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">select</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="go">Row(name='Minneapolis', distance=300)</span>
+<span class="go">Row(name='Cambridge', distance=240)</span>
+</pre></div>
+<p>上面的例子等价于下面的 SQL 语句。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="mi">60</span><span class="o">*</span><span class="k">abs</span><span class="p">(</span><span class="n">latitude</span><span class="o">-</span><span class="mi">38</span><span class="p">)</span> <span class="k">as</span> <span class="n">distance</span>
+<span class="gp">   ...&gt; </span>       <span class="k">from</span> <span class="n">cities</span> <span class="k">where</span> <span class="n">name</span> <span class="o">!=</span> <span class="ss">"Berkeley"</span> <span class="k">order</span> <span class="k">by</span> <span class="o">-</span><span class="n">longitude</span><span class="p">;</span>
+<span class="go">Minneapolis|420</span>
+<span class="go">Cambridge|240</span>
+</pre></div>
+<p>我们还可以把这个结果表存到环境中，并把它与 <tt class="docutils literal">cities</tt> 表连接，检索每个城市的经度。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">env</span><span class="p">[</span><span class="s2">"distances"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">select</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">env</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">joined</span> <span class="o">=</span> <span class="n">Select</span><span class="p">(</span><span class="s2">"cities.name as name, distance, longitude"</span><span class="p">,</span> <span class="s2">"cities, distances"</span><span class="p">,</span>
+<span class="gp">    </span>                <span class="s2">"cities.name == distances.name"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">joined</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="go">Row(name='Cambridge', distance=240, longitude=71)</span>
+<span class="go">Row(name='Minneapolis', distance=300, longitude=93)</span>
+</pre></div>
+<p>上面的例子等价于下面的 SQL 语句。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">cities</span><span class="p">.</span><span class="n">name</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="n">longitude</span>
+<span class="gp">   ...&gt; </span>       <span class="k">from</span> <span class="n">cities</span><span class="p">,</span> <span class="n">distances</span> <span class="k">where</span> <span class="n">cities</span><span class="p">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">distances</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+<span class="go">Cambridge|240|71</span>
+<span class="go">Minneapolis|420|93</span>
+</pre></div>
+<p>完整的 <a class="reference external" href="http://composingprograms.com/examples/sql/sql_exec.py">sql</a> 示例程序还包含一个简单的 <tt class="docutils literal">select</tt> 语句解析器，以及 <tt class="docutils literal">create table</tt> 和 <tt class="docutils literal">union</tt> 的 <tt class="docutils literal">execute</tt> 方法。这个解释器可以正确执行本文迄今包含的所有 SQL 语句。虽然这个简单的解释器只实现了完整的结构化查询语言的一小部分，但它的结构展示了序列处理操作与查询语言之间的关系。</p>
+<p><strong>查询计划。</strong>声明式语言描述结果的形式，但不显式描述结果应如何计算。这个解释器总是通过连接、过滤、排序，然后投影输入行来计算结果行。然而，可能存在计算同一结果的更高效方法，查询解释器可以在它们之间自由选择。为计算查询结果选择高效的过程，是数据库系统的核心特性。</p>
+<p>例如，考虑上面最后那个 select 语句。同样的结果可以不先计算 <tt class="docutils literal">cities</tt> 和 <tt class="docutils literal">distances</tt> 的连接再过滤，而是先按 <tt class="docutils literal">name</tt> 列对两个表排序，然后在线性遍历排序后的表的过程中只连接同名的行。当表很大时，查询计划选择带来的效率提升可能非常可观。</p>
+</div>
+<div class="section" id="recursive-select-statements">
+<h3>4.3.5&nbsp;&nbsp;&nbsp;&nbsp;递归 Select 语句</h3>
+<p>Select 语句可以选择性地包含一个 <tt class="docutils literal">with</tt> 子句，它生成并命名在计算最终结果时使用的额外表。select 语句的完整语法（不包括 union）具有以下形式：</p>
+<pre class="literal-block">
+with [tables] select [columns] from [names] where [condition] order by [order]
+</pre>
+<p>我们已经演示了 <tt class="docutils literal">[columns]</tt> 和 <tt class="docutils literal">[names]</tt> 允许的值。<tt class="docutils literal">[condition]</tt> 和 <tt class="docutils literal">[order]</tt> 是可以对输入行求值的表达式。<tt class="docutils literal">[tables]</tt> 部分是逗号分隔的表描述列表，其形式为：</p>
+<pre class="literal-block">
+[table name]([column names]) as ([select statement])
+</pre>
+<p>任何 <tt class="docutils literal">select</tt> 语句都可以用来描述 <tt class="docutils literal">[tables]</tt> 中的一个表。</p>
+<p>例如，下面的 <tt class="docutils literal">with</tt> 子句声明了一个包含城市及其所属州的 <tt class="docutils literal">states</tt> 表。<tt class="docutils literal">select</tt> 语句计算同一州内的城市对。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">with</span>
+<span class="gp">   ...&gt; </span>  <span class="n">states</span><span class="p">(</span><span class="n">city</span><span class="p">,</span> <span class="k">state</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="ss">"Berkeley"</span><span class="p">,</span>  <span class="ss">"California"</span>    <span class="k">union</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="ss">"Boston"</span><span class="p">,</span>    <span class="ss">"Massachusetts"</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="ss">"Cambridge"</span><span class="p">,</span> <span class="ss">"Massachusetts"</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="ss">"Chicago"</span><span class="p">,</span>   <span class="ss">"Illinois"</span>      <span class="k">union</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="ss">"Pasadena"</span><span class="p">,</span>  <span class="ss">"California"</span>
+<span class="gp">   ...&gt; </span>  <span class="p">)</span>
+<span class="gp">   ...&gt; </span><span class="k">select</span> <span class="n">a</span><span class="p">.</span><span class="n">city</span><span class="p">,</span> <span class="n">b</span><span class="p">.</span><span class="n">city</span><span class="p">,</span> <span class="n">a</span><span class="p">.</span><span class="k">state</span> <span class="k">from</span> <span class="n">states</span> <span class="k">as</span> <span class="n">a</span><span class="p">,</span> <span class="n">states</span> <span class="k">as</span> <span class="n">b</span>
+<span class="gp">   ...&gt; </span>       <span class="k">where</span> <span class="n">a</span><span class="p">.</span><span class="k">state</span> <span class="o">=</span> <span class="n">b</span><span class="p">.</span><span class="k">state</span> <span class="k">and</span> <span class="n">a</span><span class="p">.</span><span class="n">city</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">.</span><span class="n">city</span><span class="p">;</span>
+<span class="go">Berkeley|Pasadena|California</span>
+<span class="go">Boston|Cambridge|Massachusetts</span>
+</pre></div>
+<p>在 <tt class="docutils literal">with</tt> 子句中定义的表可以有单个递归情形，用其他输出行来定义输出行。例如，下面的 <tt class="docutils literal">with</tt> 子句定义了一个 5 到 15 的整数表，并从中选出奇数求平方。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">with</span>
+<span class="gp">   ...&gt; </span>  <span class="n">ints</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="mi">5</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span> <span class="k">from</span> <span class="n">ints</span> <span class="k">where</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">15</span>
+<span class="gp">   ...&gt; </span>  <span class="p">)</span>
+<span class="gp">   ...&gt; </span><span class="k">select</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="o">*</span><span class="n">n</span> <span class="k">from</span> <span class="n">ints</span> <span class="k">where</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="go">5|25</span>
+<span class="go">7|49</span>
+<span class="go">9|81</span>
+<span class="go">11|121</span>
+<span class="go">13|169</span>
+<span class="go">15|225</span>
+</pre></div>
+<p><tt class="docutils literal">with</tt> 子句中可以定义多个表，用逗号分隔。下面的例子从整数表、它们的平方表以及平方对之和的表中计算出所有的勾股数（毕达哥拉斯三元组）。勾股数由整数 $a$、$b$ 和 $c$ 组成，满足 $a^2 + b^2 = c^2$。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">with</span>
+<span class="gp">   ...&gt; </span>  <span class="n">ints</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="mi">1</span> <span class="k">union</span> <span class="k">select</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span> <span class="k">from</span> <span class="n">ints</span> <span class="k">where</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">20</span>
+<span class="gp">   ...&gt; </span>  <span class="p">),</span>
+<span class="gp">   ...&gt; </span>  <span class="n">squares</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">xx</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="o">*</span><span class="n">n</span> <span class="k">from</span> <span class="n">ints</span>
+<span class="gp">   ...&gt; </span>  <span class="p">),</span>
+<span class="gp">   ...&gt; </span>  <span class="n">sum_of_squares</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="k">sum</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">.</span><span class="n">xx</span> <span class="o">+</span> <span class="n">b</span><span class="p">.</span><span class="n">xx</span>
+<span class="gp">   ...&gt; </span>           <span class="k">from</span> <span class="n">squares</span> <span class="k">as</span> <span class="n">a</span><span class="p">,</span> <span class="n">squares</span> <span class="k">as</span> <span class="n">b</span> <span class="k">where</span> <span class="n">a</span><span class="p">.</span><span class="n">x</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">.</span><span class="n">x</span>
+<span class="gp">   ...&gt; </span>  <span class="p">)</span>
+<span class="gp">   ...&gt; </span><span class="k">select</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span> <span class="k">from</span> <span class="n">squares</span><span class="p">,</span> <span class="n">sum_of_squares</span> <span class="k">where</span> <span class="k">sum</span> <span class="o">=</span> <span class="n">xx</span><span class="p">;</span>
+<span class="go">3|4|5</span>
+<span class="go">6|8|10</span>
+<span class="go">5|12|13</span>
+<span class="go">9|12|15</span>
+<span class="go">8|15|17</span>
+<span class="go">12|16|20</span>
+</pre></div>
+<p>设计递归查询需要确保每个输入行中都包含计算结果行所需的适当信息。例如，要计算斐波那契数，输入行不仅需要当前元素，还需要前一个元素，才能计算下一个元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">with</span>
+<span class="gp">   ...&gt; </span>  <span class="n">fib</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="k">current</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="k">union</span>
+<span class="gp">   ...&gt; </span>    <span class="k">select</span> <span class="k">current</span><span class="p">,</span> <span class="n">previous</span><span class="o">+</span><span class="k">current</span> <span class="k">from</span> <span class="n">fib</span>
+<span class="gp">   ...&gt; </span>    <span class="k">where</span> <span class="k">current</span> <span class="o">&lt;=</span> <span class="mi">100</span>
+<span class="gp">   ...&gt; </span>  <span class="p">)</span>
+<span class="gp">   ...&gt; </span><span class="k">select</span> <span class="n">previous</span> <span class="k">from</span> <span class="n">fib</span><span class="p">;</span>
+<span class="go">0</span>
+<span class="go">1</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+<span class="go">5</span>
+<span class="go">8</span>
+<span class="go">13</span>
+<span class="go">21</span>
+<span class="go">34</span>
+<span class="go">55</span>
+<span class="go">89</span>
+</pre></div>
+<p>这些例子表明，即使在声明式语言中，递归也是一种强大的组合手段。</p>
+<p><strong>构造字符串。</strong>在 SQL 中，可以使用 <tt class="docutils literal">||</tt> 运算符把两个字符串连接成更长的字符串。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">with</span> <span class="n">wall</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">as</span> <span class="p">(</span>
+<span class="go">  ....&gt;   select 99 union select 98 union select 97</span>
+<span class="go">  ....&gt; )</span>
+<span class="go">  ....&gt; select n || " bottles" from wall;</span>
+<span class="go">99 bottles</span>
+<span class="go">98 bottles</span>
+<span class="go">97 bottles</span>
+</pre></div>
+<p>这个特性可以用来通过连接短语构造句子。例如，构造一个英语句子的一种方法是连接一个主语名词短语、一个动词和一个宾语名词短语。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">nouns</span> <span class="k">as</span>
+<span class="go">  ....&gt;   select "the dog" as phrase union</span>
+<span class="go">  ....&gt;   select "the cat"           union</span>
+<span class="go">  ....&gt;   select "the bird";</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">subject</span><span class="p">.</span><span class="n">phrase</span> <span class="o">||</span> <span class="ss">" chased "</span> <span class="o">||</span> <span class="k">object</span><span class="p">.</span><span class="n">phrase</span>
+<span class="go">  ....&gt;        from nouns as subject, nouns as object</span>
+<span class="go">  ....&gt;        where subject.phrase != object.phrase;</span>
+<span class="go">the bird chased the cat</span>
+<span class="go">the bird chased the dog</span>
+<span class="go">the cat chased the bird</span>
+<span class="go">the cat chased the dog</span>
+<span class="go">the dog chased the bird</span>
+<span class="go">the dog chased the cat</span>
+</pre></div>
+<p>作为练习，请使用递归的局部表生成这样的句子："the dog that chased the cat that chased the bird also chased the bird."</p>
+</div>
+<div class="section" id="aggregation-and-grouping">
+<h3>4.3.6&nbsp;&nbsp;&nbsp;&nbsp;聚合与分组</h3>
+<p>目前介绍的 <tt class="docutils literal">select</tt> 语句可以连接、投影和操纵单个行。此外，<tt class="docutils literal">select</tt> 语句还可以对多行执行聚合操作。聚合函数 <tt class="docutils literal">max</tt>、<tt class="docutils literal">min</tt>、<tt class="docutils literal">count</tt> 和 <tt class="docutils literal">sum</tt> 返回一列中值的最大值、最小值、个数和总和。通过定义多个列，可以把多个聚合函数应用到同一组行上。只有被 <tt class="docutils literal">where</tt> 子句包含的行才会纳入聚合。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">create</span> <span class="k">table</span> <span class="n">animals</span> <span class="k">as</span>
+<span class="go">  ....&gt;   select "dog" as name, 4 as legs, 20 as weight union</span>
+<span class="go">  ....&gt;   select "cat"        , 4        , 10           union</span>
+<span class="go">  ....&gt;   select "ferret"     , 4        , 10           union</span>
+<span class="go">  ....&gt;   select "t-rex"      , 2        , 12000        union</span>
+<span class="go">  ....&gt;   select "penguin"    , 2        , 10           union</span>
+<span class="go">  ....&gt;   select "bird"       , 2        , 6;</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">max</span><span class="p">(</span><span class="n">legs</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span><span class="p">;</span>
+<span class="go">4</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">sum</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span><span class="p">;</span>
+<span class="go">12056</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">min</span><span class="p">(</span><span class="n">legs</span><span class="p">),</span> <span class="k">max</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">where</span> <span class="n">name</span> <span class="o">&lt;&gt;</span> <span class="ss">"t-rex"</span><span class="p">;</span>
+<span class="go">2|20</span>
+</pre></div>
+<p><tt class="docutils literal">distinct</tt> 关键字确保列中重复的值不会被纳入聚合。<tt class="docutils literal">animals</tt> 表中 <tt class="docutils literal">legs</tt> 只出现两个不同的值。特殊的 <tt class="docutils literal"><span class="pre">count(*)</span></tt> 语法统计行数。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">count</span><span class="p">(</span><span class="n">legs</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span><span class="p">;</span>
+<span class="go">6</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span><span class="p">;</span>
+<span class="go">6</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">count</span><span class="p">(</span><span class="k">distinct</span> <span class="n">legs</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span><span class="p">;</span>
+<span class="go">2</span>
+</pre></div>
+<p>这些 <tt class="docutils literal">select</tt> 语句每一个都产生了一个单行的表。<tt class="docutils literal">select</tt> 语句的 <tt class="docutils literal">group by</tt> 和 <tt class="docutils literal">having</tt> 子句用于把行划分成组，并只选取组的子集。<tt class="docutils literal">having</tt> 子句或列描述中的任何聚合函数都将独立地应用于每个组，而不是表中的整个行集。</p>
+<p>例如，要从这个表中计算四腿动物和两腿动物各自的最大体重，下面的第一条语句把狗和猫归为一组，把鸟归为单独一组。结果表明，两腿动物的最大体重是 3（鸟），四腿动物的最大体重是 20（狗）。第二个查询列出 <tt class="docutils literal">legs</tt> 列中至少有两个不同名字的值。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">legs</span><span class="p">,</span> <span class="k">max</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">group</span> <span class="k">by</span> <span class="n">legs</span><span class="p">;</span>
+<span class="go">2|12000</span>
+<span class="go">4|20</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">weight</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">group</span> <span class="k">by</span> <span class="n">weight</span> <span class="k">having</span> <span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">;</span>
+<span class="go">10</span>
+</pre></div>
+<p><tt class="docutils literal">group by</tt> 子句中可以出现多个列和完整的表达式，结果的每一种唯一值组合都会形成一个组。通常，用于分组的表达式也会出现在列描述中，这样就很容易识别每个结果行来自哪个组。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">max</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">group</span> <span class="k">by</span> <span class="n">legs</span><span class="p">,</span> <span class="n">weight</span> <span class="k">order</span> <span class="k">by</span> <span class="n">name</span><span class="p">;</span>
+<span class="go">bird</span>
+<span class="go">dog</span>
+<span class="go">ferret</span>
+<span class="go">penguin</span>
+<span class="go">t-rex</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">max</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="n">legs</span><span class="p">,</span> <span class="n">weight</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">group</span> <span class="k">by</span> <span class="n">legs</span><span class="p">,</span> <span class="n">weight</span>
+<span class="go">  ....&gt;   having max(weight) &lt; 100;</span>
+<span class="go">bird|2|6</span>
+<span class="go">penguin|2|10</span>
+<span class="go">ferret|4|10</span>
+<span class="go">dog|4|20</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">),</span> <span class="n">weight</span><span class="o">/</span><span class="n">legs</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">group</span> <span class="k">by</span> <span class="n">weight</span><span class="o">/</span><span class="n">legs</span><span class="p">;</span>
+<span class="go">2|2</span>
+<span class="go">1|3</span>
+<span class="go">2|5</span>
+<span class="go">1|6000</span>
+</pre></div>
+<p><tt class="docutils literal">having</tt> 子句可以包含与 <tt class="docutils literal">where</tt> 子句相同的过滤，但还可以包含对聚合函数的调用。为了最快的执行速度和最清晰的语言使用，基于行内容过滤单个行的条件应出现在 <tt class="docutils literal">where</tt> 子句中，而 <tt class="docutils literal">having</tt> 子句应只在条件需要聚合时使用（比如为一个组指定最小的 <tt class="docutils literal">count</tt>）。</p>
+<p>使用 <tt class="docutils literal">group by</tt> 子句时，列描述可以包含不进行聚合的表达式。在某些情况下，SQL 解释器会从与另一个包含聚合的列相对应的行中选取值。例如，下面的语句给出了具有最大 <tt class="docutils literal">weight</tt> 的动物的 <tt class="docutils literal">name</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="k">max</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span><span class="p">;</span>
+<span class="go">t-rex|12000</span>
+<span class="gp">sqlite&gt; </span><span class="k">select</span> <span class="n">name</span><span class="p">,</span> <span class="n">legs</span><span class="p">,</span> <span class="k">max</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="k">from</span> <span class="n">animals</span> <span class="k">group</span> <span class="k">by</span> <span class="n">legs</span><span class="p">;</span>
+<span class="go">t-rex|2|12000</span>
+<span class="go">dog|4|20</span>
+</pre></div>
+<p>然而，每当与聚合对应的行不明确时（例如，用 <tt class="docutils literal">count</tt> 而不是 <tt class="docutils literal">max</tt> 聚合时），所选的值可能是任意的。为了最清晰、最可预测地使用语言，包含 <tt class="docutils literal">group by</tt> 子句的 <tt class="docutils literal">select</tt> 语句应至少包含一个聚合列，并且只有当非聚合列的内容可以从聚合中预测时才包含它们。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/44-logic-programming.html">
+  		4.4 逻辑编程
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

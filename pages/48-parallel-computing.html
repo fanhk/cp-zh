@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.8 并行计算 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html" class="active">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="parallel-computing">
+<h2>4.8&nbsp;&nbsp;&nbsp;&nbsp;并行计算</h2>
+<p>从 20 世纪 70 年代到 21 世纪头十年中期，单个处理器核心的速度以指数速率增长。这种速度提升很大程度上是通过提高<em>时钟频率</em>——处理器执行基本操作的速率——实现的。然而，由于功耗和发热的约束，这种指数增长在 21 世纪头十年中期戛然而止，此后单个处理器核心的速度提升缓慢得多。取而代之，CPU 制造商开始在单个处理器中放置多个核心，使更多的操作能够并发执行。</p>
+<p>并行并不是一个新概念。大规模并行机器已经使用了几十年，主要用于科学计算和数据分析。即使在只有单个处理器核心的个人计算机上，操作系统和解释器也早已提供了并发抽象。这是通过<em>上下文切换</em>——即在不同任务之间快速切换而不等待它们完成——实现的。因此，即使只有单个处理核心，多个程序也可以在同一台机器上并发运行。</p>
+<p>鉴于当前处理器核心数量不断增加的趋势，各个应用程序现在必须利用并行才能运行得更快。在单个程序内部，必须这样安排计算：让尽可能多的工作并行完成。然而，并行为编写正确代码带来了新的挑战，尤其是在存在共享的可变状态的情况下。</p>
+<p>对于那些可以在函数式模型中高效求解、没有共享可变状态的问题，并行带来的麻烦很少。纯函数提供<em>引用透明性</em>（referential transparency），这意味着表达式可以用它们的值替换，反之亦然，而不影响程序的行为。这使得互不依赖的表达式可以并行求值。如上一节所述，MapReduce 框架允许以最小的程序员工作量指定并并行运行函数式程序。</p>
+<p>遗憾的是，并非所有问题都能用函数式编程高效求解。伯克利的 View 项目在科学与工程领域中识别出了<a class="reference external" href="http://view.eecs.berkeley.edu/wiki/Dwarf_Mine">十三种常见的计算模式</a>，其中只有一种是 MapReduce。其余的模式都需要共享状态。</p>
+<p>在本节的余下部分，我们将看到可变的共享状态会如何给并行程序引入缺陷，以及防止此类缺陷的若干方法。我们将结合两个应用来考察这些技术：一个 Web <a class="reference external" href="../examples/parallel/crawler.py.html">爬虫</a>和一个粒子<a class="reference external" href="../examples/parallel/particle.py.html">模拟器</a>。</p>
+<div class="section" id="parallelism-in-python">
+<h3>4.8.1&nbsp;&nbsp;&nbsp;&nbsp;Python 中的并行</h3>
+<p>在深入探讨并行的细节之前，让我们先了解 Python 对并行计算的支持。Python 提供两种并行执行的手段：线程（threading）和多进程（multiprocessing）。</p>
+<p><strong>线程。</strong>在<em>线程</em>方式中，单个解释器内存在多个执行"线程"。每个线程独立地执行代码，尽管它们共享相同的数据。然而，Python 的主要实现 CPython 解释器一次只在一个线程中解释代码，通过在它们之间切换来提供并行的假象。另一方面，解释器之外的操作，比如写文件或访问网络，则可以并行运行。</p>
+<p><tt class="docutils literal">threading</tt> 模块包含用于创建和同步线程的类。下面是一个简单的多线程程序示例：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">threading</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">thread_hello</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="n">other</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">thread_say_hello</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">())</span>
+<span class="gp">    </span>    <span class="n">other</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="gp">    </span>    <span class="n">thread_say_hello</span><span class="p">()</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">thread_say_hello</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'hello from'</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">thread_hello</span><span class="p">()</span>
+<span class="go">hello from Thread-1</span>
+<span class="go">hello from MainThread</span>
+</pre></div>
+<p><tt class="docutils literal">Thread</tt> 构造器创建一个新线程。它需要一个新线程应运行的目标函数，以及传给该函数的参数。在 <tt class="docutils literal">Thread</tt> 对象上调用 <tt class="docutils literal">start</tt> 将其标记为就绪可运行。<tt class="docutils literal">current_thread</tt> 函数返回与当前执行线程关联的 <tt class="docutils literal">Thread</tt> 对象。</p>
+<p>在这个例子中，两次打印可以以任何顺序发生，因为我们没有以任何方式同步它们。</p>
+<p><strong>多进程。</strong>Python 还支持<em>多进程</em>，它允许程序派生多个解释器，即多个<em>进程</em>，每个进程都可以独立运行代码。这些进程通常不共享数据，因此任何共享状态都必须在进程之间传递。另一方面，进程按照底层操作系统和硬件提供的并行程度并行执行。因此，如果 CPU 有多个处理器核心，Python 进程可以真正地并发运行。</p>
+<p><tt class="docutils literal">multiprocessing</tt> 模块包含用于创建和同步进程的类。下面是使用进程的 hello 示例：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">multiprocessing</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">process_hello</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="n">other</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">process_say_hello</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">())</span>
+<span class="gp">    </span>    <span class="n">other</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="gp">    </span>    <span class="n">process_say_hello</span><span class="p">()</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">process_say_hello</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'hello from'</span><span class="p">,</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">current_process</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">process_hello</span><span class="p">()</span>
+<span class="go">hello from MainProcess</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hello</span> <span class="kn">from</span> <span class="nn">Process</span><span class="o">-</span><span class="mi">1</span>
+</pre></div>
+<p>如这个例子所示，<tt class="docutils literal">multiprocessing</tt> 中的许多类和函数都与 <tt class="docutils literal">threading</tt> 中的类似。这个例子还展示了缺乏同步会如何影响共享状态——在这里，显示器可以被视为共享状态：交互式进程的解释器提示符出现在了另一个进程的打印输出之前。</p>
+</div>
+<div class="section" id="the-problem-with-shared-state">
+<h3>4.8.2&nbsp;&nbsp;&nbsp;&nbsp;共享状态的问题</h3>
+<p>为了进一步说明共享状态的问题，让我们看一个简单例子：一个在两个线程之间共享的计数器：</p>
+<pre class="literal-block">
+import threading
+from time import sleep
+
+counter = [0]
+
+def increment():
+    count = counter[0]
+    sleep(0) # try to force a switch to the other thread
+    counter[0] = count + 1
+
+other = threading.Thread(target=increment, args=())
+other.start()
+increment()
+print('count is now: ', counter[0])
+</pre>
+<p>在这个程序中，两个线程试图对同一个计数器加一。CPython 解释器几乎可以在任何时刻在线程之间切换。只有最基本的操作是<em>原子的</em>（atomic），这意味着它们看起来是瞬间发生的，在其求值或执行期间不可能发生切换。给计数器加一需要多个基本操作：读取旧值、给它加一、写入新值。解释器可以在这些操作之间切换线程。</p>
+<p>为了展示解释器在错误时机切换线程会发生什么，我们尝试通过休眠 0 秒来强制切换。当这段代码运行时，解释器常常确实会在 <tt class="docutils literal">sleep</tt> 调用处切换线程。这可能导致如下的操作序列：</p>
+<pre class="literal-block">
+Thread 0                    Thread 1
+read counter[0]: 0
+                            read counter[0]: 0
+calculate 0 + 1: 1
+write 1 -&gt; counter[0]
+                            calculate 0 + 1: 1
+                            write 1 -&gt; counter[0]
+</pre>
+<p>最终结果是计数器的值为 1，尽管它被加了两次！更糟糕的是，解释器可能只在极少数情况下才会在错误时机切换，这使得问题很难调试。即使有 <tt class="docutils literal">sleep</tt> 调用，这个程序有时产生正确的计数 2，有时产生错误的计数 1。</p>
+<p>这个问题只在存在共享数据时出现——这些数据可能被一个线程修改，同时被另一个线程访问。这样的冲突称为<em>竞态条件</em>（race condition），它是只存在于并行世界中的缺陷的一个例子。</p>
+<p>为了避免竞态条件，可能被多个线程修改和访问的共享数据必须受到保护，防止并发访问。例如，如果我们能确保线程 1 只在线程 0 访问完计数器之后才访问它（反之亦然），我们就能保证计算出正确的结果。如果共享数据受到保护、不会被并发访问，我们就说它是<em>同步的</em>（synchronized）。在接下来的几个小节中，我们将看到多种提供同步的机制。</p>
+</div>
+<div class="section" id="when-no-synchronization-is-necessary">
+<h3>4.8.3&nbsp;&nbsp;&nbsp;&nbsp;无需同步的情形</h3>
+<p>在某些情况下，如果并发访问不会导致不正确的行为，对共享数据的访问就不需要同步。最简单的例子是只读数据。由于这样的数据从不被修改，无论线程何时访问它，读到的总是相同的值。</p>
+<p>在极少数情况下，被修改的共享数据也可能不需要同步。然而，要理解何时是这种情况，需要深入了解解释器以及底层软件和硬件的工作方式。考虑下面的例子：</p>
+<pre class="literal-block">
+items = []
+flag = []
+
+def consume():
+    while not flag:
+        pass
+    print('items is', items)
+
+def produce():
+    consumer = threading.Thread(target=consume, args=())
+    consumer.start()
+    for i in range(10):
+        items.append(i)
+    flag.append('go')
+
+produce()
+</pre>
+<p>在这里，生产者线程向 <tt class="docutils literal">items</tt> 添加元素，而消费者一直等到 <tt class="docutils literal">flag</tt> 非空。当生产者添加完所有元素后，它向 <tt class="docutils literal">flag</tt> 添加一个元素，允许消费者继续。</p>
+<p>在大多数 Python 实现中，这个例子会正确工作。然而，其他编译器和解释器——甚至硬件本身——的一种常见优化，是对单个线程内彼此不存在数据依赖的操作重新排序。在这样的系统中，语句 <tt class="docutils literal"><span class="pre">flag.append('go')</span></tt> 可能会被移到循环之前，因为两者在数据上互不依赖。一般来说，除非你确信底层系统不会对相关操作重新排序，否则应避免这样的代码。</p>
+</div>
+<div class="section" id="synchronized-data-structures">
+<h3>4.8.4&nbsp;&nbsp;&nbsp;&nbsp;同步数据结构</h3>
+<p>同步共享数据最简单的手段，是使用提供同步操作的数据结构。<tt class="docutils literal">queue</tt> 模块包含一个 <tt class="docutils literal">Queue</tt> 类，它提供对数据的同步先进先出访问。<tt class="docutils literal">put</tt> 方法向 <tt class="docutils literal">Queue</tt> 添加一个元素，<tt class="docutils literal">get</tt> 方法取出一个元素。这个类本身确保这些方法是同步的，因此无论线程操作如何交错，元素都不会丢失。下面是一个使用 <tt class="docutils literal">Queue</tt> 的生产者/消费者示例：</p>
+<pre class="literal-block">
+from queue import Queue
+
+queue = Queue()
+
+def synchronized_consume():
+    while True:
+        print('got an item:', queue.get())
+        queue.task_done()
+
+def synchronized_produce():
+    consumer = threading.Thread(target=synchronized_consume, args=())
+    consumer.daemon = True
+    consumer.start()
+    for i in range(10):
+        queue.put(i)
+    queue.join()
+
+synchronized_produce()
+</pre>
+<p>除了 <tt class="docutils literal">Queue</tt> 以及 <tt class="docutils literal">get</tt> 和 <tt class="docutils literal">put</tt> 调用之外，这段代码还有一些变化。我们把消费者线程标记为<em>守护线程</em>（daemon），这意味着程序退出前不会等待该线程完成。这让我们可以在消费者中使用无限循环。然而，我们确实需要确保主线程退出——但只在所有元素都从 <tt class="docutils literal">Queue</tt> 中被消费之后才退出。消费者调用 <tt class="docutils literal">task_done</tt> 方法告知 <tt class="docutils literal">Queue</tt> 它已完成对一个元素的处理，而主线程调用 <tt class="docutils literal">join</tt> 方法，它会一直等到所有元素都被处理完毕，从而确保程序只在那之后才退出。</p>
+<p>一个使用 <tt class="docutils literal">Queue</tt> 的更复杂的例子是并行 Web <a class="reference external" href="../examples/parallel/crawler.py.html">爬虫</a>，它在网站上搜索死链接。这个爬虫跟随所有由同一站点托管的链接，因此它必须处理许多 URL，不断地把新 URL 加入 <tt class="docutils literal">Queue</tt>，并取出 URL 进行处理。通过使用同步的 <tt class="docutils literal">Queue</tt>，多个线程可以安全地并发地向这个数据结构添加和移除元素。</p>
+</div>
+<div class="section" id="locks">
+<h3>4.8.5&nbsp;&nbsp;&nbsp;&nbsp;锁</h3>
+<p>当某种数据结构没有现成的同步版本时，我们不得不自己提供同步。<em>锁</em>（lock）就是实现同步的一种基本机制。锁最多只能被一个线程<em>获取</em>（acquire），此后其他线程都不能获取它，直到先前获取它的线程将其<em>释放</em>（release）。</p>
+<p>在 Python 中，<tt class="docutils literal">threading</tt> 模块包含提供锁功能的 <tt class="docutils literal">Lock</tt> 类。<tt class="docutils literal">Lock</tt> 有获取和释放锁的 <tt class="docutils literal">acquire</tt> 和 <tt class="docutils literal">release</tt> 方法，并且该类保证同一时间只有一个线程能获取它。所有试图在锁已被持有时获取它的其他线程，都被迫等待，直到锁被释放。</p>
+<p>要让锁保护一组特定的数据，所有线程都需要被编程为遵循一条规则：除非拥有那把特定的锁，否则任何线程都不得访问任何共享数据。实际上，所有线程都需要把对共享数据的操纵"包裹"在对该锁的 <tt class="docutils literal">acquire</tt> 和 <tt class="docutils literal">release</tt> 调用之中。</p>
+<p>在并行 Web <a class="reference external" href="../examples/parallel/crawler.py.html">爬虫</a>中，用一个集合来记录所有线程遇到过的所有 URL，以避免多次处理同一个 URL（并可能陷入循环）。然而，Python 不提供同步的集合，因此我们必须用锁来保护对普通集合的访问：</p>
+<pre class="literal-block">
+seen = set()
+seen_lock = threading.Lock()
+
+def already_seen(item):
+    seen_lock.acquire()
+    result = True
+    if item not in seen:
+        seen.add(item)
+        result = False
+    seen_lock.release()
+    return result
+</pre>
+<p>这里锁是必要的，它可以防止另一个线程在本线程检查 URL 是否在集合中与把它加入集合之间，把该 URL 加入集合。此外，向集合添加元素不是原子操作，因此并发地尝试向集合添加元素可能破坏它的内部数据。</p>
+<p>在这段代码中，我们必须小心，不能在释放锁之前返回。一般来说，我们必须确保在不再需要锁时将其释放。这很容易出错，特别是在存在异常的情况下，因此 Python 提供了 <tt class="docutils literal">with</tt> 复合语句，为我们处理锁的获取和释放：</p>
+<pre class="literal-block">
+def already_seen(item):
+    with seen_lock:
+        if item not in seen:
+            seen.add(item)
+            return False
+        return True
+</pre>
+<p><tt class="docutils literal">with</tt> 语句确保 <tt class="docutils literal">seen_lock</tt> 在其语句组执行之前被获取，并且在语句组因任何原因退出时被释放。（<tt class="docutils literal">with</tt> 语句实际上还可以用于锁之外的其他操作，不过我们在这里不介绍其他用途。）</p>
+<p>必须相互同步的操作必须使用同一把锁。然而，两组不相交的操作——每组只需与同组内的操作同步——应该使用两把不同的锁对象，以避免过度同步。</p>
+</div>
+<div class="section" id="barriers">
+<h3>4.8.6&nbsp;&nbsp;&nbsp;&nbsp;屏障</h3>
+<p>避免对共享数据的冲突访问的另一种方式，是把程序划分为若干阶段，确保共享数据只在某个没有其他线程访问它的阶段中被修改。<em>屏障</em>（barrier）通过要求所有线程都到达它之后才能继续，把程序划分为多个阶段。在屏障之后执行的代码不可能与在屏障之前执行的代码并发。</p>
+<p>在 Python 中，<tt class="docutils literal">threading</tt> 模块以 <tt class="docutils literal">Barrier</tt> 实例的 <tt class="docutils literal">wait</tt> 方法的形式提供屏障：</p>
+<pre class="literal-block">
+counters = [0, 0]
+barrier = threading.Barrier(2)
+
+def count(thread_num, steps):
+    for i in range(steps):
+        other = counters[1 - thread_num]
+        barrier.wait() # wait for reads to complete
+        counters[thread_num] = other + 1
+        barrier.wait() # wait for writes to complete
+
+def threaded_count(steps):
+    other = threading.Thread(target=count, args=(1, steps))
+    other.start()
+    count(0, steps)
+    print('counters:', counters)
+
+threaded_count(10)
+</pre>
+<p>在这个例子中，对共享数据的读和写发生在由屏障隔开的不同阶段。写操作发生在同一阶段，但它们是不相交的；这种不相交性是必要的，以避免在同一阶段并发写入相同的数据。由于这段代码被正确地同步，两个计数器最终都总是 10。</p>
+<p>多线程粒子<a class="reference external" href="../examples/parallel/particle.py.html">模拟器</a>以类似的方式使用屏障来同步对共享数据的访问。在模拟中，每个线程拥有若干粒子，所有粒子在许多离散的时间步中相互作用。每个粒子有位置、速度和加速度，每个时间步都根据其他粒子的位置计算出新的加速度。粒子的速度必须相应更新，位置则根据速度更新。</p>
+<p>与上面的简单例子一样，这里有一个读取阶段，在这个阶段中，所有粒子的位置被所有线程读取。每个线程在这个阶段更新自己粒子的加速度，但由于这些都是不相交的写，它们不需要同步。在写入阶段，每个线程更新自己粒子的速度和位置。同样，这些是不相交的写，它们通过屏障与读取阶段隔离开来。</p>
+</div>
+<div class="section" id="message-passing">
+<h3>4.8.7&nbsp;&nbsp;&nbsp;&nbsp;消息传递</h3>
+<p>避免对共享数据的不当修改的最后一种机制，是彻底避免对相同数据的并发访问。在 Python 中，使用多进程而不是线程自然就做到了这一点，因为进程运行在各自的解释器中、拥有自己的数据。多个进程所需的任何状态都可以通过进程间传递消息来通信。</p>
+<p><tt class="docutils literal">multiprocessing</tt> 模块中的 <tt class="docutils literal">Pipe</tt> 类提供进程之间的通信通道。默认情况下它是双工的，即双向通道；传入参数 <tt class="docutils literal">False</tt> 则会得到单向通道。<tt class="docutils literal">send</tt> 方法在通道上发送一个对象，而 <tt class="docutils literal">recv</tt> 方法接收一个对象。后者是<em>阻塞的</em>（blocking），这意味着调用 <tt class="docutils literal">recv</tt> 的进程会一直等待，直到收到一个对象。</p>
+<p>下面是一个使用进程和管道的生产者/消费者示例：</p>
+<pre class="literal-block">
+def process_consume(in_pipe):
+    while True:
+        item = in_pipe.recv()
+        if item is None:
+            return
+        print('got an item:', item)
+
+def process_produce():
+    pipe = multiprocessing.Pipe(False)
+    consumer = multiprocessing.Process(target=process_consume, args=(pipe[0],))
+    consumer.start()
+    for i in range(10):
+        pipe[1].send(i)
+    pipe[1].send(None) # done signal
+
+process_produce()
+</pre>
+<p>在这个例子中，我们用 <tt class="docutils literal">None</tt> 消息表示通信结束。我们还在创建消费者进程时，把管道的一端作为参数传给了目标函数。这是必要的，因为状态必须在进程之间显式共享。</p>
+<p>粒子<a class="reference external" href="../examples/parallel/particle.py.html">模拟器</a>的多进程版本使用管道在每个时间步中于进程之间传递粒子位置。事实上，它使用管道在进程之间搭建了一整条环形流水线，以尽量减少通信。每个进程把自己粒子的位置注入自己的流水线环节，这些位置最终会沿流水线流转一整圈。在流转的每一步，进程把当前位于自己流水线环节中的位置所产生的力施加到自己的粒子上，这样，流转一整圈之后，所有的力都已施加到它的粒子上。</p>
+<p><tt class="docutils literal">multiprocessing</tt> 模块还为进程提供了其他同步机制，包括同步队列、锁，以及（从 Python 3.3 起）屏障。例如，可以用锁或屏障来同步向屏幕的打印，避免我们之前看到的那种不当的输出显示。</p>
+</div>
+<div class="section" id="synchronization-pitfalls">
+<h3>4.8.8&nbsp;&nbsp;&nbsp;&nbsp;同步陷阱</h3>
+<p>虽然同步方法能有效地保护共享状态，但它们也可能被错误使用：未能实现恰当的同步、过度同步，或者因死锁导致程序挂起。</p>
+<p><strong>同步不足。</strong>并行计算中一个常见的陷阱是忽视对共享访问的恰当同步。在集合的例子中，我们需要把成员检查和插入放在一起同步，这样另一个线程就无法在这两个操作之间执行插入。即使这两个操作各自分别被同步，没有把它们放在一起同步也是错误的。</p>
+<p><strong>过度同步。</strong>另一个常见错误是对程序过度同步，使得互不冲突的操作也无法并发发生。举一个极端的例子：我们可以在每个线程启动时获取一把主锁，并只在线程完成时释放它，以此来避免对共享数据的所有冲突访问。这会把我们的整个代码串行化，没有任何东西并行运行。在某些情况下，这甚至会导致程序无限期挂起。例如，考虑一个消费者/生产者程序，其中消费者获取了锁却从不释放它。这就阻止了生产者生产任何元素，进而也阻止了消费者做任何事，因为它没有东西可消费。</p>
+<p>虽然这个例子很极端，但在实践中，程序员常常在一定程度上过度同步他们的代码，使代码无法充分利用可用的并行性。</p>
+<p><strong>死锁。</strong>由于同步机制会导致线程或进程相互等待，它们容易受到<em>死锁</em>（deadlock）的影响——死锁是指两个或多个线程或进程卡住、相互等待对方完成的情形。我们刚才已经看到，忘记释放锁会怎样导致线程无限期卡住。但即使线程或进程都正确地释放锁，程序仍然可能陷入死锁。</p>
+<p>死锁的根源是<em>循环等待</em>（circular wait），下面用进程来说明。每个进程都无法继续，因为它在等待其他进程，而那些进程又在等待它完成。</p>
+<div class="figure">
+<img alt="" src="../img/deadlock.png"/>
+</div>
+<p>作为例子，我们用两个进程制造一个死锁。假设它们共享一个双工管道，并试图按如下方式相互通信：</p>
+<pre class="literal-block">
+def deadlock(in_pipe, out_pipe):
+    item = in_pipe.recv()
+    print('got an item:', item)
+    out_pipe.send(item + 1)
+
+def create_deadlock():
+    pipe = multiprocessing.Pipe()
+    other = multiprocessing.Process(target=deadlock, args=(pipe[0], pipe[1]))
+    other.start()
+    deadlock(pipe[1], pipe[0])
+
+create_deadlock()
+</pre>
+<p>两个进程都试图先接收数据。回想一下，<tt class="docutils literal">recv</tt> 方法会阻塞，直到有数据可用。由于两个进程都还没有发送任何东西，它们都会无限期地等待对方发送数据，结果就是死锁。</p>
+<p>同步操作必须被恰当地对齐以避免死锁。这可能需要先通过管道发送再接收、以相同的顺序获取多把锁，以及确保所有线程在正确的时刻到达正确的屏障。</p>
+</div>
+<div class="section" id="conclusion">
+<h3>4.8.9&nbsp;&nbsp;&nbsp;&nbsp;结语</h3>
+<p>正如我们所见，并行为编写正确且高效的代码带来了新的挑战。由于在可预见的未来，硬件层面的并行度将继续增加，并行计算在应用程序编程中将变得越来越重要。如何让程序员更容易、更少出错地使用并行，是一个非常活跃的研究领域。我们这里的讨论，只是对计算机科学这一关键领域的基础性介绍。</p>
+</div>
+</div>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

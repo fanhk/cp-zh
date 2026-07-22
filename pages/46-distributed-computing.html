@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.6 分布式计算 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html" class="active">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="distributed-computing">
+<h2>4.6&nbsp;&nbsp;&nbsp;&nbsp;分布式计算</h2>
+<p>大规模数据处理应用常常需要在多台计算机之间协调工作。分布式计算应用是指多台相互连接但彼此独立的计算机协调起来、共同完成一项计算的应用。</p>
+<p>不同计算机之间的独立性体现在：它们不直接共享内存。相反，它们使用<em>消息</em>（message）进行通信——消息是经由网络从一台计算机传输到另一台计算机的信息。</p>
+<div class="section" id="messages">
+<h3>4.6.1&nbsp;&nbsp;&nbsp;&nbsp;消息</h3>
+<p>计算机之间发送的消息是字节序列。消息的目的各不相同：消息可以请求数据、发送数据，或指示另一台计算机执行一次过程调用。在所有情况下，发送方计算机都必须以接收方计算机能够解码并正确解读的方式对信息进行编码。为此，计算机采用一种为字节序列赋予意义的<em>消息协议</em>。</p>
+<p><em>消息协议</em>（message protocol）是一套编码和解读消息的规则。发送方和接收方计算机必须就消息的语义达成一致，才能实现成功的通信。许多消息协议规定消息遵循特定的格式，其中固定位置上的特定位表示固定的条件。另一些协议使用特殊的字节或字节序列来界定消息的各个部分，很像编程语言的语法中标点符号界定子表达式那样。</p>
+<p>消息协议不是特定的程序或软件库。相反，它们是可以被各种各样的程序应用的规则，哪怕这些程序是用不同的编程语言编写的。因此，软件系统截然不同的计算机，只要遵循支配该系统的消息协议，就能参与同一个分布式系统。</p>
+<p><strong>TCP/IP 协议族。</strong>在互联网上，消息使用<a class="reference external" href="http://en.wikipedia.org/wiki/Internet_Protocol">互联网协议</a>（Internet Protocol，IP）从一台机器传输到另一台机器。IP 规定了如何在不同网络之间传输数据<em>分组</em>（packet），以实现全球互联网通信。IP 的设计基于这样的假设：网络在任何环节都本质上是不可靠的，并且结构是动态变化的。此外，它也不假设存在对通信的任何集中式跟踪或监控。每个分组包含一个首部，其中有目的地 IP 地址以及其他信息。所有分组都基于尽力而为（best-effort）的原则，按照简单的路由规则在网络中向目的地转发。</p>
+<p>这种设计给通信带来了约束。使用现代 IP 实现（IPv4 和 IPv6）传输的分组最大为 65,535 字节。更大的数据值必须拆分到多个分组中。IP 不保证分组按发送顺序被接收；有些分组可能丢失，有些分组可能被多次传输。</p>
+<p><a class="reference external" href="http://en.wikipedia.org/wiki/Transmission_Control_Protocol">传输控制协议</a>（Transmission Control Protocol，TCP）是在 IP 之上定义的一种抽象，它提供对任意大小的字节流的可靠、有序传输。该协议通过正确排列 IP 传输的分组、去除重复分组、请求重传丢失的分组来提供这一保证。这种改善的可靠性是以延迟为代价的——延迟就是把消息从一点发送到另一点所需的时间。</p>
+<p>TCP 把数据流分割成 <em>TCP 报文段</em>（segment），每个报文段包含一部分数据，数据之前是一个首部，其中包含支持数据可靠、有序传输的序号和状态信息。有些 TCP 报文段根本不包含数据，而是用于在两台计算机之间建立或终止连接。</p>
+<p>在两台计算机 <tt class="docutils literal">A</tt> 和 <tt class="docutils literal">B</tt> 之间建立连接分三步进行：</p>
+<ol class="arabic simple">
+<li><tt class="docutils literal">A</tt> 向 <tt class="docutils literal">B</tt> 的一个<em>端口</em>（port）发送建立 TCP 连接的请求，并提供用于接收回复的<em>端口号</em>。</li>
+<li><tt class="docutils literal">B</tt> 向 <tt class="docutils literal">A</tt> 指定的端口发送回复，并等待其回复被确认。</li>
+<li><tt class="docutils literal">A</tt> 发送确认回复，验证数据可以在两个方向上传输。</li>
+</ol>
+<p>经过这三步"握手"之后，TCP 连接就建立起来了，<tt class="docutils literal">A</tt> 和 <tt class="docutils literal">B</tt> 可以互相发送数据。终止 TCP 连接也是一系列步骤，其中客户端和服务器双方都要请求并确认连接的结束。</p>
+</div>
+<div class="section" id="client-server-architecture">
+<h3>4.6.2&nbsp;&nbsp;&nbsp;&nbsp;客户端/服务器架构</h3>
+<p>客户端/服务器架构是一种从一个中心源头分发服务的方式。<em>服务器</em>（server）提供服务，多个<em>客户端</em>（client）与服务器通信以消费该服务。在这种架构中，客户端和服务器扮演不同的角色。服务器的角色是响应来自客户端的服务请求，而客户端的角色是发出请求，并利用服务器的响应来完成某项任务。下图展示了这种架构。</p>
+<div class="figure">
+<img alt="" src="../img/clientserver.png"/>
+</div>
+<p>这个模型最有影响力的应用是现代万维网（World Wide Web）。当 Web 浏览器显示网页内容时，运行在独立计算机上的多个程序使用客户端/服务器架构进行交互。本节描述请求一个网页的过程，以此说明客户端/服务器分布式系统的核心思想。</p>
+<p><strong>角色。</strong>在请求网页时，Web 用户计算机上的浏览器应用程序扮演客户端的角色。当请求互联网上某个域名（如 www.nytimes.com）的内容时，它必须与至少两台不同的服务器通信。</p>
+<p>客户端首先向域名服务器（Domain Name Server，DNS）请求位于该域名的计算机的互联网协议（IP）地址。DNS 提供把域名映射到 IP 地址的服务，IP 地址是互联网上机器的数字标识。Python 可以使用 <tt class="docutils literal">socket</tt> 模块直接发出这样的请求。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">socket</span> <span class="kn">import</span> <span class="n">gethostbyname</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">gethostbyname</span><span class="p">(</span><span class="s1">'www.nytimes.com'</span><span class="p">)</span>
+<span class="go">'170.149.172.130'</span>
+</pre></div>
+<p>然后，客户端向位于该 IP 地址的 Web 服务器请求网页内容。这时的响应是一个 <a class="reference external" href="http://en.wikipedia.org/wiki/HTML">HTML</a> 文档，其中包含当天新闻的标题和文章摘要，以及指示 Web 浏览器客户端应如何在用户屏幕上排布这些内容的表达式。Python 可以使用 <tt class="docutils literal">urllib.request</tt> 模块发出检索这些内容所需的两个请求。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">urllib.request</span> <span class="kn">import</span> <span class="n">urlopen</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">urlopen</span><span class="p">(</span><span class="s1">'http://www.nytimes.com'</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span><span class="p">[:</span><span class="mi">15</span><span class="p">]</span>
+<span class="go">b'&lt;!DOCTYPE html&gt;'</span>
+</pre></div>
+<p>收到这个响应后，浏览器会为图片、视频以及页面的其他辅助组件发出额外的请求。发起这些请求是因为原始的 HTML 文档包含了额外内容的地址，以及关于它们如何嵌入页面的描述。</p>
+<p><strong>HTTP 请求。</strong>超文本传输协议（Hypertext Transfer Protocol，HTTP）是使用 TCP 实现的、管理万维网（WWW）通信的协议。它假设 Web 浏览器与 Web 服务器之间是客户端/服务器架构。HTTP 规定了浏览器与服务器之间交换的消息的格式。所有 Web 浏览器都使用 HTTP 格式向 Web 服务器请求页面，所有 Web 服务器也都使用 HTTP 格式发回响应。</p>
+<p>HTTP 请求有若干种类型，最常见的是针对特定网页的 <tt class="docutils literal">GET</tt> 请求。<tt class="docutils literal">GET</tt> 请求指定一个位置。例如，在 Web 浏览器中输入地址 <tt class="docutils literal"><span class="pre">http://en.wikipedia.org/wiki/UC_Berkeley</span></tt>，就会向 <tt class="docutils literal">en.wikipedia.org</tt> 的 Web 服务器的 80 端口发出一个 HTTP <tt class="docutils literal">GET</tt> 请求，请求位于 <tt class="docutils literal">/wiki/UC_Berkeley</tt> 处的内容。</p>
+<p>服务器发回一个 HTTP 响应：</p>
+<pre class="literal-block">
+HTTP/1.1 200 OK
+Date: Mon, 23 May 2011 22:38:34 GMT
+Server: Apache/1.3.3.7 (Unix) (Red-Hat/Linux)
+Last-Modified: Wed, 08 Jan 2011 23:11:55 GMT
+Content-Type: text/html; charset=UTF-8
+
+... web page content ...
+</pre>
+<p>第一行中的文本 <tt class="docutils literal">200 OK</tt> 表示响应请求时没有出错。首部的后续各行给出关于服务器、日期以及被发回内容类型的信息。</p>
+<p>如果你输错了网址，或者点击了一个失效的链接，你可能见过这样的错误信息：</p>
+<pre class="literal-block">
+404 Error File Not Found
+</pre>
+<p>它的意思是服务器发回了一个以如下内容开头的 HTTP 首部：</p>
+<pre class="literal-block">
+HTTP/1.1 404 Not Found
+</pre>
+<p>数字 200 和 404 是 HTTP 响应代码。一组固定的响应代码是消息协议的常见特性。协议的设计者会预先考虑可能通过协议发送的常见消息，并赋予它们固定的代码，以减小传输大小并建立共同的消息语义。在 HTTP 协议中，200 响应代码表示成功，而 404 表示资源未找到的错误。HTTP 1.1 标准中还定义了多种其他的<a class="reference external" href="http://en.wikipedia.org/wiki/List_of_HTTP_status_codes">响应代码</a>。</p>
+<p><strong>模块化。</strong><em>客户端</em>和<em>服务器</em>的概念是强大的抽象。服务器提供服务——可能同时提供给多个客户端——而客户端消费该服务。客户端不需要知道服务如何提供的细节，也不需要知道它们接收的数据是如何存储或计算的；服务器也不需要知道它的响应将被如何使用。</p>
+<p>在 Web 上，我们认为客户端和服务器位于不同的机器上，但即使单台机器上的系统也可以采用客户端/服务器架构。例如，来自计算机输入设备的信号需要普遍地提供给运行在计算机上的各个程序。这些程序是客户端，消费鼠标和键盘的输入数据；操作系统的设备驱动程序是服务器，接收物理信号并把它们作为可用的输入提供出去。此外，中央处理器（CPU）和专用的图形处理器（GPU）也常常构成客户端/服务器架构：CPU 是客户端，GPU 是图像的服务器。</p>
+<p>客户端/服务器系统的一个缺点是：服务器是单点故障。它是唯一有能力分发该服务的组件。客户端可以有任意多个，它们可以互换，可以随需要来去。</p>
+<p>客户端/服务器系统的另一个缺点是：如果客户端太多，计算资源就会变得稀缺。客户端增加了系统的需求，却不贡献任何计算资源。</p>
+</div>
+<div class="section" id="peer-to-peer-systems">
+<h3>4.6.3&nbsp;&nbsp;&nbsp;&nbsp;对等系统</h3>
+<p>客户端/服务器模型适合面向服务的场景。然而，还有一些计算目标，更适合采用更平等的劳动分工。<em>对等</em>（peer-to-peer）一词用于描述劳动在系统的所有组件之间分配的分布式系统。所有计算机都发送和接收数据，它们都贡献一定的处理能力和内存。随着分布式系统规模的增大，其计算资源容量也随之增大。在对等系统中，系统的所有组件都为一次分布式计算贡献一定的处理能力和内存。</p>
+<p>所有参与者之间的劳动分工是对等系统的标志性特征。这意味着对等节点需要能够可靠地相互通信。为了确保消息到达预定目的地，对等系统需要具有有组织的网络结构。这些系统中的组件相互协作，维护关于其他组件位置的足够信息，以便把消息发送到预定目的地。</p>
+<p>在某些对等系统中，维护网络健康的工作由一组专门的组件承担。这样的系统不是纯粹的对等系统，因为它们有不同类型的组件承担不同的功能。那些支撑对等网络的组件就像脚手架：它们帮助网络保持连通，维护不同计算机位置的信息，并帮助新加入者在它们的邻域中就位。</p>
+<p>对等系统最常见的应用是数据传输和数据存储。对于数据传输，系统中的每台计算机都参与在网络中发送数据。如果目的计算机在某台计算机的邻域内，那台计算机就帮忙把数据转发过去。对于数据存储，数据集可能太大而无法放在任何单台计算机上，或者太宝贵而不能只存在单台计算机上。每台计算机存储数据的一小部分，同一数据可能有多个副本散布在不同的计算机上。当一台计算机发生故障时，它上面的数据可以从其他副本恢复，并在替换机到位时放回。</p>
+<p>Skype——语音和视频聊天服务——就是一个采用对等架构的数据传输应用的例子。当不同计算机上的两个人进行 Skype 通话时，他们的通信通过一个对等网络传输。这个网络由其他运行 Skype 应用的计算机组成。每台计算机都知道自己邻域内少数几台计算机的位置。一台计算机通过把分组传给邻居、邻居再传给其他邻居的方式，帮助把分组送往目的地，直到分组到达预定目的地。Skype 不是纯粹的对等系统。一个由<em>超级节点</em>（supernode）组成的脚手架网络负责用户的登录和注销、维护用户计算机位置的信息，并在用户进出时修改网络结构。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/47-distributed-data-processing.html">
+  		4.7 分布式数据处理
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

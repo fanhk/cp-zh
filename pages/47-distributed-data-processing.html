@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.7 分布式数据处理 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html" class="active">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="distributed-data-processing">
+<h2>4.7&nbsp;&nbsp;&nbsp;&nbsp;分布式数据处理</h2>
+<p>分布式系统常被用来收集、访问和操纵大型数据集。例如，本章前面介绍的数据库系统可以操作存储在多台机器上的数据集。没有任何一台机器包含响应查询所需的全部数据，因此需要通信来为请求提供服务。</p>
+<p>本节考察一种典型的大数据处理场景：数据集太大而无法由单台机器处理，于是被分发到许多机器上，每台机器处理数据集的一部分。处理的结果往往必须在各台机器之间聚合，以便把一台机器的计算结果与其他机器的结果组合起来。为了协调这种分布式数据处理，我们将讨论一个名为 <a class="reference external" href="http://en.wikipedia.org/wiki/MapReduce">MapReduce</a> 的编程框架。</p>
+<p>用 MapReduce 创建分布式数据处理应用，综合了本文中介绍的许多思想。应用以纯函数的形式来表达：这些函数先对大型数据集进行 <em>map</em>（映射），然后把映射出的值序列 <em>reduce</em>（归约）成最终结果。</p>
+<p>函数式编程中我们熟悉的概念在 MapReduce 程序中得到了最大限度的利用。MapReduce 要求用于映射和归约数据的函数都是纯函数。一般而言，一个只用纯函数表达的程序在执行方式上有相当大的灵活性：子表达式可以按任意顺序、并行地计算，而不影响最终结果。MapReduce 应用并行地对许多纯函数求值，重新安排计算顺序，以便在分布式系统中高效执行。</p>
+<p>MapReduce 的主要优点在于，它强制分布式数据处理应用的两个部分之间实现关注点分离：</p>
+<ol class="arabic simple">
+<li>处理数据并组合结果的 map 和 reduce 函数。</li>
+<li>机器之间的通信与协调。</li>
+</ol>
+<p>协调机制处理分布式计算中出现的许多问题，比如机器故障、网络故障和进度监控。虽然管理这些问题会给 MapReduce 应用引入一些复杂性，但这些复杂性完全不暴露给应用开发者。相反，构建 MapReduce 应用只需要指定上面第 (1) 项中的 map 和 reduce 函数；分布式计算的种种挑战都通过抽象被隐藏了起来。</p>
+<div class="section" id="id1">
+<h3>4.7.1&nbsp;&nbsp;&nbsp;&nbsp;MapReduce</h3>
+<p>MapReduce 框架假设输入是一个大型的、无序的、任意类型的输入值流。例如，每个输入可以是某个庞大语料库中的一行文本。计算分三步进行。</p>
+<ol class="arabic simple">
+<li>对每个输入应用一个 map 函数，它输出零个或多个任意类型的中间键值对。</li>
+<li>所有中间键值对按键分组，使得具有相同键的对可以被一起归约。</li>
+<li>reduce 函数组合给定键 <tt class="docutils literal">k</tt> 对应的所有值；它输出零个或多个值，每个值在最终输出中都与 <tt class="docutils literal">k</tt> 关联。</li>
+</ol>
+<p>为了执行这一计算，MapReduce 框架创建在计算中承担各种角色的任务（可能在不同的机器上）。<em>map 任务</em>把 map 函数应用到输入数据的某个子集上，并输出中间键值对。<em>reduce 任务</em>按键对键值对进行排序和分组，然后把 reduce 函数应用到每个键对应的值上。map 任务与 reduce 任务之间的所有通信都由框架处理，按键分组中间键值对的工作也由框架完成。</p>
+<p>为了在 MapReduce 应用中利用多台机器，多个 mapper 在 <em>map 阶段</em>并行运行，多个 reducer 在 <em>reduce 阶段</em>并行运行。在这两个阶段之间，<em>排序阶段</em>（sort phase）通过对键值对排序来把它们归拢到一起，使得所有键相同的键值对相邻。</p>
+<p>考虑统计一段文本语料中元音字母个数的问题。我们可以通过适当选择 map 和 reduce 函数，用 MapReduce 框架解决这个问题。map 函数以一行文本为输入，输出键值对，其中键是一个元音字母，值是一个计数。计数为零的不出现在输出中：</p>
+<pre class="literal-block">
+def count_vowels(line):
+    """A map function that counts the vowels in a line."""
+    for vowel in 'aeiou':
+        count = line.count(vowel)
+        if count &gt; 0:
+            emit(vowel, count)
+</pre>
+<p>reduce 函数就是 Python 内置的 sum 函数，它以一个值的迭代器（某个给定键的所有值）为输入，返回它们的总和。</p>
+</div>
+<div class="section" id="local-implementation">
+<h3>4.7.2&nbsp;&nbsp;&nbsp;&nbsp;本地实现</h3>
+<p>要指定一个 MapReduce 应用，我们需要一个 MapReduce 框架的实现，以便把 map 和 reduce 函数插入其中。在下一节中，我们将使用开源的 <a class="reference external" href="http://en.wikipedia.org/wiki/Hadoop">Hadoop</a> 实现。在本节中，我们使用 Unix 操作系统的内置工具开发一个最小实现。</p>
+<p>Unix 操作系统在用户程序与计算机底层硬件之间建立了一道抽象屏障。它提供了程序之间相互通信的机制，特别是允许一个程序消费另一个程序的输出。Kernighan 和 Pike 在他们关于 Unix 编程的开创性著作中断言："一个系统的力量更多地来自程序之间的关系，而不是程序本身。"</p>
+<p>只需在第一行添加一个注释，指明程序应使用 Python 3 解释器执行，一个 Python 源文件就可以转换成 Unix 程序。Unix 程序的输入是一个可迭代对象，称为<em>标准输入</em>，通过 <tt class="docutils literal">sys.stdin</tt> 访问。迭代这个对象会产生字符串值的一行行文本。Unix 程序的输出称为<em>标准输出</em>，通过 <tt class="docutils literal">sys.stdout</tt> 访问。内置的 <tt class="docutils literal">print</tt> 函数向标准输出写入一行文本。下面这个 Unix 程序把输入的每一行反转后写到输出：</p>
+<pre class="literal-block">
+#!/usr/bin/env python3
+
+import sys
+
+for line in sys.stdin:
+    print(line.strip('\n')[::-1])
+</pre>
+<p>如果我们把这个程序保存到名为 <tt class="docutils literal">rev.py</tt> 的文件中，就可以把它当作 Unix 程序来执行。首先，我们需要告诉操作系统我们创建了一个可执行程序：</p>
+<pre class="literal-block">
+$ chmod u+x rev.py
+</pre>
+<p>接下来，我们可以向这个程序传入输入。程序的输入可以来自另一个程序。这个效果通过 <tt class="docutils literal">|</tt> 符号（称为"管道"）实现，它把管道之前的程序的输出引导进管道之后的程序。程序 <tt class="docutils literal">nslookup</tt> 输出一个 IP 地址的主机名（在本例中是纽约时报的）：</p>
+<pre class="literal-block">
+$ nslookup 170.149.172.130 | ./rev.py
+moc.semityn.www
+</pre>
+<p><tt class="docutils literal">cat</tt> 程序输出文件的内容。因此，<tt class="docutils literal">rev.py</tt> 程序可以用来反转 <tt class="docutils literal">rev.py</tt> 文件自身的内容：</p>
+<pre class="literal-block">
+$ cat rev.py | ./rev.py
+3nohtyp vne/nib/rsu/!#
+
+sys tropmi
+
+:nidts.sys ni enil rof
+)]1-::[)'n\'(pirts.enil(tnirp
+</pre>
+<p>这些工具足以让我们实现一个基本的 MapReduce 框架。这个版本只有单个 map 任务和单个 reduce 任务，它们都是用 Python 实现的 Unix 程序。我们用下面的命令运行整个 MapReduce 应用：</p>
+<pre class="literal-block">
+$ cat input | ./mapper.py | sort | ./reducer.py
+</pre>
+<p><tt class="docutils literal">mapper.py</tt> 和 <tt class="docutils literal">reducer.py</tt> 程序必须实现 map 函数和 reduce 函数，外加一些简单的输入输出行为。例如，为了实现上面描述的元音统计应用，我们要编写如下的 <tt class="docutils literal">count_vowels_mapper.py</tt> 程序：</p>
+<pre class="literal-block">
+#!/usr/bin/env python3
+
+import sys
+from mr import emit
+
+def count_vowels(line):
+    """A map function that counts the vowels in a line."""
+    for vowel in 'aeiou':
+        count = line.count(vowel)
+        if count &gt; 0:
+            emit(vowel, count)
+
+for line in sys.stdin:
+    count_vowels(line)
+</pre>
+<p>此外，我们还要编写如下的 <tt class="docutils literal">sum_reducer.py</tt> 程序：</p>
+<pre class="literal-block">
+#!/usr/bin/env python3
+
+import sys
+from mr import values_by_key, emit
+
+for key, value_iterator in values_by_key(sys.stdin):
+    emit(key, sum(value_iterator))
+</pre>
+<p><a class="reference external" href="../examples/mapreduce/mr.py">mr 模块</a>是本文的配套模块，它提供发出键值对的 <tt class="docutils literal">emit</tt> 函数，以及把具有相同键的值归拢到一起的 <tt class="docutils literal">group_values_by_key</tt> 函数。该模块还包含一个到 MapReduce 的 Hadoop 分布式实现的接口。</p>
+<p>最后，假设我们有如下名为 <tt class="docutils literal">haiku.txt</tt> 的输入文件：</p>
+<pre class="literal-block">
+Google MapReduce
+Is a Big Data framework
+For batch processing
+</pre>
+<p>使用 Unix 管道在本地执行，就得到了这首俳句中每个元音字母的计数：</p>
+<pre class="literal-block">
+$ cat haiku.txt | ./count_vowels_mapper.py | sort | ./sum_reducer.py
+'a'   6
+'e'   5
+'i'   2
+'o'   5
+'u'   1
+</pre>
+</div>
+<div class="section" id="distributed-implementation">
+<h3>4.7.3&nbsp;&nbsp;&nbsp;&nbsp;分布式实现</h3>
+<p><a class="reference external" href="http://en.wikipedia.org/wiki/Hadoop">Hadoop</a> 是 MapReduce 框架的一个开源实现的名字，它在机器集群上执行 MapReduce 应用，分发输入数据和计算，以实现高效的并行处理。它的流式（streaming）接口允许用任意的 Unix 程序来定义 map 和 reduce 函数。事实上，我们的 <tt class="docutils literal">count_vowels_mapper.py</tt> 和 <tt class="docutils literal">sum_reducer.py</tt> 可以直接配合 Hadoop 安装使用，在大型文本语料上统计元音个数。</p>
+<p>与我们简陋的本地 MapReduce 实现相比，Hadoop 有几个优点。第一是速度：map 和 reduce 函数由同时运行的不同机器上的不同任务并行应用。第二是容错：当一个任务因任何原因失败时，它的结果可以由另一个任务重新计算，从而完成整体计算。第三是监控：框架提供了跟踪 MapReduce 应用进度的用户界面。</p>
+<p>要使用配套的 <tt class="docutils literal">mapreduce.py</tt> 模块运行元音统计应用，请先安装 Hadoop，把 <tt class="docutils literal">HADOOP</tt> 的赋值语句改为你本地安装的根目录，把一组文本文件复制到 Hadoop 分布式文件系统中，然后运行：</p>
+<pre class="literal-block">
+$ python3 mr.py run count_vowels_mapper.py sum_reducer.py [input] [output]
+</pre>
+<p>其中 <tt class="docutils literal">[input]</tt> 和 <tt class="docutils literal">[output]</tt> 是 Hadoop 文件系统中的目录。</p>
+<p>关于 Hadoop 流式接口和系统使用的更多信息，请参阅 <a class="reference external" href="http://hadoop.apache.org/docs/stable/streaming.html">Hadoop Streaming 文档</a>。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/48-parallel-computing.html">
+  		4.8 并行计算
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

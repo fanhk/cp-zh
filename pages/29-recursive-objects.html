@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>2.9 递归对象 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第2章：用数据构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/21-introduction.html">2.1 引言</a></h3>
+				<li><a href="../pages/21-introduction.html#native-data-types">2.1.1 原生数据类型</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/22-data-abstraction.html">2.2 数据抽象</a></h3>
+				<li><a href="../pages/22-data-abstraction.html#example-rational-numbers">2.2.1 示例：有理数</a>
+				<li><a href="../pages/22-data-abstraction.html#pairs">2.2.2 序对</a>
+				<li><a href="../pages/22-data-abstraction.html#abstraction-barriers">2.2.3 抽象屏障</a>
+				<li><a href="../pages/22-data-abstraction.html#the-properties-of-data">2.2.4 数据的性质</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/23-sequences.html">2.3 序列</a></h3>
+				<li><a href="../pages/23-sequences.html#lists">2.3.1 列表</a>
+				<li><a href="../pages/23-sequences.html#sequence-iteration">2.3.2 序列迭代</a>
+				<li><a href="../pages/23-sequences.html#sequence-processing">2.3.3 序列处理</a>
+				<li><a href="../pages/23-sequences.html#sequence-abstraction">2.3.4 序列抽象</a>
+				<li><a href="../pages/23-sequences.html#strings">2.3.5 字符串</a>
+				<li><a href="../pages/23-sequences.html#trees">2.3.6 树</a>
+				<li><a href="../pages/23-sequences.html#linked-lists">2.3.7 链表</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/24-mutable-data.html">2.4 可变数据</a></h3>
+				<li><a href="../pages/24-mutable-data.html#the-object-metaphor">2.4.1 对象隐喻</a>
+				<li><a href="../pages/24-mutable-data.html#sequence-objects">2.4.2 序列对象</a>
+				<li><a href="../pages/24-mutable-data.html#dictionaries">2.4.3 字典</a>
+				<li><a href="../pages/24-mutable-data.html#local-state">2.4.4 局部状态</a>
+				<li><a href="../pages/24-mutable-data.html#the-benefits-of-non-local-assignment">2.4.5 非局部赋值的益处</a>
+				<li><a href="../pages/24-mutable-data.html#the-cost-of-non-local-assignment">2.4.6 非局部赋值的代价</a>
+				<li><a href="../pages/24-mutable-data.html#implementing-lists-and-dictionaries">2.4.7 实现列表与字典</a>
+				<li><a href="../pages/24-mutable-data.html#dispatch-dictionaries">2.4.8 调度字典</a>
+				<li><a href="../pages/24-mutable-data.html#propagating-constraints">2.4.9 约束传播</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/25-object-oriented-programming.html">2.5 面向对象编程</a></h3>
+				<li><a href="../pages/25-object-oriented-programming.html#objects-and-classes">2.5.1 对象与类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#defining-classes">2.5.2 定义类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#message-passing-and-dot-expressions">2.5.3 消息传递与点表达式</a>
+				<li><a href="../pages/25-object-oriented-programming.html#class-attributes">2.5.4 类属性</a>
+				<li><a href="../pages/25-object-oriented-programming.html#inheritance">2.5.5 继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#using-inheritance">2.5.6 使用继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#multiple-inheritance">2.5.7 多重继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#the-role-of-objects">2.5.8 对象的作用</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/26-implementing-classes-and-objects.html">2.6 实现类与对象</a></h3>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#instances">2.6.1 实例</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#classes">2.6.2 类</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#using-implemented-objects">2.6.3 使用已实现的对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/27-object-abstraction.html">2.7 对象抽象</a></h3>
+				<li><a href="../pages/27-object-abstraction.html#string-conversion">2.7.1 字符串转换</a>
+				<li><a href="../pages/27-object-abstraction.html#special-methods">2.7.2 特殊方法</a>
+				<li><a href="../pages/27-object-abstraction.html#multiple-representations">2.7.3 多重表示</a>
+				<li><a href="../pages/27-object-abstraction.html#generic-functions">2.7.4 泛用函数</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/28-efficiency.html">2.8 效率</a></h3>
+				<li><a href="../pages/28-efficiency.html#measuring-efficiency">2.8.1 度量效率</a>
+				<li><a href="../pages/28-efficiency.html#memoization">2.8.2 记忆化</a>
+				<li><a href="../pages/28-efficiency.html#orders-of-growth">2.8.3 增长阶</a>
+				<li><a href="../pages/28-efficiency.html#example-exponentiation">2.8.4 示例：幂运算</a>
+				<li><a href="../pages/28-efficiency.html#growth-categories">2.8.5 增长类别</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/29-recursive-objects.html" class="active">2.9 递归对象</a></h3>
+				<li><a href="../pages/29-recursive-objects.html#linked-list-class">2.9.1 链表类</a>
+				<li><a href="../pages/29-recursive-objects.html#tree-class">2.9.2 树类</a>
+				<li><a href="../pages/29-recursive-objects.html#sets">2.9.3 集合</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="recursive-objects">
+<h2>2.9&nbsp;&nbsp;&nbsp;&nbsp;递归对象</h2>
+<p>对象的属性值可以是其他对象。当某个类的对象拥有同属于该类的属性值时，它就是一个递归对象。</p>
+<div class="section" id="linked-list-class">
+<h3>2.9.1&nbsp;&nbsp;&nbsp;&nbsp;链表类</h3>
+<p>本章前面介绍过，链表由第一个元素和列表的其余部分组成。链表的其余部分本身也是一个链表——这是一个递归定义。空链表是链表的特例，它没有第一个元素，也没有其余部分。链表是一个序列：它有有限的长度，并支持按下标选择元素。</p>
+<p>现在我们可以实现一个具有相同行为的类。在这个版本中，我们将使用特殊方法名来定义它的行为，使我们的类能够与 Python 内置的 <tt class="docutils literal">len</tt> 函数和元素选择运算符（方括号或 <tt class="docutils literal">operator.getitem</tt>）协同工作。这些内置函数会调用类的特殊方法名：长度由 <tt class="docutils literal">__len__</tt> 计算，元素选择由 <tt class="docutils literal">__getitem__</tt> 计算。空链表用一个空元组表示，它的长度为 0、没有元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Link</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="sd">"""A linked list with a first element and the rest."""</span>
+<span class="gp">    </span>    <span class="n">empty</span> <span class="o">=</span> <span class="p">()</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">rest</span><span class="o">=</span><span class="n">empty</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">assert</span> <span class="n">rest</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rest</span><span class="p">,</span> <span class="n">Link</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">first</span> <span class="o">=</span> <span class="n">first</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">rest</span> <span class="o">=</span> <span class="n">rest</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rest</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">Link</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">4</span>
+</pre></div>
+
+<p><tt class="docutils literal">__len__</tt> 和 <tt class="docutils literal">__getitem__</tt> 的定义实际上是递归的。内置的 Python 函数 <tt class="docutils literal">len</tt> 在作用于用户定义的对象参数时，会调用名为 <tt class="docutils literal">__len__</tt> 的方法。同样，元素选择运算符会调用名为 <tt class="docutils literal">__getitem__</tt> 的方法。因此，这两个方法的函数体会间接地调用自身。对于 <tt class="docutils literal">__len__</tt>，当 <tt class="docutils literal">self.rest</tt> 求值为空元组 <tt class="docutils literal">Link.empty</tt> 时就到达了基础情形，空元组的长度为 0。</p>
+<p>内置函数 <tt class="docutils literal">isinstance</tt> 返回第一个参数的类型是否就是第二个参数或继承自第二个参数。<tt class="docutils literal">isinstance(rest, Link)</tt> 在 <tt class="docutils literal">rest</tt> 是 <tt class="docutils literal">Link</tt> 的实例或 <tt class="docutils literal">Link</tt> 某个子类的实例时为真。</p>
+<p>我们的实现已经完整，但 <tt class="docutils literal">Link</tt> 类的实例目前难以查看。为了便于调试，我们还可以定义一个把 <tt class="docutils literal">Link</tt> 转换为字符串表达式的函数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">link_expression</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a string that would evaluate to s."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">rest</span> <span class="o">=</span> <span class="s1">''</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">rest</span> <span class="o">=</span> <span class="s1">', '</span> <span class="o">+</span> <span class="n">link_expression</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="s1">'Link(</span><span class="si">{0}{1}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">link_expression</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">'Link(3, Link(4, Link(5)))'</span>
+</pre></div>
+
+<p>这种显示 <tt class="docutils literal">Link</tt> 的方式太方便了，我们希望每当显示 <tt class="docutils literal">Link</tt> 实例时都使用它。把 <tt class="docutils literal">link_expression</tt> 函数设置为特殊类属性 <tt class="docutils literal">__repr__</tt> 的值，就能确保这种行为。Python 显示用户定义类的实例时，会调用它们的 <tt class="docutils literal">__repr__</tt> 方法。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Link</span><span class="o">.</span><span class="fm">__repr__</span> <span class="o">=</span> <span class="n">link_expression</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>
+<span class="go">Link(3, Link(4, Link(5)))</span>
+</pre></div>
+
+<p><tt class="docutils literal">Link</tt> 类具有闭包性质。正如列表的元素本身可以是列表一样，<tt class="docutils literal">Link</tt> 的 <tt class="docutils literal">first</tt> 元素也可以包含一个 <tt class="docutils literal">Link</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s_first</span> <span class="o">=</span> <span class="n">Link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s_first</span>
+<span class="go">Link(Link(3, Link(4, Link(5))), Link(6))</span>
+</pre></div>
+
+<p><tt class="docutils literal">s_first</tt> 链表只有两个元素，但它的第一个元素是一个有三个元素的链表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s_first</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s_first</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s_first</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+<span class="go">5</span>
+</pre></div>
+
+<p>递归函数特别适合操纵链表。例如，递归函数 <tt class="docutils literal">extend_link</tt> 构造一个链表，它先包含 <tt class="docutils literal">Link</tt> 实例 <tt class="docutils literal">s</tt> 的元素，再接上另一个 <tt class="docutils literal">Link</tt> 实例 <tt class="docutils literal">t</tt> 的元素。把这个函数安装为 <tt class="docutils literal">Link</tt> 类的 <tt class="docutils literal">__add__</tt> 方法，就能模拟内置列表的加法行为。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">extend_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">t</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Link</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">extend_link</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">extend_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<span class="go">Link(3, Link(4, Link(5, Link(3, Link(4, Link(5))))))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Link</span><span class="o">.</span><span class="fm">__add__</span> <span class="o">=</span> <span class="n">extend_link</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">+</span> <span class="n">s</span>
+<span class="go">Link(3, Link(4, Link(5, Link(3, Link(4, Link(5))))))</span>
+</pre></div>
+
+<p>除了列表推导式之外，还可以用两个高阶函数 <tt class="docutils literal">map_link</tt> 和 <tt class="docutils literal">filter_link</tt> 从一个链表生成另一个链表。下面定义的 <tt class="docutils literal">map_link</tt> 函数把函数 <tt class="docutils literal">f</tt> 应用于链表 <tt class="docutils literal">s</tt> 的每个元素，并构造一个包含结果的链表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">map_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Link</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">),</span> <span class="n">map_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">map_link</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<span class="go">Link(9, Link(16, Link(25)))</span>
+</pre></div>
+
+<p><tt class="docutils literal">filter_link</tt> 函数返回一个链表，其中包含链表 <tt class="docutils literal">s</tt> 中所有让 <tt class="docutils literal">f</tt> 返回真值的元素。<tt class="docutils literal">map_link</tt> 与 <tt class="docutils literal">filter_link</tt> 的组合可以表达与列表推导式相同的逻辑。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">filter_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">filtered</span> <span class="o">=</span> <span class="n">filter_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">f</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">):</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">Link</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">filtered</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">filtered</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">odd</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">map_link</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">filter_link</span><span class="p">(</span><span class="n">odd</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<span class="go">Link(9, Link(25))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">square</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span> <span class="k">if</span> <span class="n">odd</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
+<span class="go">[9, 25]</span>
+</pre></div>
+
+<p><tt class="docutils literal">join_link</tt> 函数递归地构造一个字符串，其中包含链表的各个元素，元素之间以某个 <tt class="docutils literal">separator</tt> 字符串分隔。结果比 <tt class="docutils literal">link_expression</tt> 的输出紧凑得多。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">join_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">separator</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="s2">""</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">)</span> <span class="o">+</span> <span class="n">separator</span> <span class="o">+</span> <span class="n">join_link</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">separator</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">join_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s2">", "</span><span class="p">)</span>
+<span class="go">'3, 4, 5'</span>
+</pre></div>
+
+<p><strong>递归构造。</strong>当需要逐步构造序列时，链表特别有用——这种情形在递归计算中经常出现。</p>
+<p>第 1 章中的 <tt class="docutils literal">count_partitions</tt> 函数通过树递归过程统计了用不超过 <tt class="docutils literal">m</tt> 的部分划分整数 <tt class="docutils literal">n</tt> 的方法数。有了序列，我们还可以用类似的过程把这些划分逐一显式地枚举出来。</p>
+<p>我们采用与计数时相同的递归分析：用不超过 <tt class="docutils literal">m</tt> 的整数划分 <tt class="docutils literal">n</tt>，要么</p>
+<ol class="arabic simple">
+<li>用不超过 <tt class="docutils literal">m</tt> 的整数划分 <tt class="docutils literal"><span class="pre">n-m</span></tt>，要么</li>
+<li>用不超过 <tt class="docutils literal"><span class="pre">m-1</span></tt> 的整数划分 <tt class="docutils literal">n</tt>。</li>
+</ol>
+<p>对于基础情形，我们发现 0 有一个空划分，而划分负整数或使用小于 1 的部分都是不可能的。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a linked list of partitions of n using parts of up to m.</span>
+<span class="gp">    </span><span class="sd">    Each partition is represented as a linked list.</span>
+<span class="gp">    </span><span class="sd">    """</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Link</span><span class="p">(</span><span class="n">Link</span><span class="o">.</span><span class="n">empty</span><span class="p">)</span> <span class="c1"># 一个包含空划分的列表</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">using_m</span> <span class="o">=</span> <span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">with_m</span> <span class="o">=</span> <span class="n">map_link</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">Link</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="n">using_m</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">without_m</span> <span class="o">=</span> <span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">with_m</span> <span class="o">+</span> <span class="n">without_m</span>
+</pre></div>
+
+<p>在递归情形中，我们构造两个划分子列表。第一个使用 <tt class="docutils literal">m</tt>，因此我们把 <tt class="docutils literal">m</tt> 添加到结果 <tt class="docutils literal">using_m</tt> 的每个元素前面，构成 <tt class="docutils literal">with_m</tt>。</p>
+<p><tt class="docutils literal">partitions</tt> 的结果是高度嵌套的：链表的链表。以恰当的分隔符使用 <tt class="docutils literal">join_link</tt>，我们就能以人类可读的方式显示这些划分。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">print_partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">lists</span> <span class="o">=</span> <span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">strings</span> <span class="o">=</span> <span class="n">map_link</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">join_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s2">" + "</span><span class="p">),</span> <span class="n">lists</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">join_link</span><span class="p">(</span><span class="n">strings</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">print_partitions</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">4 + 2</span>
+<span class="go">4 + 1 + 1</span>
+<span class="go">3 + 3</span>
+<span class="go">3 + 2 + 1</span>
+<span class="go">3 + 1 + 1 + 1</span>
+<span class="go">2 + 2 + 2</span>
+<span class="go">2 + 2 + 1 + 1</span>
+<span class="go">2 + 1 + 1 + 1 + 1</span>
+<span class="go">1 + 1 + 1 + 1 + 1 + 1</span>
+</pre></div>
+
+</div>
+<div class="section" id="tree-class">
+<h3>2.9.2&nbsp;&nbsp;&nbsp;&nbsp;树类</h3>
+<p>树也可以用用户定义类的实例来表示，而不必用内置序列类型的嵌套实例。树就是任何拥有"分支序列"属性的数据结构，且这些分支本身也是树。</p>
+<p><strong>内部值。</strong>之前我们定义的树，其所有值都出现在叶子上。定义在每个子树的根部带有内部值的树也很常见。内部值称为树的<tt class="docutils literal">label</tt>（标签）。下面的 <tt class="docutils literal">Tree</tt> 类就表示这样的树，每棵树都有一个分支序列，分支也都是树。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Tree</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">branches</span><span class="o">=</span><span class="p">()):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+<span class="gp">    </span>        <span class="k">for</span> <span class="n">branch</span> <span class="ow">in</span> <span class="n">branches</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">branch</span><span class="p">,</span> <span class="n">Tree</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">branches</span> <span class="o">=</span> <span class="n">branches</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">branches</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="s1">'Tree(</span><span class="si">{0}</span><span class="s1">, </span><span class="si">{1}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">branches</span><span class="p">))</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="s1">'Tree(</span><span class="si">{0}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">is_leaf</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">branches</span>
+</pre></div>
+
+<p>例如，<tt class="docutils literal">Tree</tt> 类可以表示 <tt class="docutils literal">fib</tt>（计算斐波那契数的函数）递归实现中表达式树所计算的值。下面的 <tt class="docutils literal">fib_tree(n)</tt> 函数返回一个 <tt class="docutils literal">Tree</tt>，它以第 n 个斐波那契数为 <tt class="docutils literal">label</tt>，分支中则记录了对之前所有斐波那契数的计算轨迹。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">fib_tree</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Tree</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Tree</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">left</span> <span class="o">=</span> <span class="n">fib_tree</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">right</span> <span class="o">=</span> <span class="n">fib_tree</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Tree</span><span class="p">(</span><span class="n">left</span><span class="o">.</span><span class="n">label</span> <span class="o">+</span> <span class="n">right</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib_tree</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">Tree(3, (Tree(1, (Tree(0), Tree(1))), Tree(2, (Tree(1), Tree(1, (Tree(0), Tree(1)))))))</span>
+</pre></div>
+
+<p>以这种方式表示的树也用递归函数来处理。例如，我们可以求一棵树所有标签之和。作为基础情形，空分支没有标签。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">sum_labels</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Sum the labels of a Tree instance, which may be None."""</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">t</span><span class="o">.</span><span class="n">label</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">([</span><span class="n">sum_labels</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">branches</span><span class="p">])</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sum_labels</span><span class="p">(</span><span class="n">fib_tree</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">10</span>
+</pre></div>
+
+<p>我们也可以把 <tt class="docutils literal">memo</tt> 应用于斐波那契树的构造。重复出现的子树只被记忆化版本的 <tt class="docutils literal">fib_tree</tt> 创建一次，但会作为不同大树的多个分支被多次使用。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib_tree</span> <span class="o">=</span> <span class="n">memo</span><span class="p">(</span><span class="n">fib_tree</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">big_fib_tree</span> <span class="o">=</span> <span class="n">fib_tree</span><span class="p">(</span><span class="mi">35</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">big_fib_tree</span><span class="o">.</span><span class="n">label</span>
+<span class="go">5702887</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">big_fib_tree</span><span class="o">.</span><span class="n">branches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">big_fib_tree</span><span class="o">.</span><span class="n">branches</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">branches</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sum_labels</span> <span class="o">=</span> <span class="n">memo</span><span class="p">(</span><span class="n">sum_labels</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sum_labels</span><span class="p">(</span><span class="n">big_fib_tree</span><span class="p">)</span>
+<span class="go">142587180</span>
+</pre></div>
+
+<p>在这些情形中，记忆化节省的计算时间和内存都十分可观：原本要创建 18,454,929 个不同的 <tt class="docutils literal">Tree</tt> 类实例，现在只创建 35 个。</p>
+</div>
+<div class="section" id="sets">
+<h3>2.9.3&nbsp;&nbsp;&nbsp;&nbsp;集合</h3>
+<p>除了列表、元组和字典之外，Python 还有第四种内置容器类型：<tt class="docutils literal">set</tt>（集合）。集合字面量遵循数学记号，把元素括在花括号中。构造时会移除重复元素。集合是无序的容器，因此打印出来的顺序可能与集合字面量中元素的书写顺序不同。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>
+<span class="go">{1, 2, 3, 4}</span>
+</pre></div>
+
+<p>Python 集合支持多种操作，包括成员测试、长度计算，以及标准的并集和交集运算：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">3</span> <span class="ow">in</span> <span class="n">s</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">union</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">})</span>
+<span class="go">{1, 2, 3, 4, 5}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">intersection</span><span class="p">({</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">})</span>
+<span class="go">{3, 4}</span>
+</pre></div>
+
+<p>除了 <tt class="docutils literal">union</tt> 和 <tt class="docutils literal">intersection</tt> 之外，Python 集合还支持其他一些方法。谓词 <tt class="docutils literal">isdisjoint</tt>、<tt class="docutils literal">issubset</tt> 和 <tt class="docutils literal">issuperset</tt> 提供集合之间的比较。集合是可变的，可以用 <tt class="docutils literal">add</tt>、<tt class="docutils literal">remove</tt>、<tt class="docutils literal">discard</tt> 和 <tt class="docutils literal">pop</tt> 一次改变一个元素。另外一些方法提供多元素修改，如 <tt class="docutils literal">clear</tt> 和 <tt class="docutils literal">update</tt>。学到这里，Python <a class="reference external" href="http://docs.python.org/py3k/library/stdtypes.html#set">集合的文档</a>应该已经足够好懂，可以自行补全这些细节。</p>
+<p><strong>实现集合。</strong>抽象地说，集合是互不相同的对象的汇集，支持成员测试、并、交和添加（adjoin）操作。把一个元素添加到一个集合，返回一个新的集合，它包含原集合的全部元素；若新元素与原集合中的元素都不同，则也包含它。并集和交集分别返回出现在任一集合中或同时出现在两个集合中的元素所构成的集合。与任何数据抽象一样，只要提供这组行为，我们就可以自由地在任何集合表示之上实现任何函数。</p>
+<p>在本节的其余部分，我们考虑三种表示不同的集合实现方法。我们将通过分析集合操作的增长阶来刻画这些不同表示的效率。我们会使用本节前面的 <tt class="docutils literal">Link</tt> 和 <tt class="docutils literal">Tree</tt> 类，它们为基本集合操作提供了简洁优雅的递归解法。</p>
+<p><strong>把集合实现为无序序列。</strong>表示集合的一种方法，是使用任何元素都不重复出现的序列。空集由空序列表示。成员测试递归地遍历列表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">empty</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">set_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return True if and only if set s contains v."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">empty</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">False</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">first</span> <span class="o">==</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">Link</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+
+<p><tt class="docutils literal">set_contains</tt> 的这个实现，测试一个元素的成员身份平均需要 <span class="rawlatex">$\Theta(n)$</span> 时间，其中 <span class="rawlatex">$n$</span> 是集合 <tt class="docutils literal">s</tt> 的大小。利用这个线性时间的成员函数，我们同样可以在线性时间内向集合添加元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">adjoin_set</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a set containing all elements of s and element v."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Link</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">adjoin_set</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span>
+<span class="go">Link(2, Link(4, Link(1, Link(5))))</span>
+</pre></div>
+
+<p>设计表示时，我们应当关注的问题之一就是效率。求两个集合 <tt class="docutils literal">set1</tt> 和 <tt class="docutils literal">set2</tt> 的交集也需要成员测试，但这次 <tt class="docutils literal">set1</tt> 的每个元素都必须测试是否属于 <tt class="docutils literal">set2</tt>，对于两个大小为 <span class="rawlatex">$n$</span> 的集合，步数的增长阶是平方级的 <span class="rawlatex">$\Theta(n^2)$</span>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">intersect_set</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="n">set2</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a set containing all elements common to set1 and set2."""</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">keep_if_link</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">set2</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">intersect_set</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">apply_to_all_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">square</span><span class="p">))</span>
+<span class="go">Link(4, Link(1))</span>
+</pre></div>
+
+<p>计算两个集合的并集时，必须小心不要把任何元素包含两次。<tt class="docutils literal">union_set</tt> 函数同样需要线性次数的成员测试，产生的过程同样包含 <span class="rawlatex">$\Theta(n^2)$</span> 步。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">union_set</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="n">set2</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a set containing all elements either in set1 or set2."""</span>
+<span class="gp">    </span>    <span class="n">set1_not_set2</span> <span class="o">=</span> <span class="n">keep_if_link</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="ow">not</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">set2</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">extend_link</span><span class="p">(</span><span class="n">set1_not_set2</span><span class="p">,</span> <span class="n">set2</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">union_set</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<span class="go">Link(2, Link(4, Link(1, Link(5))))</span>
+</pre></div>
+
+<p><strong>把集合实现为有序序列。</strong>加快集合操作的一种方法，是改变表示，让集合元素按递增顺序排列。为此，我们需要某种比较两个对象的方法，以便说出哪个更大。在 Python 中，许多不同类型的对象都可以用 <tt class="docutils literal">&lt;</tt> 和 <tt class="docutils literal">&gt;</tt> 运算符比较，但本例中我们只关注数。我们将把数的集合表示为按递增顺序列出其元素的序列。</p>
+<p>有序的第一个好处体现在 <tt class="docutils literal">set_contains</tt> 上：检查一个对象是否存在时，我们不再必须扫描整个集合。如果遇到比目标更大的集合元素，我们就知道目标不在集合中：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">set_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">empty</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="ow">or</span> <span class="n">s</span><span class="o">.</span><span class="n">first</span> <span class="o">&gt;</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">False</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">first</span> <span class="o">==</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">u</span> <span class="o">=</span> <span class="n">Link</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_contains</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">set_contains</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+
+<p>这节省了多少步？最坏情况下，我们要找的可能是集合中最大的元素，这时步数与无序表示相同。另一方面，如果我们查找许多不同大小的元素，可以预期有时能在靠近列表开头的位置停止搜索，有时仍需要检查列表的大部分。平均而言，我们应当预期只需检查集合中约一半的元素。因此，所需的平均步数大约是 <span class="rawlatex">$\frac{n}{2}$</span>。这仍然是 <span class="rawlatex">$\Theta(n)$</span> 增长，但与之前的实现相比，在实践中确实能省一些时间。</p>
+<p>通过重新实现 <tt class="docutils literal">intersect_set</tt>，我们可以获得更可观的加速。在无序表示中，这个操作需要 <span class="rawlatex">$\Theta(n^2)$</span> 步，因为要对 <tt class="docutils literal">set1</tt> 的每个元素都完整扫描一遍 <tt class="docutils literal">set2</tt>。但有了有序表示，我们可以用更聪明的方法：同时遍历两个集合，跟踪 <tt class="docutils literal">set1</tt> 中的元素 <tt class="docutils literal">e1</tt> 和 <tt class="docutils literal">set2</tt> 中的元素 <tt class="docutils literal">e2</tt>。当 <tt class="docutils literal">e1</tt> 与 <tt class="docutils literal">e2</tt> 相等时，就把该元素纳入交集。</p>
+<p>然而，假设 <tt class="docutils literal">e1</tt> 小于 <tt class="docutils literal">e2</tt>。由于 <tt class="docutils literal">e2</tt> 小于 <tt class="docutils literal">set2</tt> 的其余元素，我们可以立即断定 <tt class="docutils literal">e1</tt> 不可能出现在 <tt class="docutils literal">set2</tt> 其余部分的任何位置，因此不在交集中。于是，我们不再需要考虑 <tt class="docutils literal">e1</tt>，丢弃它并前进到 <tt class="docutils literal">set1</tt> 的下一个元素。当 <tt class="docutils literal">e2 &lt; e1</tt> 时，类似的逻辑推动 <tt class="docutils literal">set2</tt> 前进。函数如下：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">intersect_set</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="n">set2</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">empty</span><span class="p">(</span><span class="n">set1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">empty</span><span class="p">(</span><span class="n">set2</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Link</span><span class="o">.</span><span class="n">empty</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">e1</span><span class="p">,</span> <span class="n">e2</span> <span class="o">=</span> <span class="n">set1</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">set2</span><span class="o">.</span><span class="n">first</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">e1</span> <span class="o">==</span> <span class="n">e2</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">Link</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">intersect_set</span><span class="p">(</span><span class="n">set1</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">set2</span><span class="o">.</span><span class="n">rest</span><span class="p">))</span>
+<span class="gp">    </span>        <span class="k">elif</span> <span class="n">e1</span> <span class="o">&lt;</span> <span class="n">e2</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">intersect_set</span><span class="p">(</span><span class="n">set1</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">set2</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">elif</span> <span class="n">e2</span> <span class="o">&lt;</span> <span class="n">e1</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">intersect_set</span><span class="p">(</span><span class="n">set1</span><span class="p">,</span> <span class="n">set2</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">intersect_set</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+<span class="go">Link(4, Link(5))</span>
+</pre></div>
+
+<p>要估计这个过程所需的步数，请注意每一步都会缩小至少一个集合的规模。因此，所需步数至多是 <tt class="docutils literal">set1</tt> 与 <tt class="docutils literal">set2</tt> 大小之和，而不是像无序表示那样是两者之积。这是 <span class="rawlatex">$\Theta(n)$</span> 增长，而非 <span class="rawlatex">$\Theta(n^2)$</span>——即使对于中等规模的集合，也是相当可观的加速。例如，两个大小为 100 的集合求交，大约只需 200 步，而无序表示需要 10,000 步。</p>
+<p>对以有序序列表示的集合，添加和并集操作同样可以在线性时间内计算。这些实现留作练习。</p>
+<p><strong>把集合实现为二叉搜索树。</strong>把集合元素排列成恰好有两个分支的树，我们可以做得比有序列表表示更好。树根部的 <tt class="docutils literal">entry</tt> 保存集合的一个元素。<tt class="docutils literal">left</tt> 分支中的各 entry 是所有小于根部元素的元素，<tt class="docutils literal">right</tt> 分支中的各 entry 是所有大于根部元素的元素。下图展示了一些表示集合 <tt class="docutils literal">{1, 3, 5, 7, 9, 11}</tt> 的树。同一个集合可以由多种不同形式的树表示。在所有二叉搜索树中，<tt class="docutils literal">left</tt> 分支中的所有元素都小于根部的 <tt class="docutils literal">entry</tt>，<tt class="docutils literal">right</tt> 子树中的所有元素都大于它。</p>
+<div class="figure">
+<img alt="" src="../img/set_trees.png"/>
+</div>
+<p>树表示的优势在于：假设我们要检查值 <tt class="docutils literal">v</tt> 是否包含在集合中。先把 <tt class="docutils literal">v</tt> 与 <tt class="docutils literal">entry</tt> 比较。如果 <tt class="docutils literal">v</tt> 更小，我们就知道只需搜索 <tt class="docutils literal">left</tt> 子树；如果 <tt class="docutils literal">v</tt> 更大，只需搜索 <tt class="docutils literal">right</tt> 子树。现在，如果树是"平衡的"，每棵子树都大约是原树的一半大小。于是，一步之内，我们就把在大小为 <span class="rawlatex">$n$</span> 的树中搜索的问题，缩减为在大小为 <span class="rawlatex">$\frac{n}{2}$</span> 的树中搜索的问题。由于每一步树的规模都减半，我们应当预期搜索树所需的步数以 <span class="rawlatex">$\Theta(\log n)$</span> 增长。对于大型集合，这将比前面的表示显著加速。这个 <tt class="docutils literal">set_contains</tt> 函数就利用了树形集合的有序结构。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">set_contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">False</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">entry</span> <span class="o">==</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">entry</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">entry</span> <span class="o">&gt;</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">set_contains</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+
+<p>向集合添加元素的实现与此类似，也只需要 <span class="rawlatex">$\Theta(\log n)$</span> 步。要添加值 <tt class="docutils literal">v</tt>，我们把 <tt class="docutils literal">v</tt> 与 <tt class="docutils literal">entry</tt> 比较，以确定 <tt class="docutils literal">v</tt> 应该加入 <tt class="docutils literal">right</tt> 还是 <tt class="docutils literal">left</tt> 分支；把 <tt class="docutils literal">v</tt> 添加到合适的分支之后，再把这个新构造的分支与原来的 <tt class="docutils literal">entry</tt> 和另一个分支拼合起来。如果 <tt class="docutils literal">v</tt> 等于 <tt class="docutils literal">entry</tt>，直接返回该节点。如果被要求向一棵空树添加 <tt class="docutils literal">v</tt>，就生成一个以 <tt class="docutils literal">v</tt> 为 <tt class="docutils literal">entry</tt>、<tt class="docutils literal">right</tt> 和 <tt class="docutils literal">left</tt> 分支都为空的 <tt class="docutils literal">Tree</tt>。函数如下：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">adjoin_set</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Tree</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">entry</span> <span class="o">==</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">entry</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Tree</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">entry</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">adjoin_set</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">s</span><span class="o">.</span><span class="n">entry</span> <span class="o">&gt;</span> <span class="n">v</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Tree</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">entry</span><span class="p">,</span> <span class="n">adjoin_set</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">adjoin_set</span><span class="p">(</span><span class="n">adjoin_set</span><span class="p">(</span><span class="n">adjoin_set</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">Tree(2, Tree(1), Tree(3))</span>
+</pre></div>
+
+<p>我们"搜索树只需对数步数"的论断，建立在树是"平衡的"这一假设之上：每棵树的左右子树都大致含有相同数量的元素，使每棵子树约含其父树一半的元素。但我们怎样才能确信构造出来的树会是平衡的呢？即使从一棵平衡的树出发，用 <tt class="docutils literal">adjoin_set</tt> 添加元素也可能产生不平衡的结果。由于新添加元素的位置取决于它与集合中已有元素的比较结果，我们可以预期：如果"随机"地添加元素，平均而言树会趋于平衡。</p>
+<p>但这并不是保证。例如，如果从空集出发，依次添加数字 1 到 7，最终会得到一棵高度不平衡的树：所有左子树都为空，此时它相对简单有序列表毫无优势。解决这个问题的一种办法，是定义一个操作，把任意一棵树变换为含有相同元素的平衡树。每进行几次 <tt class="docutils literal">adjoin_set</tt> 操作之后执行一次这个变换，就能保持集合平衡。</p>
+<p>对树形集合，交集和并集操作可以在线性时间内完成：先把它们转换为有序列表，再转换回来。细节留作练习。</p>
+<p><strong>Python 的集合实现。</strong>Python 内置的 <tt class="docutils literal">set</tt> 类型内部并不使用上述任何一种表示。取而代之，Python 使用一种基于<em>哈希</em>（hashing）技术的表示，使成员测试和添加操作只需常数时间——那是另一门课程的主题。Python 内置集合不能包含可变数据类型，如列表、字典或其他集合。为了支持嵌套集合，Python 还包含一个内置的不可变 <tt class="docutils literal">frozenset</tt> 类，它与 <tt class="docutils literal">set</tt> 类共享方法，但不包括修改方法与运算符。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/31-introduction.html">
+  		3.1 引言
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

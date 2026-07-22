@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.5 合一 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html" class="active">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="unification">
+<h2>4.5&nbsp;&nbsp;&nbsp;&nbsp;合一</h2>
+<p>本节描述查询解释器的一种实现，它在 <tt class="docutils literal">logic</tt> 语言中执行推理。这个解释器是一个通用的问题求解器，但在它能求解的问题的规模和类型上有很大的局限。更复杂的逻辑编程语言确实存在，但高效推理过程的构造仍是计算机科学中一个活跃的研究课题。</p>
+<p>查询解释器执行的基本操作称为<em>合一</em>（unification）。合一是一种把查询与事实相匹配的通用方法，查询和事实中都可能包含变量。查询解释器反复应用这个操作：首先把原始查询与事实的结论相匹配，然后把事实的假设与数据库中的其他结论相匹配。在此过程中，查询解释器在与查询相关的所有事实的空间中进行搜索。如果它找到一种给变量赋值、从而支持该查询的方式，它就返回这个赋值作为成功的结果。</p>
+<div class="section" id="pattern-matching">
+<h3>4.5.1&nbsp;&nbsp;&nbsp;&nbsp;模式匹配</h3>
+<p>为了返回与查询相匹配的简单事实，解释器必须把一个包含变量的查询与一个不包含变量的事实相匹配。例如，查询 <tt class="docutils literal">(query (parent abraham <span class="pre">?child))</span></tt> 与事实 <tt class="docutils literal">(fact (parent abraham barack))</tt> 是匹配的，只要变量 <tt class="docutils literal"><span class="pre">?child</span></tt> 取值为 <tt class="docutils literal">barack</tt>。</p>
+<p>一般而言，如果存在一组把变量名绑定到值的绑定，使得把这些值代入模式后产生某个表达式（一个可能嵌套的 Scheme 列表），那么这个模式就匹配该表达式。</p>
+<p>例如，表达式 <tt class="docutils literal">((a b) c (a b))</tt> 匹配模式 <tt class="docutils literal"><span class="pre">(?x</span> c <span class="pre">?x)</span></tt>，其中变量 <tt class="docutils literal"><span class="pre">?x</span></tt> 绑定到值 <tt class="docutils literal">(a b)</tt>。同一个表达式也匹配模式 <tt class="docutils literal">((a <span class="pre">?y)</span> <span class="pre">?z</span> (a b))</tt>，其中变量 <tt class="docutils literal"><span class="pre">?y</span></tt> 绑定到 <tt class="docutils literal">b</tt>，<tt class="docutils literal"><span class="pre">?z</span></tt> 绑定到 <tt class="docutils literal">c</tt>。</p>
+</div>
+<div class="section" id="representing-facts-and-queries">
+<h3>4.5.2&nbsp;&nbsp;&nbsp;&nbsp;表示事实与查询</h3>
+<p>下面的例子可以通过导入配套的 <a class="reference external" href="http://composingprograms.com/examples/logic/logic.py.html">logic</a> 示例程序来复现。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">logic</span> <span class="kn">import</span> <span class="o">*</span>
+</pre></div>
+<p>在 logic 语言中，查询和事实都表示为 Scheme 列表，使用与上一章相同的 <tt class="docutils literal">Pair</tt> 类和 <tt class="docutils literal">nil</tt> 对象。例如，查询表达式 <tt class="docutils literal"><span class="pre">(?x</span> c <span class="pre">?x)</span></tt> 被表示为嵌套的 <tt class="docutils literal">Pair</tt> 实例。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">read_line</span><span class="p">(</span><span class="s2">"(?x c ?x)"</span><span class="p">)</span>
+<span class="go">Pair('?x', Pair('c', Pair('?x', nil)))</span>
+</pre></div>
+<p>与 Scheme 项目一样，把符号绑定到值的环境用 <tt class="docutils literal">Frame</tt> 类的实例表示，它有一个名为 <tt class="docutils literal">bindings</tt> 的属性。</p>
+<p>在 <tt class="docutils literal">logic</tt> 语言中执行模式匹配的函数称为 <tt class="docutils literal">unify</tt>。它接受两个输入 <tt class="docutils literal">e</tt> 和 <tt class="docutils literal">f</tt>，以及一个记录变量到值之绑定的环境 <tt class="docutils literal">env</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span> <span class="o">=</span> <span class="n">read_line</span><span class="p">(</span><span class="s2">"((a b) c (a b))"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">read_line</span><span class="p">(</span><span class="s2">"(?x c ?x)"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">env</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unify</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">env</span><span class="o">.</span><span class="n">bindings</span>
+<span class="go">{'?x': Pair('a', Pair('b', nil))}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'?x'</span><span class="p">))</span>
+<span class="go">(a b)</span>
+</pre></div>
+<p>上面，<tt class="docutils literal">unify</tt> 返回 <tt class="docutils literal">True</tt> 表明模式 <tt class="docutils literal">f</tt> 能够匹配表达式 <tt class="docutils literal">e</tt>。合一的结果记录在 <tt class="docutils literal">env</tt> 中 <tt class="docutils literal"><span class="pre">?x</span></tt> 到 <tt class="docutils literal">(a b)</tt> 的绑定里。</p>
+</div>
+<div class="section" id="the-unification-algorithm">
+<h3>4.5.3&nbsp;&nbsp;&nbsp;&nbsp;合一算法</h3>
+<p>合一是模式匹配的推广，它试图在两个都可能包含变量的表达式之间找到一种映射。<tt class="docutils literal">unify</tt> 函数通过一个递归过程实现合一：它对两个表达式的对应部分执行合一，直到出现矛盾，或者能够为所有变量确立一组可行的绑定。</p>
+<p>让我们从一个例子开始。模式 <tt class="docutils literal"><span class="pre">(?x</span> <span class="pre">?x)</span></tt> 可以匹配模式 <tt class="docutils literal">((a <span class="pre">?y</span> c) (a b <span class="pre">?z))</span></tt>，因为存在一个不含变量的表达式同时匹配两者：<tt class="docutils literal">((a b c) (a b c))</tt>。合一通过以下步骤找到这个解：</p>
+<ol class="arabic simple">
+<li>为了匹配两个模式的第一个元素，变量 <tt class="docutils literal"><span class="pre">?x</span></tt> 被绑定到表达式 <tt class="docutils literal">(a <span class="pre">?y</span> c)</tt>。</li>
+<li>为了匹配两个模式的第二个元素，首先把变量 <tt class="docutils literal"><span class="pre">?x</span></tt> 替换为它的值。然后，通过把 <tt class="docutils literal"><span class="pre">?y</span></tt> 绑定到 <tt class="docutils literal">b</tt>、把 <tt class="docutils literal"><span class="pre">?z</span></tt> 绑定到 <tt class="docutils literal">c</tt>，把 <tt class="docutils literal">(a <span class="pre">?y</span> c)</tt> 与 <tt class="docutils literal">(a b <span class="pre">?z)</span></tt> 相匹配。</li>
+</ol>
+<p>结果，传给 <tt class="docutils literal">unify</tt> 的环境中放置的绑定包含 <tt class="docutils literal"><span class="pre">?x</span></tt>、<tt class="docutils literal"><span class="pre">?y</span></tt> 和 <tt class="docutils literal"><span class="pre">?z</span></tt> 的条目：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span> <span class="o">=</span> <span class="n">read_line</span><span class="p">(</span><span class="s2">"(?x ?x)"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">read_line</span><span class="p">(</span><span class="s2">" ((a ?y c) (a b ?z))"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">env</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unify</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">env</span><span class="o">.</span><span class="n">bindings</span>
+<span class="go">{'?z': 'c', '?y': 'b', '?x': Pair('a', Pair('?y', Pair('c', nil)))}</span>
+</pre></div>
+<p>合一的结果可能把一个变量绑定到一个同样包含变量的表达式，正如我们上面看到的 <tt class="docutils literal"><span class="pre">?x</span></tt> 绑定到 <tt class="docutils literal">(a <span class="pre">?y</span> c)</tt>。<tt class="docutils literal">bind</tt> 函数递归地、反复地把表达式中的所有变量绑定到它们的值，直到不再有已绑定的变量为止。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">bind</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">env</span><span class="p">))</span>
+<span class="go">((a b c) (a b c))</span>
+</pre></div>
+<p>一般而言，合一通过检查若干条件来进行。<tt class="docutils literal">unify</tt> 的实现直接遵循下面的描述。</p>
+<ol class="arabic simple">
+<li>如果两个输入 <tt class="docutils literal">e</tt> 和 <tt class="docutils literal">f</tt> 是变量，就把它们替换为各自的值。</li>
+<li>如果 <tt class="docutils literal">e</tt> 和 <tt class="docutils literal">f</tt> 相等，合一成功。</li>
+<li>如果 <tt class="docutils literal">e</tt> 是变量，合一成功，并把 <tt class="docutils literal">e</tt> 绑定到 <tt class="docutils literal">f</tt>。</li>
+<li>如果 <tt class="docutils literal">f</tt> 是变量，合一成功，并把 <tt class="docutils literal">f</tt> 绑定到 <tt class="docutils literal">e</tt>。</li>
+<li>如果两者都不是变量、都不是列表，并且不相等，那么 <tt class="docutils literal">e</tt> 和 <tt class="docutils literal">f</tt> 无法合一，合一失败。</li>
+<li>如果以上情形都不成立，那么 <tt class="docutils literal">e</tt> 和 <tt class="docutils literal">f</tt> 都是对子，于是对它们的第一和第二对应元素分别执行合一。</li>
+</ol>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">unify</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Destructively extend ENV so as to unify (make equal) e and f, returning</span>
+<span class="gp">    </span><span class="sd">    True if this succeeds and False otherwise.  ENV may be modified in either</span>
+<span class="gp">    </span><span class="sd">    case (its existing bindings are never changed)."""</span>
+<span class="gp">    </span>    <span class="n">e</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">f</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">e</span> <span class="o">==</span> <span class="n">f</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">isvar</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">env</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">isvar</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">env</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">True</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">scheme_atomp</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="ow">or</span> <span class="n">scheme_atomp</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">False</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">unify</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span> <span class="ow">and</span> <span class="n">unify</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="section" id="proofs">
+<h3>4.5.4&nbsp;&nbsp;&nbsp;&nbsp;证明</h3>
+<p>理解 <tt class="docutils literal">logic</tt> 语言的一种方式，是把它看作形式系统中断言的证明器。每条被陈述的事实在形式系统中确立一条公理，而每个查询都必须由查询解释器从这些公理中确立。也就是说，每个查询断言：存在某种对其变量的赋值，使得它的所有子表达式同时从系统的事实中推导出来。查询解释器的职责就是验证这一点。</p>
+<p>例如，给定关于小狗的这组事实，我们可以断言：存在 Clinton 和某只棕色小狗的某个共同祖先。只有当查询解释器能够确立这个断言为真时，它才会输出 <tt class="docutils literal">Success!</tt>。作为副产品，它会告诉我们那个共同祖先和那只棕色小狗的名字：</p>
+<pre id="Coding-JS-axioms">
+(fact (parent abraham barack))
+(fact (parent abraham clinton))
+(fact (parent delano herbert))
+(fact (parent fillmore abraham))
+(fact (parent fillmore delano))
+(fact (parent fillmore grover))
+(fact (parent eisenhower fillmore))
+
+(fact (ancestor ?a ?y) (parent ?a ?y))
+(fact (ancestor ?a ?y) (parent ?a ?z) (ancestor ?z ?y))
+
+(fact (dog (name abraham) (color white)))
+(fact (dog (name barack) (color tan)))
+(fact (dog (name clinton) (color white)))
+(fact (dog (name delano) (color white)))
+(fact (dog (name eisenhower) (color tan)))
+(fact (dog (name fillmore) (color brown)))
+(fact (dog (name grover) (color tan)))
+(fact (dog (name herbert) (color brown)))
+</pre>
+<script>$c.hidden_prompt("Coding-JS-axioms", [], "logic");</script>
+<pre id="Coding-JS-formal-proof">
+(query (ancestor ?a clinton)
+       (ancestor ?a ?brown-dog)
+       (dog (name ?brown-dog) (color brown)))
+</pre>
+<script>$c.prompt("Coding-JS-formal-proof", ["Coding-JS-axioms"], "logic");</script>
+<p>结果中展示的三种赋值，每一个都是"给定事实下查询为真"这一更大证明的轨迹。一份完整的证明会包括所有被用到的事实，例如包括 <tt class="docutils literal">(parent abraham clinton)</tt> 和 <tt class="docutils literal">(parent fillmore abraham)</tt>。</p>
+</div>
+<div class="section" id="search">
+<h3>4.5.5&nbsp;&nbsp;&nbsp;&nbsp;搜索</h3>
+<p>为了从系统中已确立的事实出发确立一个查询，查询解释器在所有可能事实的空间中执行搜索。合一是对两个表达式进行模式匹配的基本操作。查询解释器中的<em>搜索过程</em>选择要对哪些表达式执行合一，以便找到一组链接在一起、从而确立查询的事实。</p>
+<p>递归的 <tt class="docutils literal">search</tt> 函数为 <tt class="docutils literal">logic</tt> 语言实现了搜索过程。它的输入是查询中的子句（<tt class="docutils literal">clauses</tt>）的 Scheme 列表、一个包含符号到值之当前绑定的环境 <tt class="docutils literal">env</tt>（初始为空），以及已经链接在一起的规则链的深度（<tt class="docutils literal">depth</tt>）。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">search</span><span class="p">(</span><span class="n">clauses</span><span class="p">,</span> <span class="n">env</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Search for an application of rules to establish all the CLAUSES,</span>
+<span class="gp">    </span><span class="sd">    non-destructively extending the unifier ENV.  Limit the search to</span>
+<span class="gp">    </span><span class="sd">    the nested application of DEPTH rules."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">clauses</span> <span class="ow">is</span> <span class="n">nil</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">yield</span> <span class="n">env</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">DEPTH_LIMIT</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">depth</span> <span class="o">&lt;=</span> <span class="n">DEPTH_LIMIT</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">clauses</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">first</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'not'</span><span class="p">,</span> <span class="s1">'~'</span><span class="p">):</span>
+<span class="gp">    </span>            <span class="n">clause</span> <span class="o">=</span> <span class="n">ground</span><span class="p">(</span><span class="n">clauses</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+<span class="gp">    </span>            <span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>                <span class="nb">next</span><span class="p">(</span><span class="n">search</span><span class="p">(</span><span class="n">clause</span><span class="p">,</span> <span class="n">glob</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="gp">    </span>            <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+<span class="gp">    </span>                <span class="n">env_head</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+<span class="gp">    </span>                <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">search</span><span class="p">(</span><span class="n">clauses</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">env_head</span><span class="p">,</span> <span class="n">depth</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">    </span>                    <span class="k">yield</span> <span class="n">result</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">for</span> <span class="n">fact</span> <span class="ow">in</span> <span class="n">facts</span><span class="p">:</span>
+<span class="gp">    </span>                <span class="n">fact</span> <span class="o">=</span> <span class="n">rename_variables</span><span class="p">(</span><span class="n">fact</span><span class="p">,</span> <span class="n">get_unique_id</span><span class="p">())</span>
+<span class="gp">    </span>                <span class="n">env_head</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+<span class="gp">    </span>                <span class="k">if</span> <span class="n">unify</span><span class="p">(</span><span class="n">fact</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">clauses</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">env_head</span><span class="p">):</span>
+<span class="gp">    </span>                    <span class="k">for</span> <span class="n">env_rule</span> <span class="ow">in</span> <span class="n">search</span><span class="p">(</span><span class="n">fact</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">env_head</span><span class="p">,</span> <span class="n">depth</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">    </span>                        <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">search</span><span class="p">(</span><span class="n">clauses</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">env_rule</span><span class="p">,</span> <span class="n">depth</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">    </span>                            <span class="k">yield</span> <span class="n">result</span>
+</pre></div>
+<p>同时满足所有子句的搜索从第一个子句开始。在第一个子句是否定的特殊情形下，我们不是尝试把查询的第一个子句与某个事实合一，而是通过对 <tt class="docutils literal">search</tt> 的递归调用来检查不存在这样的合一。如果这个递归调用不产生任何结果，我们就用其余的子句继续搜索过程。如果合一是可能的，我们就立即失败。</p>
+<p>如果第一个子句不是否定的，那么对于数据库中的每一个事实，<tt class="docutils literal">search</tt> 尝试把事实的第一个子句与查询的第一个子句合一。合一在一个新的环境 <tt class="docutils literal">env_head</tt> 中进行。作为合一的副作用，变量在 <tt class="docutils literal">env_head</tt> 中被绑定到值。</p>
+<p>如果合一成功，那么这个子句就匹配当前规则的结论。接下来的 <tt class="docutils literal">for</tt> 语句尝试确立该规则的各个假设，从而使结论得以确立。递归规则的假设正是在这里被递归地传给 <tt class="docutils literal">search</tt> 以求确立的。</p>
+<p>最后，对于每一次对 <tt class="docutils literal">fact.second</tt> 的成功搜索，结果环境被绑定到 <tt class="docutils literal">env_rule</tt>。给定这些变量到值的绑定，最后的 <tt class="docutils literal">for</tt> 语句搜索确立初始查询中其余的子句。任何成功的结果都通过内层的 <tt class="docutils literal">yield</tt> 语句返回。</p>
+<p><strong>唯一命名。</strong>合一假设没有任何变量同时被 <tt class="docutils literal">e</tt> 和 <tt class="docutils literal">f</tt> 共享。然而，我们经常在 <tt class="docutils literal">logic</tt> 语言的事实和查询中复用变量名。我们不希望把一个事实中的 <tt class="docutils literal"><span class="pre">?x</span></tt> 与另一个事实中的 <tt class="docutils literal"><span class="pre">?x</span></tt> 混淆；这些变量互不相关。为了确保名字不被混淆，在一个事实被传入 <tt class="docutils literal">unify</tt> 之前，它的变量名会通过 <tt class="docutils literal">rename_variables</tt> 被替换为唯一的名字——为该事实追加一个唯一的整数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">rename_variables</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Rename all variables in EXPR with an identifier N."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">isvar</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">expr</span> <span class="o">+</span> <span class="s1">'_'</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">scheme_pairp</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Pair</span><span class="p">(</span><span class="n">rename_variables</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
+<span class="gp">    </span>                    <span class="n">rename_variables</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">expr</span>
+</pre></div>
+<p>其余的细节，包括 <tt class="docutils literal">logic</tt> 语言的用户界面以及各种辅助函数的定义，都出现在 <a class="reference external" href="http://composingprograms.com/examples/logic/logic.py.html">logic</a> 示例中。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/46-distributed-computing.html">
+  		4.6 分布式计算
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

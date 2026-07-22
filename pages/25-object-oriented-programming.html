@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>2.5 面向对象编程 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第2章：用数据构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/21-introduction.html">2.1 引言</a></h3>
+				<li><a href="../pages/21-introduction.html#native-data-types">2.1.1 原生数据类型</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/22-data-abstraction.html">2.2 数据抽象</a></h3>
+				<li><a href="../pages/22-data-abstraction.html#example-rational-numbers">2.2.1 示例：有理数</a>
+				<li><a href="../pages/22-data-abstraction.html#pairs">2.2.2 序对</a>
+				<li><a href="../pages/22-data-abstraction.html#abstraction-barriers">2.2.3 抽象屏障</a>
+				<li><a href="../pages/22-data-abstraction.html#the-properties-of-data">2.2.4 数据的性质</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/23-sequences.html">2.3 序列</a></h3>
+				<li><a href="../pages/23-sequences.html#lists">2.3.1 列表</a>
+				<li><a href="../pages/23-sequences.html#sequence-iteration">2.3.2 序列迭代</a>
+				<li><a href="../pages/23-sequences.html#sequence-processing">2.3.3 序列处理</a>
+				<li><a href="../pages/23-sequences.html#sequence-abstraction">2.3.4 序列抽象</a>
+				<li><a href="../pages/23-sequences.html#strings">2.3.5 字符串</a>
+				<li><a href="../pages/23-sequences.html#trees">2.3.6 树</a>
+				<li><a href="../pages/23-sequences.html#linked-lists">2.3.7 链表</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/24-mutable-data.html">2.4 可变数据</a></h3>
+				<li><a href="../pages/24-mutable-data.html#the-object-metaphor">2.4.1 对象隐喻</a>
+				<li><a href="../pages/24-mutable-data.html#sequence-objects">2.4.2 序列对象</a>
+				<li><a href="../pages/24-mutable-data.html#dictionaries">2.4.3 字典</a>
+				<li><a href="../pages/24-mutable-data.html#local-state">2.4.4 局部状态</a>
+				<li><a href="../pages/24-mutable-data.html#the-benefits-of-non-local-assignment">2.4.5 非局部赋值的益处</a>
+				<li><a href="../pages/24-mutable-data.html#the-cost-of-non-local-assignment">2.4.6 非局部赋值的代价</a>
+				<li><a href="../pages/24-mutable-data.html#implementing-lists-and-dictionaries">2.4.7 实现列表与字典</a>
+				<li><a href="../pages/24-mutable-data.html#dispatch-dictionaries">2.4.8 调度字典</a>
+				<li><a href="../pages/24-mutable-data.html#propagating-constraints">2.4.9 约束传播</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/25-object-oriented-programming.html" class="active">2.5 面向对象编程</a></h3>
+				<li><a href="../pages/25-object-oriented-programming.html#objects-and-classes">2.5.1 对象与类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#defining-classes">2.5.2 定义类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#message-passing-and-dot-expressions">2.5.3 消息传递与点表达式</a>
+				<li><a href="../pages/25-object-oriented-programming.html#class-attributes">2.5.4 类属性</a>
+				<li><a href="../pages/25-object-oriented-programming.html#inheritance">2.5.5 继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#using-inheritance">2.5.6 使用继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#multiple-inheritance">2.5.7 多重继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#the-role-of-objects">2.5.8 对象的作用</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/26-implementing-classes-and-objects.html">2.6 实现类与对象</a></h3>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#instances">2.6.1 实例</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#classes">2.6.2 类</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#using-implemented-objects">2.6.3 使用已实现的对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/27-object-abstraction.html">2.7 对象抽象</a></h3>
+				<li><a href="../pages/27-object-abstraction.html#string-conversion">2.7.1 字符串转换</a>
+				<li><a href="../pages/27-object-abstraction.html#special-methods">2.7.2 特殊方法</a>
+				<li><a href="../pages/27-object-abstraction.html#multiple-representations">2.7.3 多重表示</a>
+				<li><a href="../pages/27-object-abstraction.html#generic-functions">2.7.4 泛用函数</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/28-efficiency.html">2.8 效率</a></h3>
+				<li><a href="../pages/28-efficiency.html#measuring-efficiency">2.8.1 度量效率</a>
+				<li><a href="../pages/28-efficiency.html#memoization">2.8.2 记忆化</a>
+				<li><a href="../pages/28-efficiency.html#orders-of-growth">2.8.3 增长阶</a>
+				<li><a href="../pages/28-efficiency.html#example-exponentiation">2.8.4 示例：幂运算</a>
+				<li><a href="../pages/28-efficiency.html#growth-categories">2.8.5 增长类别</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/29-recursive-objects.html">2.9 递归对象</a></h3>
+				<li><a href="../pages/29-recursive-objects.html#linked-list-class">2.9.1 链表类</a>
+				<li><a href="../pages/29-recursive-objects.html#tree-class">2.9.2 树类</a>
+				<li><a href="../pages/29-recursive-objects.html#sets">2.9.3 集合</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="object-oriented-programming">
+<h2>2.5&nbsp;&nbsp;&nbsp;&nbsp;面向对象编程</h2>
+<p>面向对象编程（OOP）是一种组织程序的方法，它把本章引入的许多思想汇集在一起。与数据抽象中的函数一样，类在数据的使用和实现之间建立起抽象屏障。与调度字典一样，对象响应行为请求。与可变数据结构一样，对象拥有无法从全局环境直接访问的局部状态。Python 的对象系统提供了便捷的语法，促进人们使用这些组织程序的技术。这套语法中的大部分也与其他面向对象编程语言相通。</p>
+<p>对象系统带来的不只是便利。它提供了一种设计程序的新隐喻：若干独立的代理（agent）在计算机中交互。每个对象把局部状态和行为捆绑在一起，其方式同时抽象了两者的复杂性。对象之间相互通信，有用的计算结果作为交互的副产品被计算出来。对象不仅会传递消息，还会与同类型的其他对象共享行为，并从相关类型那里继承特性。</p>
+<p>面向对象编程范式有一套自己的词汇来支撑对象隐喻。我们已经看到，对象是带有方法和属性的数据值，可以通过点号记法访问。每个对象还有一个类型，称为它的<em>类</em>。要创建新的数据类型，我们就实现新的类。</p>
+<div class="section" id="objects-and-classes">
+<h3>2.5.1&nbsp;&nbsp;&nbsp;&nbsp;对象与类</h3>
+<p>类充当所有以它为类型的对象的模板。每个对象都是某个特定类的实例。我们迄今使用的对象都属于内置类，但也可以创建新的用户定义类。类定义指明该类对象共享的属性和方法。我们将通过重温银行账户的例子来介绍 class 语句。</p>
+<p>在介绍局部状态时我们看到，银行账户很自然地可以建模为带有 <tt class="docutils literal">balance</tt>（余额）的可变值。银行账户对象应当有一个 <tt class="docutils literal">withdraw</tt> 方法：在余额足够时更新账户余额并返回所请求的金额。为了完善这个抽象，银行账户还应当能返回当前 <tt class="docutils literal">balance</tt>、返回账户持有人 <tt class="docutils literal">holder</tt> 的名字，以及接受一笔 <tt class="docutils literal">deposit</tt>（存款）金额。</p>
+<p><tt class="docutils literal">Account</tt> 类让我们能够创建多个银行账户实例。创建新对象实例的行为称为类的<em>实例化</em>。在 Python 中，实例化一个类的语法与调用函数的语法完全相同。在这里，我们以参数 <tt class="docutils literal">'Kirk'</tt>——账户持有人的名字——调用 <tt class="docutils literal">Account</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="s1">'Kirk'</span><span class="p">)</span>
+</pre></div>
+
+<p>对象的<em>属性</em>是与对象关联的名字-值对，可以通过点号记法访问。专属于某个特定对象（而非该类所有对象）的属性称为<em>实例属性</em>。每个 <tt class="docutils literal">Account</tt> 都有自己的余额和账户持有人名字，它们就是实例属性的例子。在更广泛的编程社区中，实例属性也被称为<em>字段</em>（fields）、<em>特性</em>（properties）或<em>实例变量</em>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">holder</span>
+<span class="go">'Kirk'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">balance</span>
+<span class="go">0</span>
+</pre></div>
+
+<p>对对象进行操作、或执行对象特有计算的函数称为方法。方法的返回值和副作用可以依赖于并改变对象的其他属性。例如，<tt class="docutils literal">deposit</tt> 是我们的 <tt class="docutils literal">Account</tt> 对象 <tt class="docutils literal">a</tt> 的方法。它接受一个参数（存入金额），改变对象的 <tt class="docutils literal">balance</tt> 属性，并返回变化后的余额。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="go">15</span>
+</pre></div>
+
+<p>我们说方法是在某个特定对象上被<em>调用</em>的。调用 <tt class="docutils literal">withdraw</tt> 方法的结果有两种：要么取款被批准并扣减相应金额，要么请求被拒绝，方法返回一条错误信息。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>  <span class="c1"># withdraw 方法返回取款后的余额</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">balance</span>       <span class="c1"># balance 属性已经改变</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">'Insufficient funds'</span>
+</pre></div>
+
+<p>如上图所示，方法的行为可以依赖于对象不断变化的属性。以同样的参数两次调用 <tt class="docutils literal">withdraw</tt>，返回的结果不同。</p>
+</div>
+<div class="section" id="defining-classes">
+<h3>2.5.2&nbsp;&nbsp;&nbsp;&nbsp;定义类</h3>
+<p>用户定义的类由 <tt class="docutils literal">class</tt> 语句创建，class 语句只含一个子句。class 语句给出类名，随后包含一组用于定义类属性的语句组（suite）：</p>
+<pre class="literal-block">
+class &lt;name&gt;:
+    &lt;suite&gt;
+</pre>
+<p>当 class 语句被执行时，一个新类被创建，并在当前环境的第一帧中绑定到 <tt class="docutils literal">&lt;name&gt;</tt>。然后执行语句组。在 <tt class="docutils literal">class</tt> 语句的 <tt class="docutils literal">&lt;suite&gt;</tt> 中通过 <tt class="docutils literal">def</tt> 或赋值语句绑定的任何名字，都会创建或修改类的属性。</p>
+<p>类通常围绕操纵实例属性来组织，实例属性是与该类的每个实例关联的名字-值对。类通过定义一个初始化新对象的方法来指定其对象的实例属性。例如，初始化 <tt class="docutils literal">Account</tt> 类的对象时，有一部分工作就是把它的初始余额设为 0。</p>
+<p><tt class="docutils literal">class</tt> 语句的 <tt class="docutils literal">&lt;suite&gt;</tt> 中包含的 <tt class="docutils literal">def</tt> 语句，为该类对象定义新的方法。初始化对象的那个方法在 Python 中有一个特殊的名字 <tt class="docutils literal">__init__</tt>（“init”一词两侧各两个下划线），称为类的<em>构造函数</em>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Account</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">holder</span> <span class="o">=</span> <span class="n">account_holder</span>
+</pre></div>
+
+<p><tt class="docutils literal">Account</tt> 的 <tt class="docutils literal">__init__</tt> 方法有两个形式参数。第一个参数 <tt class="docutils literal">self</tt> 绑定到新创建的 <tt class="docutils literal">Account</tt> 对象。第二个参数 <tt class="docutils literal">account_holder</tt> 绑定到实例化时传给类的实参。</p>
+<p>构造函数把实例属性名 <tt class="docutils literal">balance</tt> 绑定到 0。它还把属性名 <tt class="docutils literal">holder</tt> 绑定到名字 <tt class="docutils literal">account_holder</tt> 的值。形式参数 <tt class="docutils literal">account_holder</tt> 是 <tt class="docutils literal">__init__</tt> 方法中的局部名字。另一方面，最后一条赋值语句绑定的名字 <tt class="docutils literal">holder</tt> 则会持久存在，因为它通过点号记法被存储为 <tt class="docutils literal">self</tt> 的属性。</p>
+<p>定义好 <tt class="docutils literal">Account</tt> 类之后，我们就可以实例化它。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="s1">'Kirk'</span><span class="p">)</span>
+</pre></div>
+
+<p>这次对 <tt class="docutils literal">Account</tt> 类的“调用”创建了一个新对象——<tt class="docutils literal">Account</tt> 的实例——然后以两个参数调用构造函数 <tt class="docutils literal">__init__</tt>：新创建的对象和字符串 <tt class="docutils literal">'Kirk'</tt>。按照惯例，构造函数的第一个参数命名为 <tt class="docutils literal">self</tt>，因为它绑定到正在被实例化的对象。几乎所有的 Python 代码都遵循这一惯例。</p>
+<p>现在，我们可以用点号记法访问对象的 <tt class="docutils literal">balance</tt> 和 <tt class="docutils literal">holder</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">balance</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">holder</span>
+<span class="go">'Kirk'</span>
+</pre></div>
+
+<p><strong>同一性。</strong>每个新的账户实例都有自己的 balance 属性，其值独立于同类的其他对象。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="s1">'Spock'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">acc</span><span class="o">.</span><span class="n">balance</span> <span class="k">for</span> <span class="n">acc</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
+<span class="go">[0, 200]</span>
+</pre></div>
+
+<p>为了强制这种分离，每个用户定义类的实例对象都有唯一的同一性。对象的同一性用 <tt class="docutils literal">is</tt> 和 <tt class="docutils literal">is not</tt> 运算符来比较。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="ow">is</span> <span class="n">a</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">b</span>
+<span class="go">True</span>
+</pre></div>
+
+<p>尽管 <tt class="docutils literal">a</tt> 和 <tt class="docutils literal">b</tt> 由完全相同的调用构造，绑定到它们的对象却不是同一个。与往常一样，用赋值把对象绑定到一个新名字并不会创建新对象。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="n">a</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="ow">is</span> <span class="n">a</span>
+<span class="go">True</span>
+</pre></div>
+
+<p>用户定义类的新对象，只有在用调用表达式语法实例化一个类（如 <tt class="docutils literal">Account</tt>）时才会被创建。</p>
+<p><strong>方法。</strong>对象的方法同样由 <tt class="docutils literal">class</tt> 语句语句组中的 <tt class="docutils literal">def</tt> 语句定义。下面，<tt class="docutils literal">deposit</tt> 和 <tt class="docutils literal">withdraw</tt> 都被定义为 <tt class="docutils literal">Account</tt> 类对象的方法。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Account</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">holder</span> <span class="o">=</span> <span class="n">account_holder</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+</span> <span class="n">amount</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="s1">'Insufficient funds'</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span>
+</pre></div>
+
+<p>虽然方法定义在声明方式上与函数定义并无区别，但方法定义在执行时效果不同。<tt class="docutils literal">class</tt> 语句中的 <tt class="docutils literal">def</tt> 语句创建的函数值被绑定到所声明的名字，但它是作为属性局部地绑定在类内部的。这个值通过类实例上的点号记法作为方法被调用。</p>
+<p>每个方法定义再次包含特殊的第一个参数 <tt class="docutils literal">self</tt>，它绑定到方法被调用时所在的那个对象。例如，假设在某个特定的 <tt class="docutils literal">Account</tt> 对象上调用 <tt class="docutils literal">deposit</tt>，并传入一个参数值：存入金额。对象本身绑定到 <tt class="docutils literal">self</tt>，而实参绑定到 <tt class="docutils literal">amount</tt>。所有被调用的方法都能通过 <tt class="docutils literal">self</tt> 参数访问对象，因此它们都能访问和操纵对象的状态。</p>
+<p>要调用这些方法，我们再次使用点号记法，如下所示。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="s1">'Spock'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">100</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="go">10</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="go">'Insufficient funds'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">holder</span>
+<span class="go">'Spock'</span>
+</pre></div>
+
+<p>当通过点号记法调用方法时，对象本身（本例中绑定到 <tt class="docutils literal">spock_account</tt>）扮演双重角色。第一，它决定名字 <tt class="docutils literal">withdraw</tt> 的含义；<tt class="docutils literal">withdraw</tt> 不是环境中的名字，而是 <tt class="docutils literal">Account</tt> 类的局部名字。第二，调用 <tt class="docutils literal">withdraw</tt> 方法时，它被绑定到第一个参数 <tt class="docutils literal">self</tt>。</p>
+</div>
+<div class="section" id="message-passing-and-dot-expressions">
+<h3>2.5.3&nbsp;&nbsp;&nbsp;&nbsp;消息传递与点表达式</h3>
+<p>在类中定义的方法，以及通常在构造函数中赋值的实例属性，是面向对象编程的基本元素。在数据值的消息传递实现中，这两个概念复刻了调度字典的大部分行为。对象通过点号记法接收消息，但这些消息不再是任意的字符串键，而是类的局部名字。对象也拥有具名的局部状态值（实例属性），但这些状态可以用点号记法访问和操纵，实现中不必使用 <tt class="docutils literal">nonlocal</tt> 语句。</p>
+<p>消息传递的核心思想是：数据值应当通过响应与它们所表示的抽象类型相关的消息而拥有行为。点号记法是 Python 的一个语法特性，它把消息传递的隐喻形式化了。使用内置对象系统的语言，其好处在于消息传递可以与语言的其他特性（比如赋值语句）无缝配合。我们不需要用不同的消息来“获取”或“设置”与局部属性名关联的值；语言语法允许我们直接使用消息名本身。</p>
+<p><strong>点表达式。</strong><tt class="docutils literal">spock_account.deposit</tt> 这样的代码片段称为<em>点表达式</em>。点表达式由一个表达式、一个点号和一个名字构成：</p>
+<pre class="literal-block">
+&lt;表达式&gt; . &lt;名字&gt;
+</pre>
+<p><tt class="docutils literal">&lt;表达式&gt;</tt> 可以是任何合法的 Python 表达式，但 <tt class="docutils literal">&lt;名字&gt;</tt> 必须是一个简单的名字（不能是求值得到名字的表达式）。点表达式求值的结果是：<tt class="docutils literal">&lt;表达式&gt;</tt> 的值（即那个对象）的、具有给定 <tt class="docutils literal">&lt;名字&gt;</tt> 的属性的值。</p>
+<p>内置函数 <tt class="docutils literal">getattr</tt> 也能按名字返回对象的属性，它是与点号记法等价的函数形式。使用 <tt class="docutils literal">getattr</tt>，我们可以像在调度字典中那样，用字符串来查找属性。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">getattr</span><span class="p">(</span><span class="n">spock_account</span><span class="p">,</span> <span class="s1">'balance'</span><span class="p">)</span>
+<span class="go">10</span>
+</pre></div>
+
+<p>我们还可以用 <tt class="docutils literal">hasattr</tt> 测试对象是否拥有某个具名属性。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">hasattr</span><span class="p">(</span><span class="n">spock_account</span><span class="p">,</span> <span class="s1">'deposit'</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+
+<p>对象的属性包括它的全部实例属性，以及它的类中定义的全部属性（包括方法）。方法是类中需要特殊处理的属性。</p>
+<p><strong>方法与函数。</strong>在对象上调用方法时，该对象会被隐式地作为第一个参数传给方法。也就是说，点号左侧 <tt class="docutils literal">&lt;表达式&gt;</tt> 的值（那个对象）会被自动作为第一个参数，传给点表达式右侧所指名的方法。结果，这个对象被绑定到参数 <tt class="docutils literal">self</tt> 上。</p>
+<p>为了实现 <tt class="docutils literal">self</tt> 的自动绑定，Python 区分<em>函数</em>——我们从本书开头就一直在创建的东西——和<em>绑定方法</em>（bound method），后者把一个函数和将要调用该方法的对象耦合在一起。绑定方法值已经关联了它的第一个参数：它被调用时所在的实例，方法被调用时这个实例将被命名为 <tt class="docutils literal">self</tt>。</p>
+<p>在交互式解释器中对点表达式的返回值调用 <tt class="docutils literal">type</tt>，就能看出这个差别。作为类的属性，方法只是一个函数；但作为实例的属性，它是一个绑定方法：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">Account</span><span class="o">.</span><span class="n">deposit</span><span class="p">)</span>
+<span class="go">&lt;class 'function'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">spock_account</span><span class="o">.</span><span class="n">deposit</span><span class="p">)</span>
+<span class="go">&lt;class 'method'&gt;</span>
+</pre></div>
+
+<p>这两个结果的差别只在于：第一个是标准的双参数函数，参数为 <tt class="docutils literal">self</tt> 和 <tt class="docutils literal">amount</tt>；第二个是单参数方法，方法被调用时名字 <tt class="docutils literal">self</tt> 会自动绑定到名为 <tt class="docutils literal">spock_account</tt> 的对象，而参数 <tt class="docutils literal">amount</tt> 将绑定到传给方法的实参。这两个值，无论函数值还是绑定方法值，都关联着同一个 <tt class="docutils literal">deposit</tt> 函数体。</p>
+<p>我们可以用两种方式调用 <tt class="docutils literal">deposit</tt>：作为函数，或作为绑定方法。前一种情况下，我们必须显式地为 <tt class="docutils literal">self</tt> 参数提供一个实参；后一种情况下，<tt class="docutils literal">self</tt> 参数被自动绑定。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="n">spock_account</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span>  <span class="c1"># deposit 函数接受 2 个参数</span>
+<span class="go">1011</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>           <span class="c1"># deposit 方法接受 1 个参数</span>
+<span class="go">2011</span>
+</pre></div>
+
+<p>函数 <tt class="docutils literal">getattr</tt> 的行为与点号记法完全一致：如果它的第一个参数是对象，而名字是类中定义的方法，那么 <tt class="docutils literal">getattr</tt> 返回一个绑定方法值。另一方面，如果第一个参数是类，<tt class="docutils literal">getattr</tt> 就直接返回属性值，也就是一个普通函数。</p>
+<p><strong>命名惯例。</strong>类名按惯例使用 CapWords 写法（也叫 CamelCase，因为名字中间的大写字母看起来像驼峰）。方法名遵循函数命名的标准惯例：使用小写单词，以下划线分隔。</p>
+<p>有些情况下，某些实例变量和方法与对象的维护及一致性有关，我们不希望对象的使用者看到或使用它们。它们不属于类所定义的抽象，而属于实现。Python 的惯例规定：如果属性名以下划线开头，它就只应在类自身的方法内部被访问，而不应由类的使用者访问。</p>
+</div>
+<div class="section" id="class-attributes">
+<h3>2.5.4&nbsp;&nbsp;&nbsp;&nbsp;类属性</h3>
+<p>有些属性值由某个类的所有对象共享。这样的属性关联于类本身，而不是类的任何单个实例。例如，假设银行按固定利率为账户余额支付利息。利率可能会变，但它是所有账户共享的单一值。</p>
+<p>类属性由 <tt class="docutils literal">class</tt> 语句的语句组中、任何方法定义之外的赋值语句创建。在更广泛的开发者社区中，类属性也称为类变量或静态变量。下面的 class 语句为 <tt class="docutils literal">Account</tt> 创建了名为 <tt class="docutils literal">interest</tt> 的类属性。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Account</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="n">interest</span> <span class="o">=</span> <span class="mf">0.02</span>            <span class="c1"># 一个类属性</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">holder</span> <span class="o">=</span> <span class="n">account_holder</span>
+<span class="gp">    </span>    <span class="c1"># 其他方法将在这里定义</span>
+</pre></div>
+
+<p>这个属性仍然可以从类的任何实例访问。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="s1">'Spock'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="s1">'Kirk'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.02</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.02</span>
+</pre></div>
+
+<p>然而，对类属性的单条赋值语句会改变该类所有实例的该属性值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Account</span><span class="o">.</span><span class="n">interest</span> <span class="o">=</span> <span class="mf">0.04</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.04</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.04</span>
+</pre></div>
+
+<p><strong>属性名。</strong>我们给对象系统引入的复杂性已经足够多了，必须说明名字是如何解析到特定属性的。毕竟，类属性和实例属性完全可能同名。</p>
+<p>如前所述，点表达式由一个表达式、一个点号和一个名字构成：</p>
+<pre class="literal-block">
+&lt;表达式&gt; . &lt;名字&gt;
+</pre>
+<p>对点表达式求值的步骤是：</p>
+<ol class="arabic simple">
+<li>对点号左侧的 <tt class="docutils literal">&lt;表达式&gt;</tt> 求值，得到点表达式的<em>对象</em>。</li>
+<li>将 <tt class="docutils literal">&lt;名字&gt;</tt> 与该对象的实例属性匹配；如果存在该名字的属性，返回其值。</li>
+<li>如果 <tt class="docutils literal">&lt;名字&gt;</tt> 不在实例属性之中，就在类中查找 <tt class="docutils literal">&lt;名字&gt;</tt>，得到一个类属性值。</li>
+<li>返回该值，除非它是函数——若是函数，则返回一个绑定方法。</li>
+</ol>
+<p>在这个求值过程中，实例属性先于类属性被找到，正如环境中局部名字优先于全局名字一样。类中定义的方法，会在该求值过程的第四步中与点表达式的对象结合，形成绑定方法。在类中查找名字的过程还有一些额外的微妙之处，等我们介绍类的继承之后就会涉及。</p>
+<p><strong>属性赋值。</strong>所有左侧包含点表达式的赋值语句，影响的都是该点表达式之对象的属性。如果对象是实例，赋值设置的是实例属性；如果对象是类，赋值设置的就是类属性。这条规则的一个推论是：对对象属性的赋值不会影响其类的属性。下面的例子展示了这一区别。</p>
+<p>如果我们对某个账户实例的 <tt class="docutils literal">interest</tt> 属性赋值，就会创建一个新的实例属性，它与已有的类属性同名。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="o">.</span><span class="n">interest</span> <span class="o">=</span> <span class="mf">0.08</span>
+</pre></div>
+
+<p>而点表达式返回的将正是这个属性值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.08</span>
+</pre></div>
+
+<p>然而，类属性 <tt class="docutils literal">interest</tt> 仍保持原来的值，其他所有账户返回的都是那个值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.04</span>
+</pre></div>
+
+<p>对类属性 <tt class="docutils literal">interest</tt> 的修改会影响 <tt class="docutils literal">spock_account</tt>，但 <tt class="docutils literal">kirk_account</tt> 的实例属性不受影响。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Account</span><span class="o">.</span><span class="n">interest</span> <span class="o">=</span> <span class="mf">0.05</span>  <span class="c1"># 修改类属性</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spock_account</span><span class="o">.</span><span class="n">interest</span>     <span class="c1"># 没有同名实例属性的实例随之改变</span>
+<span class="go">0.05</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kirk_account</span><span class="o">.</span><span class="n">interest</span>     <span class="c1"># 但已有的实例属性不受影响</span>
+<span class="go">0.08</span>
+</pre></div>
+
+</div>
+<div class="section" id="inheritance">
+<h3>2.5.5&nbsp;&nbsp;&nbsp;&nbsp;继承</h3>
+<p>在面向对象编程范式中工作时，我们常常发现不同的类型之间存在关联。特别是，我们会发现相似的类在特化程度上有所不同。两个类可能有相似的属性，但其中一个是另一个的特例。</p>
+<p>例如，我们可能想实现一种支票账户，它不同于标准账户。支票账户对每笔取款额外收取 1 美元手续费，并且利率更低。下面我们演示期望的行为。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ch</span> <span class="o">=</span> <span class="n">CheckingAccount</span><span class="p">(</span><span class="s1">'Spock'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ch</span><span class="o">.</span><span class="n">interest</span>     <span class="c1"># 支票账户的利率更低</span>
+<span class="go">0.01</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ch</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>  <span class="c1"># 存款行为相同</span>
+<span class="go">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ch</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># 取款会额外扣掉一笔手续费</span>
+<span class="go">14</span>
+</pre></div>
+
+<p><tt class="docutils literal">CheckingAccount</tt> 是 <tt class="docutils literal">Account</tt> 的特化。用 OOP 的术语来说，通用账户将作为 <tt class="docutils literal">CheckingAccount</tt> 的<em>基类</em>（base class），而 <tt class="docutils literal">CheckingAccount</tt> 将是 <tt class="docutils literal">Account</tt> 的<em>子类</em>（subclass）。（基类也称为<em>父类</em>或<em>超类</em>，子类也称为<em>孩子类</em>。）</p>
+<p>子类<em>继承</em>其基类的属性，但可以<em>覆盖</em>某些属性，包括某些方法。有了继承，我们只需指明子类与基类的不同之处。子类中未指明的一切，都自动被认为与基类的行为完全相同。</p>
+<p>除了是一个有用的组织特性之外，继承在我们的对象隐喻中也扮演着角色。继承意在表示类之间的 <em>is-a</em>（“是一个”）关系，它与 <em>has-a</em>（“有一个”）关系形成对照。支票账户<em>是</em>一种特定类型的账户，因此让 <tt class="docutils literal">CheckingAccount</tt> 继承 <tt class="docutils literal">Account</tt> 是对继承的恰当使用。另一方面，银行<em>有</em>一个它所管理的银行账户列表，所以两者谁都不该继承对方。相反，账户对象的列表自然地应表达为银行对象的一个实例属性。</p>
+</div>
+<div class="section" id="using-inheritance">
+<h3>2.5.6&nbsp;&nbsp;&nbsp;&nbsp;使用继承</h3>
+<p>首先，我们给出 <tt class="docutils literal">Account</tt> 类的完整实现，包括类及其方法的文档字符串。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Account</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="sd">"""A bank account that has a non-negative balance."""</span>
+<span class="gp">    </span>    <span class="n">interest</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">holder</span> <span class="o">=</span> <span class="n">account_holder</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="sd">"""Increase the account balance by amount and return the new balance."""</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+</span> <span class="n">amount</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="sd">"""Decrease the account balance by amount and return the new balance."""</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="s1">'Insufficient funds'</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span>
+</pre></div>
+
+<p>下面是 <tt class="docutils literal">CheckingAccount</tt> 的完整实现。指定继承的方式，是在类名后面的括号中放一个求值为基类的表达式。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">CheckingAccount</span><span class="p">(</span><span class="n">Account</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""A bank account that charges for withdrawals."""</span>
+<span class="gp">    </span>    <span class="n">withdraw_charge</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="n">interest</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">withdraw_charge</span><span class="p">)</span>
+</pre></div>
+
+<p>这里，我们引入了一个 <tt class="docutils literal">CheckingAccount</tt> 类特有的类属性 <tt class="docutils literal">withdraw_charge</tt>，并为 <tt class="docutils literal">interest</tt> 属性赋了更低的值。我们还定义了一个新的 <tt class="docutils literal">withdraw</tt> 方法来覆盖 <tt class="docutils literal">Account</tt> 类中定义的行为。类语句组中再没有别的语句，其余所有行为都继承自基类 <tt class="docutils literal">Account</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">checking</span> <span class="o">=</span> <span class="n">CheckingAccount</span><span class="p">(</span><span class="s1">'Sam'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">checking</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">10</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">checking</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">checking</span><span class="o">.</span><span class="n">interest</span>
+<span class="go">0.01</span>
+</pre></div>
+
+<p>表达式 <tt class="docutils literal">checking.deposit</tt> 求值为一个用于存款的绑定方法，它定义在 <tt class="docutils literal">Account</tt> 类中。当 Python 解析点表达式中的名字时，如果它不是实例的属性，就去类中查找。事实上，在类中“查找”一个名字，是要在该对象所属类的继承链上的每一个基类中尝试找到这个名字。我们可以把这个过程递归地定义为：在类中查找一个名字时，</p>
+<ol class="arabic simple">
+<li>如果它是该类中某个属性的名字，返回该属性的值。</li>
+<li>否则，在基类中查找该名字（如果有基类的话）。</li>
+</ol>
+<p>就 <tt class="docutils literal">deposit</tt> 而言，Python 会先在实例上找这个名字，然后在 <tt class="docutils literal">CheckingAccount</tt> 类中找。最后，它会在 <tt class="docutils literal">Account</tt> 类中查找，而 <tt class="docutils literal">deposit</tt> 正是在那里定义的。根据我们对点表达式的求值规则，既然 <tt class="docutils literal">deposit</tt> 是在 <tt class="docutils literal">checking</tt> 实例的类中查到的函数，这个点表达式就求值为一个绑定方法值。随后以参数 10 调用该方法，即以绑定到 <tt class="docutils literal">checking</tt> 对象的 <tt class="docutils literal">self</tt> 和绑定到 10 的 <tt class="docutils literal">amount</tt> 调用 deposit 方法。</p>
+<p>对象的类自始至终保持不变。尽管 <tt class="docutils literal">deposit</tt> 方法是在 <tt class="docutils literal">Account</tt> 类中找到的，调用它时 <tt class="docutils literal">self</tt> 绑定的是 <tt class="docutils literal">CheckingAccount</tt> 的实例，而不是 <tt class="docutils literal">Account</tt> 的实例。</p>
+<p><strong>调用祖先。</strong>被覆盖的属性仍然可以通过类对象访问。例如，我们实现 <tt class="docutils literal">CheckingAccount</tt> 的 <tt class="docutils literal">withdraw</tt> 方法时，就是通过调用 <tt class="docutils literal">Account</tt> 的 <tt class="docutils literal">withdraw</tt> 方法，并在参数中加上 <tt class="docutils literal">withdraw_charge</tt>。</p>
+<p>注意，我们调用的是 <tt class="docutils literal">self.withdraw_charge</tt>，而不是等价的 <tt class="docutils literal">CheckingAccount.withdraw_charge</tt>。前者优于后者的好处在于：继承自 <tt class="docutils literal">CheckingAccount</tt> 的类可能会覆盖取款手续费。如果真是那样，我们会希望 <tt class="docutils literal">withdraw</tt> 的实现找到的是新值而不是旧值。</p>
+<p><strong>接口。</strong>在面向对象程序中，不同类型的对象共享相同的属性名是极为常见的。<em>对象接口</em>是一组属性以及关于这些属性的条件的集合。例如，所有账户都必须有接受数值参数的 <tt class="docutils literal">deposit</tt> 和 <tt class="docutils literal">withdraw</tt> 方法，以及一个 <tt class="docutils literal">balance</tt> 属性。<tt class="docutils literal">Account</tt> 和 <tt class="docutils literal">CheckingAccount</tt> 这两个类都实现了这个接口。继承专门促进了这种名字共享。在某些编程语言（如 Java）中，接口的实现必须显式声明；而在另一些语言（如 Python、Ruby 和 Go）中，任何拥有适当名字的对象都算实现了接口。</p>
+<p>程序中使用对象（而非实现对象）的部分，如果不假定对象的类型、只假定它们的属性名，就能最稳健地应对未来的变化。也就是说，它们使用的是对象抽象，而不是对其实现的任何假定。</p>
+<p>例如，假设我们举办一次抽奖，希望给一组账户中的每一个存入 5 美元。下面的实现对这些账户的类型不作任何假定，因此对任何拥有 <tt class="docutils literal">deposit</tt> 方法的对象类型都同样有效：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">deposit_all</span><span class="p">(</span><span class="n">winners</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">account</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+</pre></div>
+
+<p>上面的函数 <tt class="docutils literal">deposit_all</tt> 只假定每个 <tt class="docutils literal">account</tt> 满足账户对象抽象，因此它能与任何同样实现该接口的账户类协同工作。假定某个特定的账户类，会违反账户对象抽象的抽象屏障。例如，下面的实现就不一定能适用于新的账户种类：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">deposit_all</span><span class="p">(</span><span class="n">winners</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">account</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">Account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+</pre></div>
+
+<p>本章后面会更详细地讨论这个话题。</p>
+</div>
+<div class="section" id="multiple-inheritance">
+<h3>2.5.7&nbsp;&nbsp;&nbsp;&nbsp;多重继承</h3>
+<p>Python 支持子类从多个基类继承属性的概念，这种语言特性称为<em>多重继承</em>。</p>
+<p>假设我们有一个继承自 <tt class="docutils literal">Account</tt> 的 <tt class="docutils literal">SavingsAccount</tt>（储蓄账户），客户每次存款都要被收取一笔小额费用。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">SavingsAccount</span><span class="p">(</span><span class="n">Account</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">deposit_charge</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">deposit_charge</span><span class="p">)</span>
+</pre></div>
+
+<p>然后，一位聪明的主管构思出一种 <tt class="docutils literal">AsSeenOnTVAccount</tt>（电视购物账户），集 <tt class="docutils literal">CheckingAccount</tt> 和 <tt class="docutils literal">SavingsAccount</tt> 的“最佳特性”于一身：取款收费、存款收费，外加低利率。它既是支票账户又是储蓄账户，二合一！“只要我们把它做出来，”这位主管推断，“就会有人开户并支付所有这些费用。我们甚至还会白送他们一美元。”</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">AsSeenOnTVAccount</span><span class="p">(</span><span class="n">CheckingAccount</span><span class="p">,</span> <span class="n">SavingsAccount</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">holder</span> <span class="o">=</span> <span class="n">account_holder</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mi">1</span>           <span class="c1"># 白送的一美元！</span>
+</pre></div>
+
+<p>事实上，这个实现已经完整了。取款和存款都会产生费用，分别使用 <tt class="docutils literal">CheckingAccount</tt> 和 <tt class="docutils literal">SavingsAccount</tt> 中的函数定义。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">such_a_deal</span> <span class="o">=</span> <span class="n">AsSeenOnTVAccount</span><span class="p">(</span><span class="s2">"John"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">such_a_deal</span><span class="o">.</span><span class="n">balance</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">such_a_deal</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>            <span class="c1"># SavingsAccount.deposit 收取 2 美元费用</span>
+<span class="go">19</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">such_a_deal</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>            <span class="c1"># CheckingAccount.withdraw 收取 1 美元费用</span>
+<span class="go">13</span>
+</pre></div>
+
+<p>没有歧义的引用会如预期般正确解析：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">such_a_deal</span><span class="o">.</span><span class="n">deposit_charge</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">such_a_deal</span><span class="o">.</span><span class="n">withdraw_charge</span>
+<span class="go">1</span>
+</pre></div>
+
+<p>但如果引用有歧义呢？比如对 <tt class="docutils literal">withdraw</tt> 方法的引用，它在 <tt class="docutils literal">Account</tt> 和 <tt class="docutils literal">CheckingAccount</tt> 中都有定义。下图描绘了 <tt class="docutils literal">AsSeenOnTVAccount</tt> 类的<em>继承图</em>。每个箭头都从子类指向基类。</p>
+<div class="figure">
+<img alt="" src="../img/multiple_inheritance.png"/>
+</div>
+<p>对于这样简单的“菱形”结构，Python 按从左到右、再向上的顺序解析名字。在本例中，Python 按以下顺序在这些类中检查属性名，直到找到该名字的属性为止：</p>
+<pre class="literal-block">
+AsSeenOnTVAccount, CheckingAccount, SavingsAccount, Account, object
+</pre>
+<p>继承顺序问题并没有唯一正确的解法，因为在某些情况下，我们可能更希望某些被继承的类优先于其他类。然而，任何支持多重继承的编程语言都必须以一致的方式选定某种顺序，让语言的使用者能够预测程序的行为。</p>
+<p><strong>延伸阅读。</strong>Python 使用一种称为 C3 方法解析顺序（C3 Method Resolution Ordering）的递归算法来解析这个名字。任何类的方法解析顺序都可以通过对类调用 <tt class="docutils literal">mro</tt> 方法来查询。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">AsSeenOnTVAccount</span><span class="o">.</span><span class="n">mro</span><span class="p">()]</span>
+<span class="go">['AsSeenOnTVAccount', 'CheckingAccount', 'SavingsAccount', 'Account', 'object']</span>
+</pre></div>
+
+<p>求解方法解析顺序的精确算法不在本书范围内，不过 <a class="reference external" href="http://python-history.blogspot.com/2010/06/method-resolution-order.html">Python 的主要作者撰写过相关介绍</a>，并附有原始论文的引用。</p>
+</div>
+<div class="section" id="the-role-of-objects">
+<h3>2.5.8&nbsp;&nbsp;&nbsp;&nbsp;对象的角色</h3>
+<p>Python 的对象系统旨在让数据抽象和消息传递既方便又灵活。类、方法、继承和点表达式的专门语法，都让我们能够在程序中把对象隐喻形式化，从而提高组织大型程序的能力。</p>
+<p>具体来说，我们希望对象系统能促进程序不同侧面之间的<em>关注点分离</em>。程序中的每个对象封装并管理程序状态的某一部分，每个 class 语句定义实现程序整体逻辑某一部分的函数。抽象屏障在大型程序的不同侧面之间划出边界。</p>
+<p>面向对象编程特别适合为具有分离但相互交互之部分的系统建模的程序。例如，不同的用户在社交网络中交互，不同的角色在游戏中交互，不同的形状在物理模拟中交互。在表示这类系统时，程序中的对象往往能自然地映射到被建模系统中的对象，而类则刻画它们的类型与关系。</p>
+<p>另一方面，类未必是实现某些抽象的最佳机制。函数式抽象为表示输入与输出之间的关系提供了更自然的隐喻。不要觉得程序里的每一点逻辑都必须塞进类里，尤其是当定义独立的函数来操纵数据更为自然时。函数同样可以强制关注点分离。</p>
+<p>像 Python 这样的多范式语言，允许程序员让组织范式与合适的问题相匹配。学会辨别何时该引入新类、何时该引入新函数，以便简化程序或使之模块化，是软件工程中一项重要的设计技能，值得认真打磨。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/26-implementing-classes-and-objects.html">
+  		2.6 实现类与对象
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

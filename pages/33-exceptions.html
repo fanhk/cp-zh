@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>3.3 异常 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第3章：解释计算机程序<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/31-introduction.html">3.1 引言</a></h3>
+				<li><a href="../pages/31-introduction.html#programming-languages">3.1.1 编程语言</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/32-functional-programming.html">3.2 函数式编程</a></h3>
+				<li><a href="../pages/32-functional-programming.html#expressions">3.2.1 表达式</a>
+				<li><a href="../pages/32-functional-programming.html#definitions">3.2.2 定义</a>
+				<li><a href="../pages/32-functional-programming.html#compound-values">3.2.3 复合值</a>
+				<li><a href="../pages/32-functional-programming.html#symbolic-data">3.2.4 符号数据</a>
+				<li><a href="../pages/32-functional-programming.html#turtle-graphics">3.2.5 海龟绘图</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/33-exceptions.html" class="active">3.3 异常</a></h3>
+				<li><a href="../pages/33-exceptions.html#exception-objects">3.3.1 异常对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/34-interpreters-for-languages-with-combination.html">3.4 组合语言的解释器</a></h3>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#a-scheme-syntax-calculator">3.4.1 Scheme 语法计算器</a>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#expression-trees">3.4.2 表达式树</a>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#parsing-expressions">3.4.3 解析表达式</a>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#calculator-evaluation">3.4.4 计算器求值</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/35-interpreters-for-languages-with-abstraction.html">3.5 抽象语言的解释器</a></h3>
+				<li><a href="../pages/35-interpreters-for-languages-with-abstraction.html#structure">3.5.1 结构</a>
+				<li><a href="../pages/35-interpreters-for-languages-with-abstraction.html#environments">3.5.2 环境</a>
+				<li><a href="../pages/35-interpreters-for-languages-with-abstraction.html#data-as-programs">3.5.3 数据即程序</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="exceptions">
+<h2>3.3&nbsp;&nbsp;&nbsp;&nbsp;异常</h2>
+<p>程序员必须时刻留心程序中可能出现的错误。例子俯拾皆是：函数收到的参数可能不合设计，必要的资源可能缺失，网络连接可能中断。设计程序时，必须预料到可能出现的异常情况，并采取适当的措施来应对它们。</p>
+<p>处理程序中的错误并没有唯一正确的方法。设计用来提供持久服务的程序（如 Web 服务器）应当对错误保持稳健：把错误记录下来留待日后处理，同时尽可能继续响应新的请求。另一方面，Python 解释器处理错误的方式是立即终止并打印错误信息，好让程序员尽快解决问题。无论哪种方式，程序员都必须有意识地决定程序在异常状况下应作何反应。</p>
+<p><em>异常</em>（exceptions）——本节的主题——为在程序中加入错误处理逻辑提供了一种通用机制。<em>抛出异常</em>是一种打断程序正常执行流程的技术：它表明出现了某种异常情况，并直接返回到程序中被指定为响应这种情况的外层部分。每当 Python 解释器在表达式或语句中发现错误时，它都会抛出异常。用户也可以用 <tt class="docutils literal">raise</tt> 和 <tt class="docutils literal">assert</tt> 语句抛出异常。</p>
+<p><strong>抛出异常。</strong>异常是一个对象实例，其类直接或间接地继承自 <tt class="docutils literal">BaseException</tt> 类。第 1 章介绍的 <tt class="docutils literal">assert</tt> 语句抛出 <tt class="docutils literal">AssertionError</tt> 类的异常。一般来说，任何异常实例都可以用 <tt class="docutils literal">raise</tt> 语句抛出。<a class="reference external" href="http://docs.python.org/py3k/reference/simple_stmts.html#raise">Python 文档</a>中描述了 raise 语句的一般形式。<tt class="docutils literal">raise</tt> 最常见的用法是构造一个异常实例并将其抛出。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s1">'An error occurred'</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">Exception</span>: <span class="n">an error occurred</span>
+</pre></div>
+
+<p>抛出异常后，当前代码块中余下的语句不再执行。除非异常被<em>处理</em>（见下文），否则解释器会直接返回交互式读取-求值-打印循环；如果 Python 是以文件参数启动的，则会完全终止。此外，解释器还会打印一份<em>栈回溯</em>（stack backtrace）——一段结构化的文本，描述抛出异常时执行分支上处于活动状态的一组嵌套函数调用。在上面的例子中，文件名 <tt class="docutils literal">&lt;stdin&gt;</tt> 表示这个异常是用户在交互式会话中抛出的，而不是来自文件中的代码。</p>
+<p><strong>处理异常。</strong>异常可以被外层的 <tt class="docutils literal">try</tt> 语句处理。一个 <tt class="docutils literal">try</tt> 语句由多个子句组成：第一个以 <tt class="docutils literal">try</tt> 开头，其余的以 <tt class="docutils literal">except</tt> 开头：</p>
+<pre class="literal-block">
+try:
+    &lt;try suite&gt;
+except &lt;exception class&gt; as &lt;name&gt;:
+    &lt;except suite&gt;
+...
+</pre>
+<p><tt class="docutils literal">try</tt> 语句执行时，<tt class="docutils literal">&lt;try suite&gt;</tt> 总是立即执行。<tt class="docutils literal">except</tt> 子句的语句组只有在执行 <tt class="docutils literal">&lt;try suite&gt;</tt> 的过程中抛出异常时才会执行。每个 <tt class="docutils literal">except</tt> 子句指定要处理的异常类。例如，如果 <tt class="docutils literal">&lt;exception class&gt;</tt> 是 <tt class="docutils literal">AssertionError</tt>，那么执行 <tt class="docutils literal">&lt;try suite&gt;</tt> 期间抛出的任何继承自 <tt class="docutils literal">AssertionError</tt> 的类的实例，都会由随后的 <tt class="docutils literal">&lt;except suite&gt;</tt> 处理。在 <tt class="docutils literal">&lt;except suite&gt;</tt> 内部，名字 <tt class="docutils literal">&lt;name&gt;</tt> 绑定到被抛出的那个异常对象，但这个绑定在 <tt class="docutils literal">&lt;except suite&gt;</tt> 之外不再有效。</p>
+<p>例如，我们可以用一个 <tt class="docutils literal">try</tt> 语句处理 <tt class="docutils literal">ZeroDivisionError</tt> 异常：当异常抛出时，把名字 <tt class="docutils literal">x</tt> 绑定为 0。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">0</span>
+<span class="gp">    </span><span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'handling a'</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="go">handling a &lt;class 'ZeroDivisionError'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">0</span>
+</pre></div>
+
+<p><tt class="docutils literal">try</tt> 语句也能处理在 <tt class="docutils literal">&lt;try suite&gt;</tt> 中被（直接或间接）调用的函数体内发生的异常。异常抛出时，控制直接跳转到最近的、能处理该类型异常的 <tt class="docutils literal">try</tt> 语句的 <tt class="docutils literal">&lt;except suite&gt;</tt> 之中。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">invert</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">result</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">x</span>  <span class="c1"># 若 x 为 0，抛出 ZeroDivisionError</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Never printed if x is 0'</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">invert_safe</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">invert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">invert_safe</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">Never printed if x is 0</span>
+<span class="go">0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">invert_safe</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">'division by zero'</span>
+</pre></div>
+
+<p>这个例子说明：<tt class="docutils literal">invert</tt> 中的 <tt class="docutils literal">print</tt> 表达式永远没有被求值，控制被转移到 <tt class="docutils literal">invert_safe</tt> 中 <tt class="docutils literal">except</tt> 子句的语句组。把 <tt class="docutils literal">ZeroDivisionError</tt> <tt class="docutils literal">e</tt> 强制转换为字符串，就得到 <tt class="docutils literal">invert_safe</tt> 返回的人类可读字符串 <tt class="docutils literal">'division by zero'</tt>。</p>
+<div class="section" id="exception-objects">
+<h3>3.3.1&nbsp;&nbsp;&nbsp;&nbsp;异常对象</h3>
+<p>异常对象本身也可以拥有属性，比如 <tt class="docutils literal">assert</tt> 语句中给出的错误信息，以及异常在执行过程中被抛出的位置信息。用户定义的异常类还可以拥有额外的属性。</p>
+<p>在第 1 章中，我们实现了牛顿法来求任意函数的零点。下面的例子定义了一个异常类：每当迭代改进过程中发生 <tt class="docutils literal">ValueError</tt> 时，它返回目前发现的最佳猜测。对负数应用 <tt class="docutils literal">sqrt</tt> 会抛出一个数学域错误（<tt class="docutils literal">ValueError</tt> 的一种）。这个异常通过抛出一个 <tt class="docutils literal">IterImproveError</tt> 来处理，后者把牛顿法最近一次的猜测存为属性。</p>
+<p>首先，我们定义一个继承自 <tt class="docutils literal">Exception</tt> 的新类。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">IterImproveError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">last_guess</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">last_guess</span> <span class="o">=</span> <span class="n">last_guess</span>
+</pre></div>
+
+<p>接下来，我们定义 <tt class="docutils literal">improve</tt>——我们的通用迭代改进算法——的一个新版本。这个版本通过抛出保存了最近猜测的 <tt class="docutils literal">IterImproveError</tt> 来处理任何 <tt class="docutils literal">ValueError</tt>。与之前一样，<tt class="docutils literal">improve</tt> 接受两个函数参数，各自接受一个数值参数。<tt class="docutils literal">update</tt> 函数返回新的猜测，而 <tt class="docutils literal">done</tt> 函数返回一个布尔值，表示改进已经收敛到正确值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">improve</span><span class="p">(</span><span class="n">update</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">guess</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_updates</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">while</span> <span class="ow">not</span> <span class="n">done</span><span class="p">(</span><span class="n">guess</span><span class="p">)</span> <span class="ow">and</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">max_updates</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">guess</span> <span class="o">=</span> <span class="n">update</span><span class="p">(</span><span class="n">guess</span><span class="p">)</span>
+<span class="gp">    </span>            <span class="n">k</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">guess</span>
+<span class="gp">    </span>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">raise</span> <span class="n">IterImproveError</span><span class="p">(</span><span class="n">guess</span><span class="p">)</span>
+</pre></div>
+
+<p>最后，我们定义 <tt class="docutils literal">find_zero</tt>，它返回 <tt class="docutils literal">improve</tt> 作用于牛顿更新函数的结果；<tt class="docutils literal">newton_update</tt> 在第 1 章中定义，本例无需修改。这个版本的 <tt class="docutils literal">find_zero</tt> 通过返回最后一次猜测来处理 <tt class="docutils literal">IterImproveError</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">find_zero</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">guess</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">done</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">improve</span><span class="p">(</span><span class="n">newton_update</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="n">done</span><span class="p">,</span> <span class="n">guess</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">except</span> <span class="n">IterImproveError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">e</span><span class="o">.</span><span class="n">last_guess</span>
+</pre></div>
+
+<p>考虑应用 <tt class="docutils literal">find_zero</tt> 求函数 <span class="rawlatex">$2x^2 + \sqrt{x}$</span> 的零点。这个函数在 0 处有一个零点，但对任何负数求值都会抛出 <tt class="docutils literal">ValueError</tt>。我们第 1 章实现的牛顿法会抛出这个错误，无法返回零点的任何猜测。修改后的实现则返回错误发生前找到的最后一次猜测。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">sqrt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">find_zero</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="go">-0.030211203830201594</span>
+</pre></div>
+
+<p>虽然这个近似值离正确答案 0 还很远，但某些应用宁愿要这个粗糙的近似值，也不要一个 <tt class="docutils literal">ValueError</tt>。</p>
+<p>异常是又一种帮助我们把程序的关注点分离为模块化部分的技术。在这个例子中，Python 的异常机制让我们得以分离两种逻辑：迭代改进的逻辑原封不动地出现在 <tt class="docutils literal">try</tt> 子句的语句组中，而处理错误的逻辑出现在 <tt class="docutils literal">except</tt> 子句中。在用 Python 实现解释器时，我们还会发现异常是一项很有用的特性。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/34-interpreters-for-languages-with-combination.html">
+  		3.4 组合式语言的解释器
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

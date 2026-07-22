@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>3.4 组合语言的解释器 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第3章：解释计算机程序<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/31-introduction.html">3.1 引言</a></h3>
+				<li><a href="../pages/31-introduction.html#programming-languages">3.1.1 编程语言</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/32-functional-programming.html">3.2 函数式编程</a></h3>
+				<li><a href="../pages/32-functional-programming.html#expressions">3.2.1 表达式</a>
+				<li><a href="../pages/32-functional-programming.html#definitions">3.2.2 定义</a>
+				<li><a href="../pages/32-functional-programming.html#compound-values">3.2.3 复合值</a>
+				<li><a href="../pages/32-functional-programming.html#symbolic-data">3.2.4 符号数据</a>
+				<li><a href="../pages/32-functional-programming.html#turtle-graphics">3.2.5 海龟绘图</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/33-exceptions.html">3.3 异常</a></h3>
+				<li><a href="../pages/33-exceptions.html#exception-objects">3.3.1 异常对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/34-interpreters-for-languages-with-combination.html" class="active">3.4 组合语言的解释器</a></h3>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#a-scheme-syntax-calculator">3.4.1 Scheme 语法计算器</a>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#expression-trees">3.4.2 表达式树</a>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#parsing-expressions">3.4.3 解析表达式</a>
+				<li><a href="../pages/34-interpreters-for-languages-with-combination.html#calculator-evaluation">3.4.4 计算器求值</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/35-interpreters-for-languages-with-abstraction.html">3.5 抽象语言的解释器</a></h3>
+				<li><a href="../pages/35-interpreters-for-languages-with-abstraction.html#structure">3.5.1 结构</a>
+				<li><a href="../pages/35-interpreters-for-languages-with-abstraction.html#environments">3.5.2 环境</a>
+				<li><a href="../pages/35-interpreters-for-languages-with-abstraction.html#data-as-programs">3.5.3 数据即程序</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="interpreters-for-languages-with-combination">
+<h2>3.4&nbsp;&nbsp;&nbsp;&nbsp;组合式语言的解释器</h2>
+<p>现在，我们开始考察"以其他语言来建立语言"的技术。<em>元语言抽象</em>（metalinguistic abstraction）——建立新语言——在工程设计的所有分支中都扮演着重要角色。它对计算机编程尤其重要，因为在编程中，我们不仅可以表述新语言，还可以通过构造解释器来实现这些语言。一门编程语言的解释器就是一个函数：把它应用于该语言的一个表达式时，它执行为求值该表达式所需的动作。</p>
+<p>我们首先为 Scheme 的一个有限子集——称为计算器（Calculator）的语言——定义一个解释器。然后，我们将勾勒一个完整的 Scheme 解释器。我们创建的解释器是完备的，因为它将允许我们用 Scheme 编写完全通用的程序。为此，它将实现第 1 章为 Python 程序引入的同一套求值环境模型。</p>
+<p>本节的许多例子包含在配套的<a class="reference external" href="../examples/scalc/scalc.html">Scheme 语法计算器示例</a>中，因为它们太复杂，不适合自然地排入本文的格式。</p>
+<div class="section" id="a-scheme-syntax-calculator">
+<h3>3.4.1&nbsp;&nbsp;&nbsp;&nbsp;Scheme 语法的计算器</h3>
+<p>Scheme 语法计算器（简称计算器）是一种用于加、减、乘、除算术运算的表达式语言。计算器与 Scheme 共享调用表达式语法和运算符行为。加法（<tt class="docutils literal">+</tt>）和乘法（<tt class="docutils literal">*</tt>）运算各自接受任意个数的参数：</p>
+<pre class="literal-block">
+&gt; (+ 1 2 3 4)
+10
+&gt; (+)
+0
+&gt; (* 1 2 3 4)
+24
+&gt; (*)
+1
+</pre>
+<p>减法（<tt class="docutils literal">-</tt>）有两种行为。只有一个参数时，它对该参数取负。有两个或更多参数时，它从第一个参数中减去其余所有参数。除法（<tt class="docutils literal">/</tt>）也有类似的一对行为：计算单个参数的乘法逆元，或用第一个参数除以其余所有参数：</p>
+<pre class="literal-block">
+&gt; (- 10 1 2 3)
+4
+&gt; (- 3)
+-3
+&gt; (/ 15 12)
+1.25
+&gt; (/ 30 5 2)
+3
+&gt; (/ 10)
+0.1
+</pre>
+<p>调用表达式的求值方式是：先对它的操作数子表达式求值，然后把运算符应用于得到的参数：</p>
+<pre class="literal-block">
+&gt; (- 100 (* 7 (+ 8 (/ -12 -3))))
+16.0
+</pre>
+<p>我们将用 Python 实现一个计算器语言的解释器。也就是说，我们将写一个 Python 程序，它以字符串行为输入，返回把这些行当作计算器表达式求值的结果。如果计算器表达式格式不良，我们的解释器会抛出适当的异常。</p>
+</div>
+<div class="section" id="expression-trees">
+<h3>3.4.2&nbsp;&nbsp;&nbsp;&nbsp;表达式树</h3>
+<p>课程进行到这里，表达式树一直只是我们描述求值过程时提及的概念性实体；我们从未在程序中把表达式树显式地表示为数据。而要写一个解释器，我们就必须把表达式当作数据来操作。</p>
+<p>在计算器中，原始表达式就是数字或字符串：<tt class="docutils literal">int</tt>、<tt class="docutils literal">float</tt> 或运算符符号。所有组合表达式都是调用表达式。调用表达式是一个 Scheme 列表，第一个元素（运算符）后面跟着零个或多个操作数表达式。</p>
+<p><strong>Scheme 对子。</strong>在 Scheme 中，列表是嵌套的对子，但并非所有对子都是列表。为了在 Python 中表示 Scheme 对子和列表，我们将定义一个 <tt class="docutils literal">Pair</tt> 类，它类似于本章前面的 <tt class="docutils literal">Rlist</tt> 类。实现见 <a class="reference external" href="../examples/scalc/scheme_reader.py.html">scheme_reader</a>。</p>
+<p>空列表由一个名为 <tt class="docutils literal">nil</tt> 的对象表示，它是 <tt class="docutils literal">nil</tt> 类的实例。我们假定只会创建一个 <tt class="docutils literal">nil</tt> 实例。</p>
+<p><tt class="docutils literal">Pair</tt> 类和 <tt class="docutils literal">nil</tt> 对象是在 Python 中表示的 Scheme 值。它们的 <tt class="docutils literal">repr</tt> 字符串是 Python 表达式，而 <tt class="docutils literal">str</tt> 字符串是 Scheme 表达式。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">Pair</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Pair</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">nil</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>
+<span class="go">Pair(1, Pair(2, nil))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">(1 2)</span>
+</pre></div>
+
+<p>它们实现了基本的 Python 序列接口（长度和元素选择），以及一个返回 Scheme 列表的 <tt class="docutils literal">map</tt> 方法。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">+</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">(5 6)</span>
+</pre></div>
+
+<p><strong>嵌套列表。</strong>嵌套的对子可以表示列表，而列表的元素本身也可以是列表。因此对子足以表示 Scheme 表达式——它们实际上就是嵌套的列表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">Pair</span><span class="p">(</span><span class="s1">'+'</span><span class="p">,</span> <span class="n">Pair</span><span class="p">(</span><span class="n">Pair</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">Pair</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">Pair</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">nil</span><span class="p">))),</span> <span class="n">Pair</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">nil</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="go">(+ (* 3 4) 5)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">second</span><span class="o">.</span><span class="n">first</span><span class="p">)</span>
+<span class="go">(* 3 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span><span class="o">.</span><span class="n">second</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">second</span><span class="o">.</span><span class="n">first</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>这个例子表明，所有计算器表达式都是嵌套的 Scheme 列表。我们的计算器解释器将读入嵌套的 Scheme 列表，把它们转换为表示为嵌套 <tt class="docutils literal">Pair</tt> 实例的表达式树（下文<em>表达式解析</em>），然后对表达式树求值以产生值（下文<em>计算器求值</em>）。</p>
+</div>
+<div class="section" id="parsing-expressions">
+<h3>3.4.3&nbsp;&nbsp;&nbsp;&nbsp;表达式解析</h3>
+<p>解析（parsing）是从原始文本输入生成表达式树的过程。解析器由两个组件组合而成：词法分析器和句法分析器。首先，<em>词法分析器</em>把输入字符串划分为<em>词元</em>（token）——语言中最小的句法单位，如名字和符号。其次，<em>句法分析器</em>从这个词元序列构造出表达式树。词法分析器产生的词元序列由句法分析器消费。</p>
+<p><strong>词法分析。</strong>把字符串解读为词元序列的组件称为<em>分词器</em>（tokenizer）或<em>词法分析器</em>。在我们的实现中，分词器是 <a class="reference external" href="../examples/scalc/scheme_tokens.py.html">scheme_tokens</a> 中名为 <tt class="docutils literal">tokenize_line</tt> 的函数。Scheme 词元由空白、括号、点或单引号界定。界定符本身也是词元，符号和数词同样如此。分词器逐字符分析一行输入，验证符号和数词的格式。</p>
+<p>对格式良好的计算器表达式分词，会把所有符号和界定符分开，同时识别多字符数字（如 2.3）并把它们转换为数值类型。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tokenize_line</span><span class="p">(</span><span class="s1">'(+ 1 (* 2.3 45))'</span><span class="p">)</span>
+<span class="go">['(', '+', 1, '(', '*', 2.3, 45, ')', ')']</span>
+</pre></div>
+
+<p>词法分析是一个迭代过程，可以单独应用于输入程序的每一行。</p>
+<p><strong>句法分析。</strong>把词元序列解读为表达式树的组件称为<em>句法分析器</em>。句法分析是一个树递归过程，它必须考虑可能跨越多行的整个表达式。</p>
+<p>句法分析由 <a class="reference external" href="../examples/scalc/scheme_reader.py.html">scheme_reader</a> 中的 <tt class="docutils literal">scheme_read</tt> 函数实现。它是树递归的，因为分析一个词元序列时，常常需要把其中一个子序列分析为子表达式，而子表达式本身又充当更大表达式树的分支（例如操作数）。递归生成求值器所消费的层次结构。</p>
+<p><tt class="docutils literal">scheme_read</tt> 函数期望它的输入 <tt class="docutils literal">src</tt> 是一个 <tt class="docutils literal">Buffer</tt> 实例，通过它可以访问词元序列。<tt class="docutils literal">Buffer</tt> 定义在 <a class="reference external" href="../examples/scalc/buffer.py.html">buffer</a> 模块中，它把跨越多行的词元收集到单个对象中，以便进行句法分析。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'(+ 1'</span><span class="p">,</span> <span class="s1">'   (* 2.3 45))'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expression</span> <span class="o">=</span> <span class="n">scheme_read</span><span class="p">(</span><span class="n">Buffer</span><span class="p">(</span><span class="n">tokenize_lines</span><span class="p">(</span><span class="n">lines</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expression</span>
+<span class="go">Pair('+', Pair(1, Pair(Pair('*', Pair(2.3, Pair(45, nil))), nil)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">expression</span><span class="p">)</span>
+<span class="go">(+ 1 (* 2.3 45))</span>
+</pre></div>
+
+<p><tt class="docutils literal">scheme_read</tt> 函数首先检查各种基础情形，包括空输入（抛出一个文件结束异常，在 Python 中称为 <tt class="docutils literal">EOFError</tt>）和原始表达式。每当 <tt class="docutils literal">(</tt> 词元表明一个列表的开始时，就会递归调用 <tt class="docutils literal">read_tail</tt>。</p>
+<p><tt class="docutils literal">read_tail</tt> 函数继续从同一个输入 <tt class="docutils literal">src</tt> 中读取，但它期望在列表已经开始之后被调用。它的基础情形是空输入（一个错误）或终止列表的右括号。它的递归调用用 <tt class="docutils literal">scheme_read</tt> 读取列表的第一个元素，用 <tt class="docutils literal">read_tail</tt> 读取列表的其余部分，然后返回一个表示为 <tt class="docutils literal">Pair</tt> 的列表。</p>
+<p><tt class="docutils literal">scheme_read</tt> 的这个实现可以读取格式良好的 Scheme 列表，这正是计算器语言所需的全部。带点列表和引用形式的解析留作练习。</p>
+<p>信息丰富的语法错误能显著提升解释器的易用性。抛出的 <tt class="docutils literal">SyntaxError</tt> 异常包含对所遇问题的描述。</p>
+</div>
+<div class="section" id="calculator-evaluation">
+<h3>3.4.4&nbsp;&nbsp;&nbsp;&nbsp;计算器求值</h3>
+<p><a class="reference external" href="../examples/scalc/scalc.py.html">scalc</a> 模块实现了计算器语言的求值器。<tt class="docutils literal">calc_eval</tt> 函数接受一个表达式作为参数并返回它的值。辅助函数 <tt class="docutils literal">simplify</tt>、<tt class="docutils literal">reduce</tt> 和 <tt class="docutils literal">as_scheme_list</tt> 的定义出现在模型中，下文会用到。</p>
+<p>对计算器而言，表达式只有两种合法的句法形式：数字和调用表达式——后者是表示格式良好之 Scheme 列表的 <tt class="docutils literal">Pair</tt> 实例。数字是<em>自求值</em>的，可以直接从 <tt class="docutils literal">calc_eval</tt> 返回。调用表达式则需要函数应用。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">calc_eval</span><span class="p">(</span><span class="n">exp</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Evaluate a Calculator expression."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">simplify</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exp</span><span class="p">,</span> <span class="n">Pair</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">arguments</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">second</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">calc_eval</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">simplify</span><span class="p">(</span><span class="n">calc_apply</span><span class="p">(</span><span class="n">exp</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">arguments</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">exp</span> <span class="o">+</span> <span class="s1">' is not a number or call expression'</span><span class="p">)</span>
+</pre></div>
+
+<p>调用表达式的求值方式是：先递归地把 <tt class="docutils literal">calc_eval</tt> 函数映射到操作数列表上，计算出一个 <tt class="docutils literal">arguments</tt> 列表；然后在第二个函数 <tt class="docutils literal">calc_apply</tt> 中把运算符应用于这些参数。</p>
+<p>计算器语言足够简单，我们可以在单个函数体中轻松表达应用每个运算符的逻辑。在 <tt class="docutils literal">calc_apply</tt> 中，每个条件子句对应于应用一个运算符。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">calc_apply</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Apply the named operator to a list of args."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">operator</span><span class="p">)</span> <span class="o">+</span> <span class="s1">' is not a symbol'</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'+'</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'-'</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">operator</span> <span class="o">+</span> <span class="s1">' requires at least 1 argument'</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="o">-</span><span class="n">args</span><span class="o">.</span><span class="n">first</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">first</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'*'</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">mul</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">operator</span> <span class="o">+</span> <span class="s1">' requires at least 1 argument'</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="mi">1</span><span class="o">/</span><span class="n">args</span><span class="o">.</span><span class="n">first</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">truediv</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">first</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">operator</span> <span class="o">+</span> <span class="s1">' is an unknown operator'</span><span class="p">)</span>
+</pre></div>
+
+<p>上面，每个语句组计算一个不同运算符的结果，或在参数个数不对时抛出适当的 <tt class="docutils literal">TypeError</tt>。<tt class="docutils literal">calc_apply</tt> 函数可以直接调用，但必须传入一个<em>值</em>的列表作为参数，而不是操作数表达式的列表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">calc_apply</span><span class="p">(</span><span class="s1">'+'</span><span class="p">,</span> <span class="n">as_scheme_list</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">calc_apply</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">as_scheme_list</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">calc_apply</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">nil</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">calc_apply</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="n">as_scheme_list</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="go">120</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">calc_apply</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="n">as_scheme_list</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="go">8.0</span>
+</pre></div>
+
+<p><tt class="docutils literal">calc_eval</tt> 的作用是恰当地调用 <tt class="docutils literal">calc_apply</tt>：先把操作数子表达式的值算出来，再作为参数传给 <tt class="docutils literal">calc_apply</tt>。因此，<tt class="docutils literal">calc_eval</tt> 可以接受嵌套表达式。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span>
+<span class="go">(+ (* 3 4) 5)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">calc_eval</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span>
+<span class="go">17</span>
+</pre></div>
+
+<p><tt class="docutils literal">calc_eval</tt> 的结构是按类型——即表达式的形式——进行分派的一个例子。第一种表达式形式是数字，不需要额外的求值步骤。一般来说，不需要额外求值步骤的原始表达式称为<em>自求值</em>表达式。我们的计算器语言中唯一的自求值表达式是数字，但通用的编程语言可能还会包括字符串、布尔值等等。</p>
+<p><strong>读取-求值-打印循环。</strong>与解释器交互的一种典型方式是通过读取-求值-打印循环（read-eval-print loop，简称 REPL），这是一种读取表达式、对其求值并把结果打印给用户的交互模式。Python 交互式会话就是这样一个循环的例子。</p>
+<p>REPL 的实现可以在很大程度上独立于它所使用的解释器。下面的 <tt class="docutils literal">read_eval_print_loop</tt> 函数缓冲来自用户的输入，用特定于语言的 <tt class="docutils literal">scheme_read</tt> 函数构造表达式，然后打印把 <tt class="docutils literal">calc_eval</tt> 应用于该表达式的结果。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">read_eval_print_loop</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="sd">"""Run a read-eval-print loop for calculator."""</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">src</span> <span class="o">=</span> <span class="n">buffer_input</span><span class="p">()</span>
+<span class="gp">    </span>        <span class="k">while</span> <span class="n">src</span><span class="o">.</span><span class="n">more_on_line</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">expression</span> <span class="o">=</span> <span class="n">scheme_read</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+<span class="gp">    </span>            <span class="nb">print</span><span class="p">(</span><span class="n">calc_eval</span><span class="p">(</span><span class="n">expression</span><span class="p">))</span>
+</pre></div>
+
+<p>这个版本的 <tt class="docutils literal">read_eval_print_loop</tt> 包含了交互式界面的所有基本组件。一次示例会话如下：</p>
+<pre class="literal-block">
+&gt; (* 1 2 3)
+6
+&gt; (+)
+0
+&gt; (+ 2 (/ 4 8))
+2.5
+&gt; (+ 2 2) (* 3 3)
+4
+9
+&gt; (+ 1
+     (- 23)
+     (* 4 2.5))
+-12
+</pre>
+<p>这个循环实现没有终止机制，也没有错误处理。通过向用户报告错误，我们可以改进这个界面。我们还可以允许用户通过键盘中断（UNIX 上的 <tt class="docutils literal"><span class="pre">Control-C</span></tt>）或文件结束异常（UNIX 上的 <tt class="docutils literal"><span class="pre">Control-D</span></tt>）来退出循环。为了实现这些改进，我们把 <tt class="docutils literal">while</tt> 语句原来的语句组放进一个 <tt class="docutils literal">try</tt> 语句中。第一个 <tt class="docutils literal">except</tt> 子句处理 <tt class="docutils literal">scheme_read</tt> 抛出的 <tt class="docutils literal">SyntaxError</tt> 和 <tt class="docutils literal">ValueError</tt> 异常，以及 <tt class="docutils literal">calc_eval</tt> 抛出的 <tt class="docutils literal">TypeError</tt> 和 <tt class="docutils literal">ZeroDivisionError</tt> 异常。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">read_eval_print_loop</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="sd">"""Run a read-eval-print loop for calculator."""</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">src</span> <span class="o">=</span> <span class="n">buffer_input</span><span class="p">()</span>
+<span class="gp">    </span>            <span class="k">while</span> <span class="n">src</span><span class="o">.</span><span class="n">more_on_line</span><span class="p">:</span>
+<span class="gp">    </span>                <span class="n">expression</span> <span class="o">=</span> <span class="n">scheme_read</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
+<span class="gp">    </span>                <span class="nb">print</span><span class="p">(</span><span class="n">calc_eval</span><span class="p">(</span><span class="n">expression</span><span class="p">))</span>
+<span class="gp">    </span>        <span class="k">except</span> <span class="p">(</span><span class="ne">SyntaxError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ZeroDivisionError</span><span class="p">)</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">+</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyboardInterrupt</span><span class="p">,</span> <span class="ne">EOFError</span><span class="p">):</span>  <span class="c1"># &lt;Control&gt;-D 等</span>
+<span class="gp">    </span>            <span class="nb">print</span><span class="p">(</span><span class="s1">'Calculation completed.'</span><span class="p">)</span>
+<span class="gp">    </span>            <span class="k">return</span>
+</pre></div>
+
+<p>这个循环实现会报告错误而不退出循环。出错时不退出程序，而是在错误信息之后重启循环，让用户可以修改自己的表达式。导入 <tt class="docutils literal">readline</tt> 模块后，用户甚至可以用上箭头或 <tt class="docutils literal"><span class="pre">Control-P</span></tt> 调出之前的输入。最终结果提供了一个信息丰富的错误报告界面：</p>
+<pre class="literal-block">
+&gt; )
+SyntaxError: unexpected token: )
+&gt; 2.3.4
+ValueError: invalid numeral: 2.3.4
+&gt; +
+TypeError: + is not a number or call expression
+&gt; (/ 5)
+TypeError: / requires exactly 2 arguments
+&gt; (/ 1 0)
+ZeroDivisionError: division by zero
+</pre>
+<p>当我们把解释器推广到计算器之外的新语言时，我们会看到 <tt class="docutils literal">read_eval_print_loop</tt> 被一个解析函数、一个求值函数和 <tt class="docutils literal">try</tt> 语句处理的异常类型所参数化。除了这些改动之外，所有 REPL 都可以用相同的结构实现。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/35-interpreters-for-languages-with-abstraction.html">
+  		3.5 抽象式语言的解释器
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

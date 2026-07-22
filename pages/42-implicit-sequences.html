@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>4.2 隐式序列 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第4章：数据处理<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/41-introduction.html">4.1 引言</a></h3>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/42-implicit-sequences.html" class="active">4.2 隐式序列</a></h3>
+				<li><a href="../pages/42-implicit-sequences.html#iterators">4.2.1 迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterables">4.2.2 可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#built-in-iterators">4.2.3 内置迭代器</a>
+				<li><a href="../pages/42-implicit-sequences.html#for-statements">4.2.4 For 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#generators-and-yield-statements">4.2.5 生成器与 Yield 语句</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterable-interface">4.2.6 可迭代接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#creating-iterables-with-yield">4.2.7 用 Yield 创建可迭代对象</a>
+				<li><a href="../pages/42-implicit-sequences.html#iterator-interface">4.2.8 迭代器接口</a>
+				<li><a href="../pages/42-implicit-sequences.html#streams">4.2.9 流</a>
+				<li><a href="../pages/42-implicit-sequences.html#python-streams">4.2.10 Python 流</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/43-declarative-programming.html">4.3 声明式编程</a></h3>
+				<li><a href="../pages/43-declarative-programming.html#tables">4.3.1 表</a>
+				<li><a href="../pages/43-declarative-programming.html#select-statements">4.3.2 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#joins">4.3.3 连接</a>
+				<li><a href="../pages/43-declarative-programming.html#interpreting-sql">4.3.4 解释 SQL</a>
+				<li><a href="../pages/43-declarative-programming.html#recursive-select-statements">4.3.5 递归 Select 语句</a>
+				<li><a href="../pages/43-declarative-programming.html#aggregation-and-grouping">4.3.6 聚合与分组</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/44-logic-programming.html">4.4 逻辑编程</a></h3>
+				<li><a href="../pages/44-logic-programming.html#facts-and-queries">4.4.1 事实与查询</a>
+				<li><a href="../pages/44-logic-programming.html#recursive-facts">4.4.2 递归事实</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/45-unification.html">4.5 合一</a></h3>
+				<li><a href="../pages/45-unification.html#pattern-matching">4.5.1 模式匹配</a>
+				<li><a href="../pages/45-unification.html#representing-facts-and-queries">4.5.2 表示事实与查询</a>
+				<li><a href="../pages/45-unification.html#the-unification-algorithm">4.5.3 合一算法</a>
+				<li><a href="../pages/45-unification.html#proofs">4.5.4 证明</a>
+				<li><a href="../pages/45-unification.html#search">4.5.5 搜索</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/46-distributed-computing.html">4.6 分布式计算</a></h3>
+				<li><a href="../pages/46-distributed-computing.html#messages">4.6.1 消息</a>
+				<li><a href="../pages/46-distributed-computing.html#client-server-architecture">4.6.2 客户端/服务器架构</a>
+				<li><a href="../pages/46-distributed-computing.html#peer-to-peer-systems">4.6.3 对等系统</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/47-distributed-data-processing.html">4.7 分布式数据处理</a></h3>
+				<li><a href="../pages/47-distributed-data-processing.html#id1">4.7.1 MapReduce</a>
+				<li><a href="../pages/47-distributed-data-processing.html#local-implementation">4.7.2 本地实现</a>
+				<li><a href="../pages/47-distributed-data-processing.html#distributed-implementation">4.7.3 分布式实现</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/48-parallel-computing.html">4.8 并行计算</a></h3>
+				<li><a href="../pages/48-parallel-computing.html#parallelism-in-python">4.8.1 Python 中的并行</a>
+				<li><a href="../pages/48-parallel-computing.html#the-problem-with-shared-state">4.8.2 共享状态的问题</a>
+				<li><a href="../pages/48-parallel-computing.html#when-no-synchronization-is-necessary">4.8.3 无需同步的情形</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronized-data-structures">4.8.4 同步数据结构</a>
+				<li><a href="../pages/48-parallel-computing.html#locks">4.8.5 锁</a>
+				<li><a href="../pages/48-parallel-computing.html#barriers">4.8.6 屏障</a>
+				<li><a href="../pages/48-parallel-computing.html#message-passing">4.8.7 消息传递</a>
+				<li><a href="../pages/48-parallel-computing.html#synchronization-pitfalls">4.8.8 同步陷阱</a>
+				<li><a href="../pages/48-parallel-computing.html#conclusion">4.8.9 结语</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="implicit-sequences">
+<h2>4.2&nbsp;&nbsp;&nbsp;&nbsp;隐式序列</h2>
+<p>序列可以在不把每个元素都显式存储在计算机内存中的情况下表示。也就是说，我们可以构造一个对象，它能访问某个顺序数据集的全部元素，而无须预先算出每个元素的值。相反，我们按需计算元素。</p>
+<p>这个想法的一个例子出现在第 2 章介绍的 <tt class="docutils literal">range</tt> 容器类型中。<tt class="docutils literal">range</tt> 表示一段连续、有界的整数序列。然而，该序列的每个元素并不会显式地表示在内存中。相反，当从 <tt class="docutils literal">range</tt> 中请求一个元素时，它才被计算出来。因此，我们可以表示非常大的整数区间而不占用大块内存。<tt class="docutils literal">range</tt> 对象只存储区间的两个端点。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="mi">1000000000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="p">[</span><span class="mi">45006230</span><span class="p">]</span>
+<span class="go">45016230</span>
+</pre></div>
+
+<p>在这个例子中，range 实例被构造时，其中的 999,990,000 个整数并没有被存储。相反，range 对象把首元素 10,000 加到下标 45,006,230 上，算出元素 45,016,230。按需计算值、而不是从既有表示中取出值，是<em>惰性</em>计算的一个例子。在计算机科学中，<em>惰性计算</em>（lazy computation）泛指任何把值的计算推迟到该值被需要时才进行的程序。</p>
+<div class="section" id="iterators">
+<h3>4.2.1&nbsp;&nbsp;&nbsp;&nbsp;迭代器</h3>
+<p>Python 和许多其他编程语言提供了一种统一的方式来依次处理容器值中的元素，称为迭代器。<em>迭代器</em>（iterator）是一个对象，它逐个地提供对值的顺序访问。</p>
+<p>迭代器抽象有两个组成部分：一个机制用来获取正在处理的序列中的下一个元素，另一个机制用来发出信号表明序列已到达末尾、不再有剩余元素。对任何容器，如列表或 range，都可以调用内置的 <tt class="docutils literal">iter</tt> 函数获得一个迭代器。迭代器的内容可以用内置的 <tt class="docutils literal">next</tt> 函数访问。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">primes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">primes</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">iterator</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">primes</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="go">5</span>
+</pre></div>
+
+<p>Python 表示"没有更多值可用"的方式，是在调用 <tt class="docutils literal">next</tt> 时抛出 <tt class="docutils literal">StopIteration</tt> 异常。这个异常可以用 <tt class="docutils literal">try</tt> 语句来处理。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="go">7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">StopIteration</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="nb">next</span><span class="p">(</span><span class="n">iterator</span><span class="p">)</span>
+<span class="gp">    </span><span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'No more values'</span><span class="p">)</span>
+<span class="go">No more values</span>
+</pre></div>
+
+<p>迭代器维护局部状态来表示它在序列中的位置。每次调用 <tt class="docutils literal">next</tt>，这个位置就前进一步。两个独立的迭代器可以跟踪同一序列中的两个不同位置。然而，指向同一个迭代器的两个名字会共享同一个位置，因为它们共享同一个值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>  <span class="c1"># r 上的第 1 个迭代器</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>  <span class="c1"># r 上的第 2 个迭代器</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">u</span> <span class="o">=</span> <span class="n">t</span>        <span class="c1"># 第 2 个迭代器的另一个名字</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="go">6</span>
+</pre></div>
+
+<p>推进第二个迭代器不会影响第一个。由于第一个迭代器最后返回的值是 4，它下一次将返回 5。另一方面，第二个迭代器下一次将返回 7。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">7</span>
+</pre></div>
+
+<p>对一个迭代器调用 <tt class="docutils literal">iter</tt> 会返回该迭代器本身，而不是一个副本。Python 包含这一行为，让程序员可以对任何值调用 <tt class="docutils literal">iter</tt> 来获得迭代器，而不必操心它到底是迭代器还是容器。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">v</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>  <span class="c1"># 第 2 个迭代器的又一个别名</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="go">9</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">10</span>
+</pre></div>
+
+<p>迭代器的用途源于这一事实：迭代器底层的数据序列可能并未显式表示在内存中。迭代器提供了一种机制，可以依次考察一系列值中的每一个，而所有这些元素不必同时存储。相反，当从迭代器请求下一个元素时，这个元素可以按需计算，而不是从既有的内存来源中取出。</p>
+<p>range 能够惰性计算序列的元素，是因为所表示的序列是均匀的，任何元素都可以由区间的起止边界轻松算出。迭代器则允许对范围大得多的底层顺序数据集进行惰性生成，因为它们不需要提供对底层序列任意元素的访问。迭代器只需在每次请求时按顺序计算序列的下一个元素。虽然对序列数据的<em>顺序访问</em>（sequential access）不如访问序列的任意元素（称为<em>随机访问</em>，random access）灵活，但它对数据处理应用而言往往已经足够。</p>
+</div>
+<div class="section" id="iterables">
+<h3>4.2.2&nbsp;&nbsp;&nbsp;&nbsp;可迭代对象</h3>
+<p>任何能产生迭代器的值都称为<em>可迭代的</em>（iterable）值。在 Python 中，可迭代值就是任何可以传给内置 <tt class="docutils literal">iter</tt> 函数的东西。可迭代对象包括字符串和元组这样的序列值，也包括集合和字典这样的其他容器。迭代器本身也是可迭代的，因为它们也可以传给 <tt class="docutils literal">iter</tt> 函数。</p>
+<p>即使是字典这样无序的汇集，在产生迭代器时也必须对其内容定义某种次序。字典和集合之所以是无序的，是因为程序员无法控制迭代的顺序，但 Python 在其规范中确实保证了关于其顺序的某些性质。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'one'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'two'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'three'</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span>
+<span class="go">{'one': 1, 'three': 3, 'two': 2}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">k</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="go">'one'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="go">'three'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">v</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>如果因为添加或移除键导致字典的结构改变，那么所有迭代器都会失效，未来的迭代器对内容顺序可能表现出任意的变化。另一方面，改变已有键的值不会改变内容的顺序，也不会使迭代器失效。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'two'</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+<span class="gp">    </span><span class="o">   </span>
+<span class="go">RuntimeError: dictionary changed size during iteration</span>
+<span class="gt">Traceback (most recent call last):</span>
+</pre></div>
+
+</div>
+<div class="section" id="built-in-iterators">
+<h3>4.2.3&nbsp;&nbsp;&nbsp;&nbsp;内置迭代器</h3>
+<p>有几个内置函数接受可迭代值作为参数并返回迭代器。这些函数被广泛用于惰性序列处理。</p>
+<p><tt class="docutils literal">map</tt> 函数是惰性的：调用它并不执行计算结果元素所需的计算。相反，它创建一个迭代器对象，用 <tt class="docutils literal">next</tt> 查询时才会返回结果。我们可以在下面的例子中观察到这一事实：对 <tt class="docutils literal">print</tt> 的调用被推迟到从 <tt class="docutils literal">doubled</tt> 迭代器请求相应元素时才发生。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">double_and_print</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'***'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'=&gt;'</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="s1">'***'</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doubled</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">double_and_print</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>  <span class="c1"># double_and_print 尚未被调用</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>                       <span class="c1"># double_and_print 被调用一次</span>
+<span class="go">*** 3 =&gt; 6 ***</span>
+<span class="go">6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>                       <span class="c1"># double_and_print 再次被调用</span>
+<span class="go">*** 4 =&gt; 8 ***</span>
+<span class="go">8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>                       <span class="c1"># double_and_print 又被调用两次</span>
+<span class="go">*** 5 =&gt; 10 ***</span>
+<span class="go">*** 6 =&gt; 12 ***</span>
+<span class="go">[10, 12]</span>
+</pre></div>
+
+<p><tt class="docutils literal">filter</tt> 函数返回一个迭代器，<tt class="docutils literal">zip</tt> 和 <tt class="docutils literal">reversed</tt> 函数同样返回迭代器。</p>
+</div>
+<div class="section" id="for-statements">
+<h3>4.2.4&nbsp;&nbsp;&nbsp;&nbsp;For 语句</h3>
+<p>Python 中的 <tt class="docutils literal">for</tt> 语句作用于迭代器。对象若有一个返回<em>迭代器</em>的 <tt class="docutils literal">__iter__</tt> 方法，它就是<em>可迭代的</em>（一种接口）。可迭代对象可以作为 <tt class="docutils literal">for</tt> 语句头部中 <tt class="docutils literal">&lt;表达式&gt;</tt> 的值：</p>
+<pre class="literal-block">
+for &lt;name&gt; in &lt;expression&gt;:
+    &lt;suite&gt;
+</pre>
+<p>要执行一条 <tt class="docutils literal">for</tt> 语句，Python 先求值头部的 <tt class="docutils literal">&lt;表达式&gt;</tt>，它必须产生一个可迭代值。然后，在该值上调用 <tt class="docutils literal">__iter__</tt> 方法。在 <tt class="docutils literal">StopIteration</tt> 异常抛出之前，Python 反复调用该迭代器的 <tt class="docutils literal">__next__</tt> 方法，并把结果绑定到 <tt class="docutils literal">for</tt> 语句中的 <tt class="docutils literal">&lt;name&gt;</tt>。随后执行 <tt class="docutils literal">&lt;suite&gt;</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>在上面的例子中，<tt class="docutils literal">counts</tt> 列表从它的 <tt class="docutils literal">__iter__()</tt> 方法返回一个迭代器。<tt class="docutils literal">for</tt> 语句随后反复调用该迭代器的 <tt class="docutils literal">__next__()</tt> 方法，每次把返回值赋给 <tt class="docutils literal">item</tt>。这个过程一直持续到迭代器抛出 <tt class="docutils literal">StopIteration</tt> 异常，此时 <tt class="docutils literal">for</tt> 语句的执行结束。</p>
+<p>有了关于迭代器的知识，我们就可以用 <tt class="docutils literal">while</tt>、赋值和 <tt class="docutils literal">try</tt> 语句来实现 <tt class="docutils literal">for</tt> 语句的执行规则。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">items</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="fm">__iter__</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">item</span> <span class="o">=</span> <span class="n">items</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="gp">    </span>        <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<span class="gp">    </span><span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">pass</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>上面，调用 <tt class="docutils literal">counts</tt> 的 <tt class="docutils literal">__iter__</tt> 方法返回的迭代器被绑定到名字 <tt class="docutils literal">items</tt>，以便能逐个查询每个元素。对 <tt class="docutils literal">StopIteration</tt> 异常的处理子句什么也不做，但处理该异常提供了退出 <tt class="docutils literal">while</tt> 循环的控制机制。</p>
+<p>要在 for 循环中使用一个迭代器，迭代器本身也必须有一个 <tt class="docutils literal">__iter__</tt> 方法。Python 提供的迭代器类型在它们的 <tt class="docutils literal">__iter__</tt> 方法中直接返回 self，因此它们自身就是可迭代的。</p>
+</div>
+<div class="section" id="generators-and-yield-statements">
+<h3>4.2.5&nbsp;&nbsp;&nbsp;&nbsp;生成器与 yield 语句</h3>
+<p>上面的 <tt class="docutils literal">Letters</tt> 和 <tt class="docutils literal">Positives</tt> 对象要求我们向对象中引入一个新的字段 <tt class="docutils literal">self.current</tt>，以跟踪序列中的进展。对于像上面展示的那些简单序列，这很容易做到。然而，对于复杂的序列，<tt class="docutils literal">__next__</tt> 方法可能很难在计算中保存自己的位置。生成器让我们能够借助 Python 解释器的特性来定义更复杂的迭代。</p>
+<p><em>生成器</em>（generator）是由一类特殊函数——<em>生成器函数</em>（generator function）——返回的迭代器。生成器函数与普通函数的区别在于：它的函数体中不包含 <tt class="docutils literal">return</tt> 语句，而是用 <tt class="docutils literal">yield</tt> 语句来返回一个序列的元素。</p>
+<p>生成器不使用对象的属性来跟踪它在序列中的进展。相反，它们控制生成器函数的执行：每次调用生成器的 <tt class="docutils literal">__next__</tt> 方法时，生成器函数一直运行到下一个 <tt class="docutils literal">yield</tt> 语句被执行。使用生成器函数，<tt class="docutils literal">Letters</tt> 迭代器可以实现得紧凑得多。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">letters_generator</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="n">current</span> <span class="o">=</span> <span class="s1">'a'</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="n">current</span> <span class="o">&lt;=</span> <span class="s1">'d'</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">yield</span> <span class="n">current</span>
+<span class="gp">    </span>        <span class="n">current</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">current</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="n">letters_generator</span><span class="p">():</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">letter</span><span class="p">)</span>
+<span class="go">a</span>
+<span class="go">b</span>
+<span class="go">c</span>
+<span class="go">d</span>
+</pre></div>
+
+<p>尽管我们从未显式定义 <tt class="docutils literal">__iter__</tt> 或 <tt class="docutils literal">__next__</tt> 方法，<tt class="docutils literal">yield</tt> 语句表明我们正在定义一个生成器函数。当被调用时，生成器函数并不返回某个特定的被 yield 的值，而是返回一个<tt class="docutils literal">生成器</tt>（它是一种迭代器），这个生成器本身可以返回那些被 yield 的值。生成器对象拥有 <tt class="docutils literal">__iter__</tt> 和 <tt class="docutils literal">__next__</tt> 方法，每次调用 <tt class="docutils literal">__next__</tt> 都会从生成器函数上次离开的地方继续执行，直到另一个 <tt class="docutils literal">yield</tt> 语句被执行。</p>
+<p>第一次调用 <tt class="docutils literal">__next__</tt> 时，程序从 <tt class="docutils literal">letters_generator</tt> 函数的函数体开始执行语句，直到遇到 <tt class="docutils literal">yield</tt> 语句。然后，它暂停并返回 <tt class="docutils literal">current</tt> 的值。<tt class="docutils literal">yield</tt> 语句不会销毁新创建的环境，而是将其保留以供之后使用。当再次调用 <tt class="docutils literal">__next__</tt> 时，执行从离开的地方恢复。<tt class="docutils literal">current</tt> 的值以及 <tt class="docutils literal">letters_generator</tt> 作用域中任何其他绑定名字的值，在后续对 <tt class="docutils literal">__next__</tt> 的调用之间都被保留下来。</p>
+<p>我们可以通过手动调用 <tt class="docutils literal">____next__()</tt> 来逐步走查这个生成器：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="n">letters_generator</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span>
+<span class="go">&lt;class 'generator'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'a'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'b'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'d'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">StopIteration</span>
+</pre></div>
+
+<p>生成器在第一次调用 <tt class="docutils literal">__next__</tt> 之前，不会开始执行其生成器函数体的任何语句。每当其生成器函数返回时，生成器就抛出一个 <tt class="docutils literal">StopIteration</tt> 异常。</p>
+</div>
+<div class="section" id="iterable-interface">
+<h3>4.2.6&nbsp;&nbsp;&nbsp;&nbsp;可迭代接口</h3>
+<p>如果一个对象在其 <tt class="docutils literal">__iter__</tt> 方法被调用时返回一个迭代器，那么这个对象就是可迭代的。可迭代值表示数据集合，它们提供一种固定的表示，这种表示可以产生不止一个迭代器。</p>
+<p>例如，下面 <tt class="docutils literal">Letters</tt> 类的一个实例表示一个连续字母的序列。每次它的 <tt class="docutils literal">__iter__</tt> 方法被调用时，都会构造一个新的 <tt class="docutils literal">LetterIter</tt> 实例，从而允许对序列的内容进行顺序访问。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Letters</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'e'</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">end</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">LetterIter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
+</pre></div>
+
+<p>内置的 <tt class="docutils literal">iter</tt> 函数在其参数上调用 <tt class="docutils literal">__iter__</tt> 方法。在下面的一系列表达式中，从同一个可迭代序列派生的两个迭代器各自独立地按顺序产生字母。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b_to_k</span> <span class="o">=</span> <span class="n">Letters</span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span> <span class="s1">'k'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_iterator</span> <span class="o">=</span> <span class="n">b_to_k</span><span class="o">.</span><span class="fm">__iter__</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">first_iterator</span><span class="p">)</span>
+<span class="go">'b'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">first_iterator</span><span class="p">)</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">second_iterator</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">b_to_k</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">second_iterator</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'b'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_iterator</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'d'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_iterator</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'e'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">second_iterator</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">second_iterator</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'d'</span>
+</pre></div>
+
+<p>可迭代的 <tt class="docutils literal">Letters</tt> 实例 <tt class="docutils literal">b_to_k</tt> 与 <tt class="docutils literal">LetterIter</tt> 迭代器实例 <tt class="docutils literal">first_iterator</tt> 和 <tt class="docutils literal">second_iterator</tt> 的不同之处在于：<tt class="docutils literal">Letters</tt> 实例不会改变，而迭代器实例会随着每次对 <tt class="docutils literal">next</tt> 的调用（或等价地，每次对 <tt class="docutils literal">__next__</tt> 的调用）而改变。迭代器跟踪顺序数据中的进展，而可迭代对象表示数据本身。</p>
+<p>Python 中许多内置函数接受可迭代参数并返回迭代器。例如，<tt class="docutils literal">map</tt> 函数接受一个函数和一个可迭代对象。它返回一个迭代器，该迭代器遍历把函数参数应用到可迭代参数的每个元素上所得的结果。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">caps</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">b_to_k</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">caps</span><span class="p">)</span>
+<span class="go">'B'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">caps</span><span class="p">)</span>
+<span class="go">'C'</span>
+</pre></div>
+
+</div>
+<div class="section" id="creating-iterables-with-yield">
+<h3>4.2.7&nbsp;&nbsp;&nbsp;&nbsp;用 yield 创建可迭代对象</h3>
+<p>在 Python 中，迭代器只对底层序列的元素进行单次遍历。在这次遍历之后，当 <tt class="docutils literal">__next__</tt> 被调用时，迭代器将继续抛出 <tt class="docutils literal">StopIteration</tt> 异常。许多应用需要多次迭代元素。例如，为了枚举所有元素对，我们必须多次迭代一个列表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">all_pairs</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">item1</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">for</span> <span class="n">item2</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">yield</span> <span class="p">(</span><span class="n">item1</span><span class="p">,</span> <span class="n">item2</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">all_pairs</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+<span class="go">[(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)]</span>
+</pre></div>
+
+<p>序列本身不是迭代器，而是<em>可迭代</em>对象。Python 中的可迭代接口由单一的消息 <tt class="docutils literal">__iter__</tt> 组成，它返回一个迭代器。Python 内置的序列类型在其 <tt class="docutils literal">__iter__</tt> 方法被调用时返回迭代器的新实例。如果一个可迭代对象在每次 <tt class="docutils literal">__iter__</tt> 被调用时都返回一个迭代器的全新实例，那么它就可以被多次迭代。</p>
+<p>通过实现可迭代接口，可以定义新的可迭代类。例如，下面的<em>可迭代</em>类 <tt class="docutils literal">LettersWithYield</tt> 在每次 <tt class="docutils literal">__iter__</tt> 被调用时返回一个遍历字母的新迭代器。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">LettersWithYield</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'e'</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">end</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">next_letter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span>
+<span class="gp">    </span>        <span class="k">while</span> <span class="n">next_letter</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">yield</span> <span class="n">next_letter</span>
+<span class="gp">    </span>            <span class="n">next_letter</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">next_letter</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+
+<p><tt class="docutils literal">__iter__</tt> 方法是一个生成器函数；它返回一个生成器对象，该对象产生字母 <tt class="docutils literal">'a'</tt> 到 <tt class="docutils literal">'d'</tt>，然后停止。每次我们调用这个方法，一个新的生成器就会开始对顺序数据进行一次全新的遍历。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="n">LettersWithYield</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">all_pairs</span><span class="p">(</span><span class="n">letters</span><span class="p">))[:</span><span class="mi">5</span><span class="p">]</span>
+<span class="go">[('a', 'a'), ('a', 'b'), ('a', 'c'), ('a', 'd'), ('b', 'a')]</span>
+</pre></div>
+
+</div>
+<div class="section" id="iterator-interface">
+<h3>4.2.8&nbsp;&nbsp;&nbsp;&nbsp;迭代器接口</h3>
+<p>Python 的迭代器接口是用一个名为 <tt class="docutils literal">__next__</tt> 的方法定义的，它返回它所代表的某个底层顺序序列的下一个元素。为了响应 <tt class="docutils literal">__next__</tt> 的调用，迭代器可以执行任意计算，以便检索或计算出下一个元素。对 <tt class="docutils literal">__next__</tt> 的调用会对迭代器产生修改性的变化：它们推进迭代器的位置。因此，多次调用 <tt class="docutils literal">__next__</tt> 将返回底层序列中相继的元素。Python 通过在调用 <tt class="docutils literal">__next__</tt> 期间抛出 <tt class="docutils literal">StopIteration</tt> 异常，来表示已到达底层序列的末尾。</p>
+<p>下面的 <tt class="docutils literal">LetterIter</tt> 类迭代遍历一个从某个 <tt class="docutils literal">start</tt> 字母到某个 <tt class="docutils literal">end</tt> 字母（不含 end）的底层字母序列。实例属性 <tt class="docutils literal">next_letter</tt> 存储下一个要返回的字母。<tt class="docutils literal">__next__</tt> 方法返回这个字母，并用它计算出一个新的 <tt class="docutils literal">next_letter</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">LetterIter</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="sd">"""An iterator over letters of the alphabet in ASCII order."""</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'e'</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">next_letter</span> <span class="o">=</span> <span class="n">start</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">end</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_letter</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">raise</span> <span class="ne">StopIteration</span>
+<span class="gp">    </span>        <span class="n">letter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_letter</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">next_letter</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">letter</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">letter</span>
+</pre></div>
+
+<p>使用这个类，我们可以通过 <tt class="docutils literal">__next__</tt> 方法或内置的 <tt class="docutils literal">next</tt> 函数（它在参数上调用 <tt class="docutils literal">__next__</tt>）按顺序访问字母。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letter_iter</span> <span class="o">=</span> <span class="n">LetterIter</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letter_iter</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'a'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letter_iter</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'b'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">letter_iter</span><span class="p">)</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letter_iter</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="go">'d'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letter_iter</span><span class="o">.</span><span class="fm">__next__</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">12</span>, in <span class="n">next</span>
+<span class="gr">StopIteration</span>
+</pre></div>
+
+<p>迭代器是可变的：它们在前进时跟踪自己在某个底层值序列中的位置。当到达末尾时，迭代器就被用完了。一个 <tt class="docutils literal">LetterIter</tt> 实例只能被遍历一次。在它的 <tt class="docutils literal">__next__()</tt> 方法抛出 <tt class="docutils literal">StopIteration</tt> 异常之后，从那时起它会一直抛出该异常。通常，迭代器不会被重置；相反，会创建一个新的实例来开始一次新的迭代。</p>
+<p>迭代器还允许我们通过实现一个永不抛出 <tt class="docutils literal">StopIteration</tt> 异常的 <tt class="docutils literal">__next__</tt> 方法来表示无限序列。例如，下面的 <tt class="docutils literal">Positives</tt> 类迭代遍历无限的正整数序列。Python 内置的 <tt class="docutils literal">next</tt> 函数在其参数上调用 <tt class="docutils literal">__next__</tt> 方法。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Positives</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">next_positive</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_positive</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">next_positive</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">result</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Positives</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">next</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+
+</div>
+<div class="section" id="streams">
+<h3>4.2.9&nbsp;&nbsp;&nbsp;&nbsp;流</h3>
+<p>TODO</p>
+</div>
+<div class="section" id="python-streams">
+<h3>4.2.10&nbsp;&nbsp;&nbsp;&nbsp;Python 流</h3>
+<p><em>流</em>（stream）提供了另一种隐式表示顺序数据的方式。流是一个惰性计算的链表。与第 2 章的 <tt class="docutils literal">Link</tt> 类一样，<tt class="docutils literal">Stream</tt> 实例响应对其 <tt class="docutils literal">first</tt> 元素和流的 <tt class="docutils literal">rest</tt> 部分的请求。与 <tt class="docutils literal">Link</tt> 一样，<tt class="docutils literal">Stream</tt> 的 <tt class="docutils literal">rest</tt> 本身也是一个 <tt class="docutils literal">Stream</tt>。与 <tt class="docutils literal">Link</tt> 不同的是，流的 <tt class="docutils literal">rest</tt> 只在被查询时才计算，而不是提前存储。也就是说，流的 <tt class="docutils literal">rest</tt> 是惰性计算的。</p>
+<p>为了实现这种惰性求值，流存储一个计算流的其余部分的函数。每当这个函数被调用时，它的返回值会被缓存为流的一部分，存储在一个名为 <tt class="docutils literal">_rest</tt> 的属性中——用下划线命名是为了表示它不应被直接访问。</p>
+<p>可访问的属性 <tt class="docutils literal">rest</tt> 是一个 property 方法，它返回流的其余部分，并在必要时将其计算出来。通过这种设计，流存储的是<em>如何计算</em>流的其余部分，而不是总是显式地存储其余部分。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">Stream</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="sd">"""A lazily computed linked list."""</span>
+<span class="gp">    </span>    <span class="k">class</span> <span class="nc">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="s1">'Stream.empty'</span>
+<span class="gp">    </span>    <span class="n">empty</span> <span class="o">=</span> <span class="n">empty</span><span class="p">()</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">compute_rest</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">empty</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">assert</span> <span class="n">callable</span><span class="p">(</span><span class="n">compute_rest</span><span class="p">),</span> <span class="s1">'compute_rest must be callable.'</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">first</span> <span class="o">=</span> <span class="n">first</span>
+<span class="gp">    </span>        <span class="bp">self</span><span class="o">.</span><span class="n">_compute_rest</span> <span class="o">=</span> <span class="n">compute_rest</span>
+<span class="gp">    </span>    <span class="nd">@property</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">rest</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="sd">"""Return the rest of the stream, computing it if necessary."""</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_rest</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="bp">self</span><span class="o">.</span><span class="n">_rest</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_rest</span><span class="p">()</span>
+<span class="gp">    </span>            <span class="bp">self</span><span class="o">.</span><span class="n">_compute_rest</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rest</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="s1">'Stream(</span><span class="si">{0}</span><span class="s1">, &lt;...&gt;)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first</span><span class="p">))</span>
+</pre></div>
+
+<p>链表是用嵌套表达式定义的。例如，我们可以创建一个 <tt class="docutils literal">Link</tt>，表示元素 1 后面跟着 5，如下所示：</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Link</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">2</span><span class="o">+</span><span class="mi">3</span><span class="p">,</span> <span class="n">Link</span><span class="p">(</span><span class="mi">9</span><span class="p">)))</span>
+</pre></div>
+
+<p>同样，我们可以创建一个表示相同序列的 <tt class="docutils literal">Stream</tt>。<tt class="docutils literal">Stream</tt> 实际上并不会计算第二个元素 5，直到流的其余部分被请求。我们通过创建匿名函数来实现这一效果。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">Stream</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">Stream</span><span class="p">(</span><span class="mi">2</span><span class="o">+</span><span class="mi">3</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">Stream</span><span class="p">(</span><span class="mi">9</span><span class="p">)))</span>
+</pre></div>
+
+<p>在这里，1 是流的第一个元素，跟在后面的 <tt class="docutils literal">lambda</tt> 表达式返回一个用于计算流的其余部分的函数。</p>
+<p>访问链表 <tt class="docutils literal">r</tt> 和流 <tt class="docutils literal">s</tt> 的元素的过程是类似的。然而，5 存储在 <tt class="docutils literal">r</tt> 之内，而对于 <tt class="docutils literal">s</tt>，它在第一次被请求时通过加法按需计算出来。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">first</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">first</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">rest</span><span class="o">.</span><span class="n">first</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="o">.</span><span class="n">first</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">rest</span>
+<span class="go">Link(5, Link(9))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">rest</span>
+<span class="go">Stream(5, &lt;...&gt;)</span>
+</pre></div>
+
+<p><tt class="docutils literal">r</tt> 的 <tt class="docutils literal">rest</tt> 是一个双元素链表，而 <tt class="docutils literal">s</tt> 的 <tt class="docutils literal">rest</tt> 包含一个用于计算其余部分的函数；它将返回空流这一事实可能尚未被发现。</p>
+<p>当一个 <tt class="docutils literal">Stream</tt> 实例被构造时，字段 <tt class="docutils literal">self._rest</tt> 是 <tt class="docutils literal">None</tt>，表示 <tt class="docutils literal">Stream</tt> 的其余部分尚未被计算。当通过点表达式请求 <tt class="docutils literal">rest</tt> 属性时，<tt class="docutils literal">rest</tt> 这个 property 方法会被调用，它通过 <tt class="docutils literal">self._rest = self._compute_rest()</tt> 触发计算。由于 <tt class="docutils literal">Stream</tt> 内的缓存机制，<tt class="docutils literal">compute_rest</tt> 函数只会被调用一次，然后就被丢弃。</p>
+<p><tt class="docutils literal">compute_rest</tt> 函数的基本性质是：它不接受参数，并且返回一个 <tt class="docutils literal">Stream</tt> 或 <tt class="docutils literal">Stream.empty</tt>。</p>
+<p>惰性求值让我们能够用流来表示无限的顺序数据集。例如，我们可以表示从任意 <tt class="docutils literal">first</tt> 值开始递增的整数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">integer_stream</span><span class="p">(</span><span class="n">first</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">compute_rest</span><span class="p">():</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">integer_stream</span><span class="p">(</span><span class="n">first</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">Stream</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">compute_rest</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">positives</span> <span class="o">=</span> <span class="n">integer_stream</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">positives</span>
+<span class="go">Stream(1, &lt;...&gt;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">positives</span><span class="o">.</span><span class="n">first</span>
+<span class="go">1</span>
+</pre></div>
+
+<p>当 <tt class="docutils literal">integer_stream</tt> 第一次被调用时，它返回一个流，其 <tt class="docutils literal">first</tt> 是序列中的第一个整数。然而，<tt class="docutils literal">integer_stream</tt> 实际上是递归的，因为这个流的 <tt class="docutils literal">compute_rest</tt> 会用递增后的参数再次调用 <tt class="docutils literal">integer_stream</tt>。我们说 <tt class="docutils literal">integer_stream</tt> 是惰性的，因为对 <tt class="docutils literal">integer_stream</tt> 的递归调用只在整数流的 <tt class="docutils literal">rest</tt> 被请求时才会发生。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">positives</span><span class="o">.</span><span class="n">first</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">positives</span><span class="o">.</span><span class="n">rest</span><span class="o">.</span><span class="n">first</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">positives</span><span class="o">.</span><span class="n">rest</span><span class="o">.</span><span class="n">rest</span>
+<span class="go">Stream(3, &lt;...&gt;)</span>
+</pre></div>
+
+<p>操纵序列的那些高阶函数——<tt class="docutils literal">map</tt> 和 <tt class="docutils literal">filter</tt>——同样适用于流，尽管它们的实现必须改变，以便惰性地应用其参数函数。函数 <tt class="docutils literal">map_stream</tt> 把一个函数映射到一个流上，并产生一个新流。局部定义的 <tt class="docutils literal">compute_rest</tt> 函数确保了每当其余部分被计算时，函数都会被映射到流的其余部分上。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">map_stream</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Stream</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">compute_rest</span><span class="p">():</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">map_stream</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">Stream</span><span class="p">(</span><span class="n">fn</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">),</span> <span class="n">compute_rest</span><span class="p">)</span>
+</pre></div>
+
+<p>通过定义一个把过滤函数应用到流的其余部分上的 <tt class="docutils literal">compute_rest</tt> 函数，可以对一个流进行过滤。如果过滤函数拒绝了流的第一个元素，其余部分会被立即计算。因为 <tt class="docutils literal">filter_stream</tt> 是递归的，其余部分可能会被计算多次，直到找到一个有效的 <tt class="docutils literal">first</tt> 元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">filter_stream</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="n">Stream</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">compute_rest</span><span class="p">():</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">filter_stream</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">fn</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">Stream</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">compute_rest</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">compute_rest</span><span class="p">()</span>
+</pre></div>
+
+<p><tt class="docutils literal">map_stream</tt> 和 <tt class="docutils literal">filter_stream</tt> 函数展示了流处理中的一个常见模式：一个局部定义的 <tt class="docutils literal">compute_rest</tt> 函数，在其余部分被计算时，递归地把处理函数应用到流的其余部分上。</p>
+<p>为了查看流的内容，我们可以把最多前 <tt class="docutils literal">k</tt> 个元素强制转换为一个 Python <tt class="docutils literal">list</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">first_k_as_list</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">first_k</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Stream</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">first_k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">first</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">s</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">rest</span><span class="p">,</span> <span class="n">k</span><span class="o">-</span><span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">first_k</span>
+</pre></div>
+
+<p>这些便利函数让我们能够用一个简单的例子来验证我们的 <tt class="docutils literal">map_stream</tt> 实现——把 3 到 7 的整数平方。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">integer_stream</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>
+<span class="go">Stream(3, &lt;...&gt;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">map_stream</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span>
+<span class="go">Stream(9, &lt;...&gt;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_k_as_list</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="go">[9, 16, 25, 36, 49]</span>
+</pre></div>
+
+<p>我们可以用 <tt class="docutils literal">filter_stream</tt> 函数，借助埃拉托斯特尼筛法（sieve of Eratosthenes）定义一个素数流：它过滤一个整数流，移除所有是其第一个元素倍数的数。通过用每个素数依次过滤，所有合数都被从流中移除。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">primes</span><span class="p">(</span><span class="n">pos_stream</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">not_divible</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">x</span> <span class="o">%</span> <span class="n">pos_stream</span><span class="o">.</span><span class="n">first</span> <span class="o">!=</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">def</span> <span class="nf">compute_rest</span><span class="p">():</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">primes</span><span class="p">(</span><span class="n">filter_stream</span><span class="p">(</span><span class="n">not_divible</span><span class="p">,</span> <span class="n">pos_stream</span><span class="o">.</span><span class="n">rest</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">Stream</span><span class="p">(</span><span class="n">pos_stream</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">compute_rest</span><span class="p">)</span>
+</pre></div>
+
+<p>通过截断 <tt class="docutils literal">primes</tt> 流，我们可以枚举素数的任意前缀。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prime_numbers</span> <span class="o">=</span> <span class="n">primes</span><span class="p">(</span><span class="n">integer_stream</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_k_as_list</span><span class="p">(</span><span class="n">prime_numbers</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="go">[2, 3, 5, 7, 11, 13, 17]</span>
+</pre></div>
+
+<p>流与迭代器的不同之处在于：流可以多次传给纯函数，并且每次都产生相同的结果。素数流不会因为被转换成列表而"被用完"。也就是说，在把流的前缀转换成列表之后，<tt class="docutils literal">prime_numbers</tt> 的 <tt class="docutils literal">first</tt> 元素仍然是 2。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prime_numbers</span><span class="o">.</span><span class="n">first</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>正如链表提供了序列抽象的一种简单实现一样，流提供了一种简单的、函数式的递归数据结构，通过使用高阶函数实现了惰性求值。</p>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/43-declarative-programming.html">
+  		4.3 声明式编程
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

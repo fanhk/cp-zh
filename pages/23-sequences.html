@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <title>2.3 序列 | Composing Programs 中文版</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="../theme/css/cp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/pytutor.css"/>
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/ui-lightness/jquery-ui-1.8.21.custom.css" />
+  <link rel="stylesheet" type="text/css" href="../theme/tutor/css/codemirror.css"  />
+  <link rel="stylesheet" type="text/css" href="../theme/coding-js/coding.css"  />
+  <script type="text/javascript" src="../theme/tutor/js/jquery-1.8.2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery-ui-1.8.24.custom.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.ba-bbq.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/jquery.jsPlumb-1.3.10-all-min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/codemirror.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/codemirror/python.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/d3.v2.min.js"></script>
+  <script type="text/javascript" src="../theme/tutor/js/pytutor.js"></script>
+  <script type="text/javascript" src="../theme/coding-js/coding.js"></script>
+  <script> var $c = new CodingJS("../theme/coding-js/"); </script>
+  <script type="text/javascript" src="../theme/js/cp.js"></script>
+</head>
+<body id="index" class="home">
+  <div class="container">
+    <div class="nav-main">
+      <div class="wrap">
+        <a class="nav-home" href=".././">
+          <span class="nav-logo">c<span class="nav-logo-compose">⚬</span>mp<span class="nav-logo-compose">⚬</span>sing pr<span class="nav-logo-compose">⚬</span>grams</span>
+        </a>
+        <ul class="nav-site">
+          <li><a href=".././">正文</a></li>
+          <li><a href="../projects.html">项目</a></li>
+          <li><a href="../tutor.html">在线解释器</a></li>
+          <li><a href="../about.html">关于</a></li>
+        </ul>
+      </div>
+    </div>
+    <section class="content wrap documentationContent">
+      <div class="nav-docs">
+	<h3>第2章：用数据构建抽象<a id="hide_contents">隐藏目录</a> </h3>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/21-introduction.html">2.1 引言</a></h3>
+				<li><a href="../pages/21-introduction.html#native-data-types">2.1.1 原生数据类型</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/22-data-abstraction.html">2.2 数据抽象</a></h3>
+				<li><a href="../pages/22-data-abstraction.html#example-rational-numbers">2.2.1 示例：有理数</a>
+				<li><a href="../pages/22-data-abstraction.html#pairs">2.2.2 序对</a>
+				<li><a href="../pages/22-data-abstraction.html#abstraction-barriers">2.2.3 抽象屏障</a>
+				<li><a href="../pages/22-data-abstraction.html#the-properties-of-data">2.2.4 数据的性质</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/23-sequences.html" class="active">2.3 序列</a></h3>
+				<li><a href="../pages/23-sequences.html#lists">2.3.1 列表</a>
+				<li><a href="../pages/23-sequences.html#sequence-iteration">2.3.2 序列迭代</a>
+				<li><a href="../pages/23-sequences.html#sequence-processing">2.3.3 序列处理</a>
+				<li><a href="../pages/23-sequences.html#sequence-abstraction">2.3.4 序列抽象</a>
+				<li><a href="../pages/23-sequences.html#strings">2.3.5 字符串</a>
+				<li><a href="../pages/23-sequences.html#trees">2.3.6 树</a>
+				<li><a href="../pages/23-sequences.html#linked-lists">2.3.7 链表</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/24-mutable-data.html">2.4 可变数据</a></h3>
+				<li><a href="../pages/24-mutable-data.html#the-object-metaphor">2.4.1 对象隐喻</a>
+				<li><a href="../pages/24-mutable-data.html#sequence-objects">2.4.2 序列对象</a>
+				<li><a href="../pages/24-mutable-data.html#dictionaries">2.4.3 字典</a>
+				<li><a href="../pages/24-mutable-data.html#local-state">2.4.4 局部状态</a>
+				<li><a href="../pages/24-mutable-data.html#the-benefits-of-non-local-assignment">2.4.5 非局部赋值的益处</a>
+				<li><a href="../pages/24-mutable-data.html#the-cost-of-non-local-assignment">2.4.6 非局部赋值的代价</a>
+				<li><a href="../pages/24-mutable-data.html#implementing-lists-and-dictionaries">2.4.7 实现列表与字典</a>
+				<li><a href="../pages/24-mutable-data.html#dispatch-dictionaries">2.4.8 调度字典</a>
+				<li><a href="../pages/24-mutable-data.html#propagating-constraints">2.4.9 约束传播</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/25-object-oriented-programming.html">2.5 面向对象编程</a></h3>
+				<li><a href="../pages/25-object-oriented-programming.html#objects-and-classes">2.5.1 对象与类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#defining-classes">2.5.2 定义类</a>
+				<li><a href="../pages/25-object-oriented-programming.html#message-passing-and-dot-expressions">2.5.3 消息传递与点表达式</a>
+				<li><a href="../pages/25-object-oriented-programming.html#class-attributes">2.5.4 类属性</a>
+				<li><a href="../pages/25-object-oriented-programming.html#inheritance">2.5.5 继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#using-inheritance">2.5.6 使用继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#multiple-inheritance">2.5.7 多重继承</a>
+				<li><a href="../pages/25-object-oriented-programming.html#the-role-of-objects">2.5.8 对象的作用</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/26-implementing-classes-and-objects.html">2.6 实现类与对象</a></h3>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#instances">2.6.1 实例</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#classes">2.6.2 类</a>
+				<li><a href="../pages/26-implementing-classes-and-objects.html#using-implemented-objects">2.6.3 使用已实现的对象</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/27-object-abstraction.html">2.7 对象抽象</a></h3>
+				<li><a href="../pages/27-object-abstraction.html#string-conversion">2.7.1 字符串转换</a>
+				<li><a href="../pages/27-object-abstraction.html#special-methods">2.7.2 特殊方法</a>
+				<li><a href="../pages/27-object-abstraction.html#multiple-representations">2.7.3 多重表示</a>
+				<li><a href="../pages/27-object-abstraction.html#generic-functions">2.7.4 泛用函数</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/28-efficiency.html">2.8 效率</a></h3>
+				<li><a href="../pages/28-efficiency.html#measuring-efficiency">2.8.1 度量效率</a>
+				<li><a href="../pages/28-efficiency.html#memoization">2.8.2 记忆化</a>
+				<li><a href="../pages/28-efficiency.html#orders-of-growth">2.8.3 增长阶</a>
+				<li><a href="../pages/28-efficiency.html#example-exponentiation">2.8.4 示例：幂运算</a>
+				<li><a href="../pages/28-efficiency.html#growth-categories">2.8.5 增长类别</a>
+		</div>
+		<div class="nav-docs-section">
+			<h3><a href="../pages/29-recursive-objects.html">2.9 递归对象</a></h3>
+				<li><a href="../pages/29-recursive-objects.html#linked-list-class">2.9.1 链表类</a>
+				<li><a href="../pages/29-recursive-objects.html#tree-class">2.9.2 树类</a>
+				<li><a href="../pages/29-recursive-objects.html#sets">2.9.3 集合</a>
+		</div>
+      </div>
+
+      <div class="inner-content">
+
+  <div class="section" id="sequences">
+<h2>2.3&nbsp;&nbsp;&nbsp;&nbsp;序列</h2>
+<p>序列是值的有序集合。序列是计算机科学中一个强大而基本的抽象。序列并不是某种特定内置类型或抽象数据表示的实例，而是若干不同类型数据所共有的一组行为。也就是说，序列有许多种，但它们都共享共同的行为。具体来说：</p>
+<p><strong>长度。</strong>序列有有限的长度。空序列的长度为 0。</p>
+<p><strong>元素选择。</strong>对于任何小于序列长度的非负整数下标，序列都有与之对应的元素；第一个元素从下标 0 开始。</p>
+<p>Python 包含若干种属于序列的原生数据类型，其中最重要的就是 <tt class="docutils literal">list</tt>（列表）。</p>
+<div class="section" id="lists">
+<h3>2.3.1&nbsp;&nbsp;&nbsp;&nbsp;列表</h3>
+<p><tt class="docutils literal">list</tt> 值是长度任意的序列。列表有一大组内置行为，以及表达这些行为的专用语法。我们已经见过求值为 <tt class="docutils literal">list</tt> 实例的列表字面值，以及求值为列表中某个值的元素选择表达式。内置的 <tt class="docutils literal">len</tt> 函数返回序列的长度。下面的 <tt class="docutils literal">digits</tt> 是一个四元素列表，下标 3 处的元素是 8。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">digits</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">digits</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">digits</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="go">8</span>
+</pre></div>
+
+<p>此外，列表可以相加，也可以与整数相乘。对序列而言，加法和乘法并不是对元素做加减乘除，而是对序列自身进行拼接与复制。也就是说，<tt class="docutils literal">operator</tt> 模块中的 <tt class="docutils literal">add</tt> 函数（以及 <tt class="docutils literal">+</tt> 运算符）会把各实参列表拼接成一个列表；<tt class="docutils literal">operator</tt> 中的 <tt class="docutils literal">mul</tt> 函数（以及 <tt class="docutils literal">*</tt> 运算符）接受一个列表和一个整数 <tt class="docutils literal">k</tt>，返回由原列表重复 <tt class="docutils literal">k</tt> 次构成的列表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span> <span class="o">+</span> <span class="n">digits</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="go">[2, 7, 1, 8, 2, 8, 1, 8, 2, 8]</span>
+</pre></div>
+
+<p>任何值都可以放进列表，包括另一个列表。元素选择可以连续应用多次，从而选中嵌套列表中深层的元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">[30, 40]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">30</span>
+</pre></div>
+
+</div>
+<div class="section" id="sequence-iteration">
+<h3>2.3.2&nbsp;&nbsp;&nbsp;&nbsp;序列迭代</h3>
+<p>在许多场合，我们希望逐一遍历序列中的元素，并对每个元素执行某种计算。这个模式如此常见，以至于 Python 专门提供了一条处理顺序数据的控制语句：<tt class="docutils literal">for</tt> 语句。</p>
+<p>考虑这样一个问题：统计某个值在序列中出现了多少次。我们可以用 <tt class="docutils literal">while</tt> 循环实现一个计数函数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">count</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Count the number of occurrences of value in sequence s."""</span>
+<span class="gp">    </span>    <span class="n">total</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">    </span>        <span class="n">index</span> <span class="o">=</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">count</span><span class="p">(</span><span class="n">digits</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>Python 的 <tt class="docutils literal">for</tt> 语句可以简化这个函数体：直接遍历元素值，完全不需要引入 <tt class="docutils literal">index</tt> 这个名字。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">count</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Count the number of occurrences of value in sequence s."""</span>
+<span class="gp">    </span>    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">elem</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">elem</span> <span class="o">==</span> <span class="n">value</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">count</span><span class="p">(</span><span class="n">digits</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+
+<p><tt class="docutils literal">for</tt> 语句由如下形式的单个子句构成：</p>
+<pre class="literal-block">
+for &lt;name&gt; in &lt;expression&gt;:
+    &lt;suite&gt;
+</pre>
+<p><tt class="docutils literal">for</tt> 语句按以下过程执行：</p>
+<ol class="arabic simple">
+<li>对头部表达式 <tt class="docutils literal">&lt;expression&gt;</tt> 求值，它必须产生一个可迭代值。</li>
+<li>按顺序对该可迭代值中的每个元素值：<ol class="upperalpha">
+<li>在当前帧中把 <tt class="docutils literal">&lt;name&gt;</tt> 绑定到该值。</li>
+<li>执行语句组 <tt class="docutils literal">&lt;suite&gt;</tt>。</li>
+</ol>
+</li>
+</ol>
+<p>这个执行过程提到了<em>可迭代值</em>（iterable value）。列表是一种序列，而序列是可迭代值，其元素按顺序被逐一考察。Python 还包含其他可迭代类型，但我们眼下先关注序列；"可迭代"的一般定义见第 4 章关于迭代器的小节。</p>
+<p>这个求值过程的一个重要推论是：<tt class="docutils literal">for</tt> 语句执行完毕后，<tt class="docutils literal">&lt;name&gt;</tt> 会被绑定到序列的最后一个元素。<tt class="docutils literal">for</tt> 循环是又一种可以由语句更新环境的方式。</p>
+<p><strong>序列解包。</strong>程序中常见的模式是：一个序列的每个元素本身也是序列，而且长度固定。<tt class="docutils literal">for</tt> 语句的头部可以包含多个名称，把每个元素序列"解包"成各自的元素。例如，我们可能有一个由双元素列表组成的列表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span>
+</pre></div>
+
+<p>并且想找出其中首尾元素相同的序对有多少个。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">same_count</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+
+<p>下面这条 <tt class="docutils literal">for</tt> 语句在头部使用两个名称，分别把每个序对的第一个和第二个元素绑定到 <tt class="docutils literal">x</tt> 和 <tt class="docutils literal">y</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">y</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">same_count</span> <span class="o">=</span> <span class="n">same_count</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">same_count</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>这种把多个名称绑定到定长序列中多个值的模式称为<em>序列解包</em>；它与赋值语句中把多个名称绑定到多个值是同一个模式。</p>
+<p><strong>Range。</strong><tt class="docutils literal">range</tt> 是 Python 中另一种内置的序列类型，表示一个整数范围。range 用 <tt class="docutils literal">range</tt> 创建，接受两个整数实参：起始数字，以及期望范围中最后一个数字再往后一个的数字。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 包含 1，但不包含 10</span>
+<span class="go">range(1, 10)</span>
+</pre></div>
+
+<p>对 range 调用 <tt class="docutils literal">list</tt> 构造器，会得到一个与 range 元素相同的列表，方便查看其中的元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="go">[5, 6, 7]</span>
+</pre></div>
+
+<p>如果只给一个实参，它会被解释为从 0 开始的范围的"末尾再往后一个"的值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="go">[0, 1, 2, 3]</span>
+</pre></div>
+
+<p>range 常出现在 <tt class="docutils literal">for</tt> 头部的表达式中，用来指定语句组应执行的次数：如果语句组中用不到这个名称，常见的约定是在 <tt class="docutils literal">for</tt> 头部使用单个下划线字符作为名称：</p>
+<pre class="literal-block">
+&gt;&gt;&gt; for _ in range(3):
+        print('Go Bears!')
+
+Go Bears!
+Go Bears!
+Go Bears!
+</pre>
+<p>对解释器来说，这个下划线不过是环境中的又一个名称，但在程序员之间它有一个约定俗成的含义：这个名称不会出现在之后的任何表达式中。</p>
+</div>
+<div class="section" id="sequence-processing">
+<h3>2.3.3&nbsp;&nbsp;&nbsp;&nbsp;序列处理</h3>
+<p>序列是如此常见的一种复合数据形式，以至于整个程序常常围绕这单一抽象来组织。输入和输出都是序列的模块化组件可以自由组合，完成数据处理；把一连串简单而专注的序列处理操作串成流水线，就能定义出复杂的组件。</p>
+<p><strong>列表推导式。</strong>许多序列处理操作都可以表达为：对序列中每个元素求值一个固定的表达式，并把结果值收集到一个结果序列中。在 Python 中，列表推导式（list comprehension）就是执行这种计算的表达式。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">odds</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">odds</span><span class="p">]</span>
+<span class="go">[2, 4, 6, 8, 10]</span>
+</pre></div>
+
+<p>上面的 <tt class="docutils literal">for</tt> 关键字并不属于 <tt class="docutils literal">for</tt> 语句，而是列表推导式的一部分，因为它出现在方括号之内。子表达式 <tt class="docutils literal">x+1</tt> 在 <tt class="docutils literal">x</tt> 依次绑定到 <tt class="docutils literal">odds</tt> 的每个元素时求值，结果值被收集成一个列表。</p>
+<p>另一个常见的序列处理操作是选出满足某个条件的值构成的子集。列表推导式同样可以表达这个模式，例如选出 <tt class="docutils literal">odds</span> 中所有能整除 <tt class="docutils literal">25</tt> 的元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">odds</span> <span class="k">if</span> <span class="mi">25</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="go">[1, 5]</span>
+</pre></div>
+
+<p>列表推导式的一般形式是：</p>
+<pre class="literal-block">
+[&lt;map expression&gt; for &lt;name&gt; in &lt;sequence expression&gt; if &lt;filter expression&gt;]
+</pre>
+<p>要对列表推导式求值，Python 先求值 <tt class="docutils literal">&lt;sequence expression&gt;</tt>（序列表达式），它必须返回一个可迭代值。然后按顺序对每个元素：把元素值绑定到 <tt class="docutils literal">&lt;name&gt;</tt>，求值过滤表达式，若结果为真值，则求值映射表达式。映射表达式的值被收集成一个列表。</p>
+<p><strong>聚合。</strong>序列处理中第三种常见模式是把序列中的所有值聚合成单个值。内置函数 <tt class="docutils literal">sum</tt>、<tt class="docutils literal">min</tt>、<tt class="docutils literal">max</tt> 都是聚合函数的例子。</p>
+<p>把"对每个元素求值表达式""选择元素子集""聚合元素"这三种模式组合起来，我们就能用序列处理的方法来解决问题。</p>
+<p>完全数（perfect number）是等于其所有约数之和的正整数。<tt class="docutils literal">n</tt> 的约数是那些小于 <tt class="docutils literal">n</tt> 且能整除 <tt class="docutils literal">n</tt> 的正整数。列出 <tt class="docutils literal">n</tt> 的约数可以用列表推导式表达。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">divisors</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="go">[1, 2]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">divisors</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="go">[1, 2, 3, 4, 6]</span>
+</pre></div>
+
+<p>利用 <tt class="docutils literal">divisors</tt>，我们可以再用一个列表推导式算出 1 到 1000 之间的所有完全数。（1 通常也被当作完全数，但按我们对 <tt class="docutils literal">divisors</tt> 的定义它并不满足。）</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span> <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">==</span> <span class="n">n</span><span class="p">]</span>
+<span class="go">[6, 28, 496]</span>
+</pre></div>
+
+<p>我们还可以复用 <tt class="docutils literal">divisors</tt> 的定义来解决另一个问题：给定面积，求整数边长矩形的最小周长。矩形的面积等于高乘以宽。因此，给定面积和高，我们可以算出宽。我们可以断言宽和高都能整除面积，以确保边长是整数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">width</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">area</span> <span class="o">%</span> <span class="n">height</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">area</span> <span class="o">//</span> <span class="n">height</span>
+</pre></div>
+
+<p>矩形的周长是各边长之和。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">perimeter</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">height</span>
+</pre></div>
+
+<p>整数边长矩形的高必须是其面积的约数。考察所有可能的高，就能算出最小周长。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">minimum_perimeter</span><span class="p">(</span><span class="n">area</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">heights</span> <span class="o">=</span> <span class="n">divisors</span><span class="p">(</span><span class="n">area</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">perimeters</span> <span class="o">=</span> <span class="p">[</span><span class="n">perimeter</span><span class="p">(</span><span class="n">width</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">heights</span><span class="p">]</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">perimeters</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">area</span> <span class="o">=</span> <span class="mi">80</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">width</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="go">16</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">perimeter</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="go">42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">perimeter</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="go">36</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">minimum_perimeter</span><span class="p">(</span><span class="n">area</span><span class="p">)</span>
+<span class="go">36</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">minimum_perimeter</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)]</span>
+<span class="go">[4, 6, 8, 8, 12, 10, 16, 12, 12]</span>
+</pre></div>
+
+<p><strong>高阶函数。</strong>我们在序列处理中观察到的这些常见模式，可以用高阶函数来表达。首先，"对序列中每个元素求值一个表达式"可以表达为"对每个元素应用一个函数"。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">apply_to_all</span><span class="p">(</span><span class="n">map_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="n">map_fn</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+</pre></div>
+
+<p>"只保留使某表达式为真的元素"也可以表达为对每个元素应用一个函数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">keep_if</span><span class="p">(</span><span class="n">filter_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span> <span class="k">if</span> <span class="n">filter_fn</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
+</pre></div>
+
+<p>最后，许多形式的聚合都可以表达为：把一个双参函数反复应用到"到目前为止的归约值"和"每个元素"上。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">reduce</span><span class="p">(</span><span class="n">reduce_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">initial</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">reduced</span> <span class="o">=</span> <span class="n">initial</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">reduced</span> <span class="o">=</span> <span class="n">reduce_fn</span><span class="p">(</span><span class="n">reduced</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">reduced</span>
+</pre></div>
+
+<p>例如，可以用 <tt class="docutils literal">reduce</tt> 把序列中所有元素乘起来。用 <tt class="docutils literal">mul</tt> 作 <tt class="docutils literal">reduce_fn</tt>、1 作 <tt class="docutils literal">initial</tt> 值，<tt class="docutils literal">reduce</tt> 就能把一串数字连乘。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">reduce</span><span class="p">(</span><span class="n">mul</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">64</span>
+</pre></div>
+
+<p>我们同样可以用这些高阶函数来寻找完全数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">divisors_of</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">divides_n</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">n</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">keep_if</span><span class="p">(</span><span class="n">divides_n</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">divisors_of</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="go">[1, 2, 3, 4, 6]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">operator</span> <span class="kn">import</span> <span class="n">add</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">sum_of_divisors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="n">divisors_of</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">perfect</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">sum_of_divisors</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">n</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">keep_if</span><span class="p">(</span><span class="n">perfect</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span>
+<span class="go">[1, 6, 28, 496]</span>
+</pre></div>
+
+<p><strong>惯用名称。</strong>在计算机科学社区中，<tt class="docutils literal">apply_to_all</tt> 更常见的名字是 <tt class="docutils literal">map</tt>，<tt class="docutils literal">keep_if</tt> 更常见的名字是 <tt class="docutils literal">filter</tt>。在 Python 中，内置的 <tt class="docutils literal">map</tt> 和 <tt class="docutils literal">filter</tt> 是这些函数的推广，它们不返回列表，第 4 章会讨论。上面的定义等价于对内置 <tt class="docutils literal">map</tt> 和 <tt class="docutils literal">filter</tt> 调用的结果再应用 <tt class="docutils literal">list</tt> 构造器。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">apply_to_all</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">map_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">map_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">keep_if</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">filter_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="n">filter_fn</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+</pre></div>
+
+<p><tt class="docutils literal">reduce</tt> 函数内置于 Python 标准库的 <tt class="docutils literal">functools</tt> 模块中。在这个版本中，<tt class="docutils literal">initial</tt> 实参是可选的。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">reduce</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">operator</span> <span class="kn">import</span> <span class="n">mul</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">product</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">mul</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">product</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="go">120</span>
+</pre></div>
+
+<p>在 Python 程序中，列表推导式比高阶函数更常用，但这两种序列处理的方式都被广泛使用。</p>
+</div>
+<div class="section" id="sequence-abstraction">
+<h3>2.3.4&nbsp;&nbsp;&nbsp;&nbsp;序列抽象</h3>
+<p>我们已经介绍了两种满足序列抽象的原生数据类型：列表和 range。两者都满足本节开头描述的条件：长度和元素选择。Python 还包含另外两种扩展了序列抽象的行为。</p>
+<p><strong>成员判断。</strong>可以使用 <tt class="docutils literal">in</tt> 和 <tt class="docutils literal">not in</tt> 运算符来测试一个值是否属于某个序列。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">digits</span>
+<span class="go">[1, 8, 2, 8]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="ow">in</span> <span class="n">digits</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">1828</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">digits</span>
+<span class="go">True</span>
+</pre></div>
+
+<p><strong>切片。</strong>序列可以从中切取出子序列。切片是一个整数区间，用一对用冒号分隔的整数表示。和元素选择一样，切片也可以表示为表达式，或使用 <tt class="docutils literal">operator</tt> 中的 <tt class="docutils literal">slice</tt> 函数。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">digits</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+<span class="go">[1, 8]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">digits</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="go">[8, 2, 8]</span>
+</pre></div>
+
+<p>枚举这些额外的行为——长度、元素选择、成员判断和切片——让我们有了极大的自由度去指定什么样的数据应当算作序列，只要我们还保留规则来判定哪种行为属于哪些类型。具有这些行为的数据类型称为<em>序列类型</em>。</p>
+<p>序列抽象是如此无处不在，以至于在编程的丰富生态中无处不在。我们在 2.3.1 节中探讨的列表就是它的具体实例。</p>
+</div>
+<div class="section" id="strings">
+<h3>2.3.5&nbsp;&nbsp;&nbsp;&nbsp;字符串</h3>
+<p>字符串是语言的基本组成部分。没有字符串，就没有互联网和万维网。数据库、文档乃至 DNA 序列都可以用字符串表示。Python 中的原生字符串类型称为 <tt class="docutils literal">str</tt>，它满足序列抽象：它有长度，也支持元素选择。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">city</span> <span class="o">=</span> <span class="s1">'Berkeley'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">city</span><span class="p">)</span>
+<span class="go">8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">city</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="go">'k'</span>
+</pre></div>
+
+<p>字符串的元素本身就是字符串，而且每个只包含单个字符。字符是字母表中的任何一个字母（大小写）、数字或标点符号。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'here'</span> <span class="o">+</span> <span class="s2">"there"</span>
+<span class="go">'herethere'</span>
+</pre></div>
+
+<p>字符串也可以用单引号或双引号分隔，两者等效。和序列一样，字符串可以相加和相乘。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s2">"Go "</span> <span class="o">+</span> <span class="s2">"Bears"</span>
+<span class="go">'Go Bears'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"Go "</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="go">'Go Go Go '</span>
+</pre></div>
+
+<p><strong>成员判断。</strong>字符串的 <tt class="docutils literal">in</tt> 运算符与序列略有不同：它检查的是子串，而不是单个字符元素。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'here'</span> <span class="ow">in</span> <span class="s2">"Where's Waldo?"</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'here'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">"Where's Waldo?"</span>
+<span class="go">False</span>
+</pre></div>
+
+<p><strong>多行字面值。</strong>字符串不限于单行。三引号（三个连续的单引号或双引号）可以分隔跨越多行的字符串字面值。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s2">"""Zen of Python</span>
+<span class="go">... Readability counts.</span>
+<span class="go">... Special cases aren't special enough to break the rules."""</span>
+<span class="go">'Zen of Python\nReadability counts.\nSpecial cases aren\'t special enough to break the rules.'</span>
+</pre></div>
+
+<p>请注意上面打印输出中嵌入的 <tt class="docutils literal">\n</tt> 字符序列。它表示换行，是一个编码为两个字符的单个字符。转义序列以反斜杠开头，用于表示特殊字符或动作。Python 文档包含<a class="reference external" href="http://docs.python.org/py3k/reference/lexical_analysis.html#strings">字符串字面值可用转义序列的完整列表</a>。</p>
+<p><strong>字符串强制转换。</strong>可以通过对任何对象调用 <tt class="docutils literal">str</tt> 构造函数来创建它的字符串表示。Python 的这一特性充分利用了这样一个事实：所有数据都能以某种方式用文本表示。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s1">' is an element of '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">digits</span><span class="p">)</span>
+<span class="go">'2 is an element of [1, 8, 2, 8]'</span>
+</pre></div>
+
+<p><strong>方法。</strong>字符串在 Python 中的行为与列表显著不同，因为它们实现了几十种只在字符串上有意义的有用行为。这些行为称为<em>方法</em>。在第 2.5 节中我们将介绍对象与方法的一般话题；眼下我们只观察几个例子。像 <tt class="docutils literal">upper</tt>、<tt class="docutils literal">lower</tt>、<tt class="docutils literal">swapcase</tt>、<tt class="docutils literal">title</tt> 和 <tt class="docutils literal">capitalize</tt> 这样的方法，可以创建原字符串的变体。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'curl'</span><span class="o">.</span><span class="n">swapcase</span><span class="p">()</span>
+<span class="go">'CURL'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'curl'</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="go">'CURL'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'curl'</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="go">'Curl'</span>
+</pre></div>
+
+<p>像 <tt class="docutils literal">split</tt>、<tt class="docutils literal">join</tt>、<tt class="docutils literal">replace</tt> 这样的方法，对操纵文本尤其有用。方法的完整列表见 <a class="reference external" href="http://docs.python.org/py3k/library/stdtypes.html#string-methods">Python 文档</a>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s2">"Shakespeare"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"speare"</span><span class="p">,</span> <span class="s2">"me"</span><span class="p">)</span>
+<span class="go">'Shakeme'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"Globe Theatre"</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="go">['Globe', 'Theatre']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"but soft what light through yonder window breaks"</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="go">['but', 'soft', 'what', 'light', 'through', 'yonder', 'window', 'breaks']</span>
+</pre></div>
+
+</div>
+<div class="section" id="trees">
+<h3>2.3.6&nbsp;&nbsp;&nbsp;&nbsp;树</h3>
+<p>能够把列表用作其他列表的元素，为我们的编程语言提供了一种新的组合手段。这种能力被称为数据类型的<em>闭包性质</em>（closure property）。一般来说，如果某种组合数据值的方法，其组合结果本身还能用同样的方法再组合，那么这个方法就具有闭包性质。闭包是任何组合手段之威力的关键，因为它允许我们创建层次结构——由部分构成、部分本身又由部分构成的结构，依此类推。</p>
+<p>我们可以在环境图中用<em>盒与指针</em>（box-and-pointer）记号把列表可视化。列表被描绘为相邻的方框，方框中装着列表的各个元素。数字、字符串、布尔值和 <tt class="docutils literal">None</tt> 这样的原始值直接出现在元素方框之内；复合值（如函数值和其他列表）则用箭头表示。</p>
+
+<div class="example" data-output="False" data-showallframelabels="True" data-step="-1" id="example_0" style="">
+one_two = [1, 2]
+nested = [[1, 2], [],
+          [[3, False, None],
+           [4, lambda: 5]]]
+</div>
+<script type="text/javascript">
+var example_0_trace = {"code": "one_two = [1, 2]\nnested = [[1, 2], [],\n          [[3, False, None],\n           [4, lambda: 5]]]", "trace": [{"event": "step_line", "func_name": "<module>", "globals": {}, "heap": {}, "line": 1, "ordered_globals": [], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"one_two": ["REF", 1]}, "heap": {"1": ["LIST", 1, 2]}, "line": 2, "ordered_globals": ["one_two"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"one_two": ["REF", 1]}, "heap": {"1": ["LIST", 1, 2]}, "line": 3, "ordered_globals": ["one_two"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"one_two": ["REF", 1]}, "heap": {"1": ["LIST", 1, 2]}, "line": 4, "ordered_globals": ["one_two"], "stack_to_render": [], "stdout": ""}, {"event": "return", "func_name": "<module>", "globals": {"nested": ["REF", 2], "one_two": ["REF", 1]}, "heap": {"1": ["LIST", 1, 2], "2": ["LIST", ["REF", 3], ["REF", 4], ["REF", 5]], "3": ["LIST", 1, 2], "4": ["LIST"], "5": ["LIST", ["REF", 6], ["REF", 7]], "6": ["LIST", 3, false, null], "7": ["LIST", 4, ["REF", 8]], "8": ["FUNCTION", "<lambda>() <line 4>", null]}, "line": 4, "ordered_globals": ["one_two", "nested"], "stack_to_render": [], "stdout": ""}]}</script>
+<p>在列表中嵌套列表会带来复杂性。<em>树</em>是一种基本的数据抽象，它对层次值的结构与操纵方式施加了规整性。</p>
+<p><em>树</em>是一个带有根标签和一组分支的复合值。树中的每个分支本身也是一棵树。没有任何分支的树称为<em>叶子</em>。一棵树中所包含的任何树都称为该树的<em>子树</em>（比如某个分支的分支）。每个子树的根称为树中的一个<em>节点</em>。</p>
+<p>树的数据抽象由构造器 <tt class="docutils literal">tree</tt> 和选择器 <tt class="docutils literal">label</tt> 与 <tt class="docutils literal">branches</tt> 组成。我们从简化版本开始。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">tree</span><span class="p">(</span><span class="n">root_label</span><span class="p">,</span> <span class="n">branches</span><span class="o">=</span><span class="p">[]):</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">branch</span> <span class="ow">in</span> <span class="n">branches</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">assert</span> <span class="n">is_tree</span><span class="p">(</span><span class="n">branch</span><span class="p">),</span> <span class="s1">'branches must be trees'</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="n">root_label</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">branches</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">label</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">tree</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">branches</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">tree</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+</pre></div>
+
+<p>只有当一棵树具有根标签且所有分支也都是树时，它才是良构的。<tt class="docutils literal">is_tree</tt> 函数在 <tt class="docutils literal">tree</tt> 函数中被应用，用来验证所有分支是否都是树。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">is_tree</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">list</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="kc">False</span>
+<span class="gp">    </span>    <span class="k">for</span> <span class="n">branch</span> <span class="ow">in</span> <span class="n">branches</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_tree</span><span class="p">(</span><span class="n">branch</span><span class="p">):</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="kc">False</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="kc">True</span>
+</pre></div>
+
+<p>判断叶子可以用谓词 <tt class="docutils literal">is_leaf</tt>，它检查一棵树是否有分支。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">is_leaf</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="ow">not</span> <span class="n">branches</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
+</pre></div>
+
+<p>树可以通过嵌套表达式来构造。下面这棵树 <tt class="docutils literal">t</tt> 的根标签为 3，有两个分支。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">tree</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="n">tree</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">tree</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="n">tree</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">tree</span><span class="p">(</span><span class="mi">1</span><span class="p">)])])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span>
+<span class="go">[3, [1], [2, [1], [1]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">branches</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">[[1], [2, [1], [1]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label</span><span class="p">(</span><span class="n">branches</span><span class="p">(</span><span class="n">t</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">is_leaf</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">is_leaf</span><span class="p">(</span><span class="n">branches</span><span class="p">(</span><span class="n">t</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">True</span>
+</pre></div>
+
+<p><strong>树递归函数</strong>也可用于构造树。例如，斐波那契数列的第 n 项有树递归的定义：第 n 个斐波那契数是第 <tt class="docutils literal"><span class="pre">n-1</span></tt> 个与第 <tt class="docutils literal"><span class="pre">n-2</span></tt> 个之和。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+
+<p>计算斐波那契数的树递归过程可以展开成一棵树。每个非叶子节点对其两个分支调用 <tt class="docutils literal">fib</tt> 函数。这个结构可以表示为树，其中叶子节点的标签是斐波那契数，非叶子节点的标签是计算过程。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">fib_tree</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">fib_tree</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">),</span> <span class="n">fib_tree</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span><span class="p">(</span><span class="n">label</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">+</span> <span class="n">label</span><span class="p">(</span><span class="n">right</span><span class="p">),</span> <span class="p">[</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">])</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib_tree</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">[3, [1, [0], [1]], [2, [1], [1, [0], [1]]]]</span>
+</pre></div>
+
+<p>树递归函数与树本身紧密相关：处理树的函数往往也是树递归的。<tt class="docutils literal">count_leaves</tt> 函数统计一棵树中叶子的数量。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">count_leaves</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">is_leaf</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">branch_counts</span> <span class="o">=</span> <span class="p">[</span><span class="n">count_leaves</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">branches</span><span class="p">(</span><span class="n">tree</span><span class="p">)]</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">branch_counts</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">count_leaves</span><span class="p">(</span><span class="n">fib_tree</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">8</span>
+</pre></div>
+
+<p><strong>划分树。</strong>树还可用于表示整数的划分。一棵 <tt class="docutils literal">n</tt> 使用不超过 <tt class="docutils literal">m</tt> 的部分的划分树是一棵二叉树（两个分支），它把计算 <tt class="docutils literal">count_partitions</tt> 时的各种选择表示为一棵树。非叶子节点的标签是 <tt class="docutils literal">m</tt>。左子树的标签是使用一个大小为 <tt class="docutils literal">m</tt> 的部分的所有划分，右子树则是使用不超过 <tt class="docutils literal"><span class="pre">m-1</span></tt> 的部分的划分。叶子的标签是 <tt class="docutils literal">True</tt>（如果到达叶子时 <tt class="docutils literal">n</tt> 恰好为 0），或 <tt class="docutils literal">False</tt>。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">partition_tree</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a partition tree of n using parts of up to m."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">left</span> <span class="o">=</span> <span class="n">partition_tree</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">right</span> <span class="o">=</span> <span class="n">partition_tree</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="p">[</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">])</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">partition_tree</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">[2, [0, [True], [False]], [1, [1, [0, [True], [False]], [False]], [False]]]</span>
+</pre></div>
+
+<p>把划分树的片段打印出来，可以看清这个计算过程的结构。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">print_parts</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">partition</span><span class="o">=</span><span class="p">[]):</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">is_leaf</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">label</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>            <span class="nb">print</span><span class="p">(</span><span class="s1">' + '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">partition</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">m</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">label</span><span class="p">(</span><span class="n">tree</span><span class="p">))</span>
+<span class="gp">    </span>        <span class="n">print_parts</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">partition</span> <span class="o">+</span> <span class="p">[</span><span class="n">m</span><span class="p">])</span>
+<span class="gp">    </span>        <span class="n">print_parts</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">partition</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">print_parts</span><span class="p">(</span><span class="n">partition_tree</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="go">4 + 2</span>
+<span class="go">4 + 1 + 1</span>
+<span class="go">3 + 3</span>
+<span class="go">3 + 2 + 1</span>
+<span class="go">3 + 1 + 1 + 1</span>
+<span class="go">2 + 2 + 2</span>
+<span class="go">2 + 2 + 1 + 1</span>
+<span class="go">2 + 1 + 1 + 1 + 1</span>
+<span class="go">1 + 1 + 1 + 1 + 1 + 1</span>
+</pre></div>
+
+<p>切片也可以用于树的分支。例如，我们可能想对树的分支数加以限制。二叉树要么是叶子，要么至多有两个分支。一种称为<em>二叉化</em>的常见树变换，通过把相邻的分支组合在一起，从原来的树计算出一棵二叉树。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">right_binarize</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Construct a right-branching binary tree."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">is_leaf</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">tree</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">tree</span> <span class="o">=</span> <span class="p">[</span><span class="n">tree</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tree</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="n">right_binarize</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">tree</span><span class="p">]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">right_binarize</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>
+<span class="go">[1, [2, [3, [4, [5, [6, [7]]]]]]]</span>
+</pre></div>
+
+</div>
+<div class="section" id="linked-lists">
+<h3>2.3.7&nbsp;&nbsp;&nbsp;&nbsp;链表</h3>
+<p>到目前为止，我们只使用原生类型来表示序列。然而，我们也可以开发不内置于 Python 的序列表示。用嵌套的对子来构造序列，一种常见的表示称为<em>链表</em>（linked list）。下面的环境图展示了包含 1、2、3、4 的四元素序列的链表表示。</p>
+
+<div class="example" data-output="False" data-showallframelabels="True" data-step="-1" id="example_1" style="">
+four = [1, [2, [3, [4, 'empty']]]]
+</div>
+<script type="text/javascript">
+var example_1_trace = {"code": "four = [1, [2, [3, [4, 'empty']]]]", "trace": [{"event": "step_line", "func_name": "<module>", "globals": {}, "heap": {}, "line": 1, "ordered_globals": [], "stack_to_render": [], "stdout": ""}, {"event": "return", "func_name": "<module>", "globals": {"four": ["REF", 1]}, "heap": {"1": ["LIST", 1, ["REF", 2]], "2": ["LIST", 2, ["REF", 3]], "3": ["LIST", 3, ["REF", 4]], "4": ["LIST", 4, "empty"]}, "line": 1, "ordered_globals": ["four"], "stack_to_render": [], "stdout": ""}]}</script>
+<p>链表是一个对子，其中包含序列的第一个元素（本例中是 1）和序列的其余部分（本例中是 2、3、4 的表示）。第二个元素本身也是一个链表。最内层的那个只含 4 的链表，其余部分是 <tt class="docutils literal">'empty'</tt>——一个表示空链表的值。</p>
+<p>链表具有递归结构：链表的其余部分要么是一个链表，要么是 <tt class="docutils literal">'empty'</tt>。我们可以定义一个抽象数据表示来验证、构造和选取链表的各个组成部分。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">empty</span> <span class="o">=</span> <span class="s1">'empty'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""s is a linked list if it is empty or a (first, rest) pair."""</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">s</span> <span class="o">==</span> <span class="n">empty</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">link</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">rest</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Construct a linked list from its first element and the rest."""</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">is_link</span><span class="p">(</span><span class="n">rest</span><span class="p">),</span> <span class="s2">"rest must be a linked list."</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="p">[</span><span class="n">first</span><span class="p">,</span> <span class="n">rest</span><span class="p">]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">first</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return the first element of a linked list s."""</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"first only applies to linked lists."</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">s</span> <span class="o">!=</span> <span class="n">empty</span><span class="p">,</span> <span class="s2">"empty linked list has no first element."</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">rest</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return the rest of the elements of a linked list s."""</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"rest only applies to linked lists."</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">s</span> <span class="o">!=</span> <span class="n">empty</span><span class="p">,</span> <span class="s2">"empty linked list has no rest."</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+
+<p>上面，<tt class="docutils literal">link</tt> 是构造器，<tt class="docutils literal">first</tt> 和 <tt class="docutils literal">rest</tt> 是链表抽象数据表示的选择器。链表的行为条件是：与对子一样，它的构造器和选择器互为逆函数。</p>
+<ul class="simple">
+<li>如果链表 <tt class="docutils literal">s</tt> 由第一个元素 <tt class="docutils literal">f</tt> 和链表 <tt class="docutils literal">r</tt> 构造而成，那么 <tt class="docutils literal">first(s)</tt> 返回 <tt class="docutils literal">f</tt>，<tt class="docutils literal">rest(s)</tt> 返回 <tt class="docutils literal">r</tt>。</li>
+</ul>
+<p>我们可以用构造器和选择器来操纵链表。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">four</span> <span class="o">=</span> <span class="n">link</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">link</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">link</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">link</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">empty</span><span class="p">))))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first</span><span class="p">(</span><span class="n">four</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rest</span><span class="p">(</span><span class="n">four</span><span class="p">)</span>
+<span class="go">[2, [3, [4, 'empty']]]</span>
+</pre></div>
+
+<p>我们对这类抽象数据的实现使用了对子，即双元素的 <tt class="docutils literal">list</tt> 值。值得注意的是，我们此前也能用函数来实现对子，而链表可以用任意对子实现，因此我们也可以只用函数来实现链表。</p>
+<p>链表可以按顺序存储一列值，但我们还没有证明它满足序列抽象。利用我们定义的抽象数据表示，可以实现刻画序列的两种行为：长度和元素选择。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">len_link</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return the length of linked list s."""</span>
+<span class="gp">    </span>    <span class="n">length</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="n">s</span> <span class="o">!=</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">s</span><span class="p">,</span> <span class="n">length</span> <span class="o">=</span> <span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">length</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">length</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">getitem_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return the element at index i of linked list s."""</span>
+<span class="gp">    </span>    <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">s</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</pre></div>
+
+<p>现在，我们可以用这些函数把链表当作序列来操纵。（我们还不能使用内置的 <tt class="docutils literal">len</tt> 函数、元素选择语法或 <tt class="docutils literal">for</tt> 语句，但很快就可以了。）</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">len_link</span><span class="p">(</span><span class="n">four</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">getitem_link</span><span class="p">(</span><span class="n">four</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>下面这组环境图展示了 <tt class="docutils literal">getitem_link</tt> 在链表中查找下标 1 处的元素 2 的迭代过程。下图中，我们用 Python 原始值定义了链表 <tt class="docutils literal">four</tt> 以简化图示。这个实现选择违反了抽象屏障，但它让我们更容易审视本例的计算过程。</p>
+
+<div class="example" data-output="False" data-showallframelabels="True" data-step="4" id="example_2" style="">
+def first(s):
+    return s[0]
+def rest(s):
+    return s[1]
+
+def getitem_link(s, i):
+    while i &gt; 0:
+        s, i = rest(s), i - 1
+    return first(s)
+
+four = [1, [2, [3, [4, 'empty']]]]
+getitem_link(four, 1)
+</div>
+<script type="text/javascript">
+var example_2_trace = {"code": "def first(s):\n    return s[0]\ndef rest(s):\n    return s[1]\n\ndef getitem_link(s, i):\n    while i > 0:\n        s, i = rest(s), i - 1\n    return first(s)\n\nfour = [1, [2, [3, [4, 'empty']]]]\ngetitem_link(four, 1)", "trace": [{"event": "step_line", "func_name": "<module>", "globals": {}, "heap": {}, "line": 1, "ordered_globals": [], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1]}, "heap": {"1": ["FUNCTION", "first(s)", null]}, "line": 3, "ordered_globals": ["first"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null]}, "line": 6, "ordered_globals": ["first", "rest"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null]}, "line": 11, "ordered_globals": ["first", "rest", "getitem_link"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [], "stdout": ""}, {"event": "call", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 6, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 8, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "call", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 3, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "return", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "call", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 1, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "step_line", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}, {"event": "return", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1_z"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}]}</script>
+<p>首先，函数 <tt class="docutils literal">getitem_link</tt> 被调用，创建一个局部帧。</p>
+
+<div class="example" data-output="False" data-showallframelabels="True" data-step="5" id="example_3" style="">
+def first(s):
+    return s[0]
+def rest(s):
+    return s[1]
+
+def getitem_link(s, i):
+    while i &gt; 0:
+        s, i = rest(s), i - 1
+    return first(s)
+
+four = [1, [2, [3, [4, 'empty']]]]
+getitem_link(four, 1)
+</div>
+<script type="text/javascript">
+var example_3_trace = {"code": "def first(s):\n    return s[0]\ndef rest(s):\n    return s[1]\n\ndef getitem_link(s, i):\n    while i > 0:\n        s, i = rest(s), i - 1\n    return first(s)\n\nfour = [1, [2, [3, [4, 'empty']]]]\ngetitem_link(four, 1)", "trace": [{"event": "step_line", "func_name": "<module>", "globals": {}, "heap": {}, "line": 1, "ordered_globals": [], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1]}, "heap": {"1": ["FUNCTION", "first(s)", null]}, "line": 3, "ordered_globals": ["first"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null]}, "line": 6, "ordered_globals": ["first", "rest"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null]}, "line": 11, "ordered_globals": ["first", "rest", "getitem_link"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [], "stdout": ""}, {"event": "call", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 6, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 8, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "call", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 3, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "return", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "call", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 1, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "step_line", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}, {"event": "return", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1_z"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}]}</script>
+<p><tt class="docutils literal">while</tt> 头部的表达式求值为真，于是 <tt class="docutils literal">while</tt> 语句组中的赋值语句被执行。函数 <tt class="docutils literal">rest</tt> 返回从 2 开始的子列表。</p>
+
+<div class="example" data-output="False" data-showallframelabels="True" data-step="8" id="example_4" style="">
+def first(s):
+    return s[0]
+def rest(s):
+    return s[1]
+
+def getitem_link(s, i):
+    while i &gt; 0:
+        s, i = rest(s), i - 1
+    return first(s)
+
+four = [1, [2, [3, [4, 'empty']]]]
+getitem_link(four, 1)
+</div>
+<script type="text/javascript">
+var example_4_trace = {"code": "def first(s):\n    return s[0]\ndef rest(s):\n    return s[1]\n\ndef getitem_link(s, i):\n    while i > 0:\n        s, i = rest(s), i - 1\n    return first(s)\n\nfour = [1, [2, [3, [4, 'empty']]]]\ngetitem_link(four, 1)", "trace": [{"event": "step_line", "func_name": "<module>", "globals": {}, "heap": {}, "line": 1, "ordered_globals": [], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1]}, "heap": {"1": ["FUNCTION", "first(s)", null]}, "line": 3, "ordered_globals": ["first"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null]}, "line": 6, "ordered_globals": ["first", "rest"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null]}, "line": 11, "ordered_globals": ["first", "rest", "getitem_link"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [], "stdout": ""}, {"event": "call", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 6, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 8, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "call", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 3, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "return", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "call", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 1, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "step_line", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}, {"event": "return", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1_z"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}]}</script>
+<p>接下来，局部名字 <tt class="docutils literal">s</tt> 将被更新为指向以原列表第二个元素开头的那个子列表。此时求值 <tt class="docutils literal">while</tt> 头部表达式得到假值，于是 Python 求值 <tt class="docutils literal">getitem_link</tt> 最后一行 return 语句中的表达式。</p>
+
+<div class="example" data-output="False" data-showallframelabels="True" data-step="12" id="example_5" style="">
+def first(s):
+    return s[0]
+def rest(s):
+    return s[1]
+
+def getitem_link(s, i):
+    while i &gt; 0:
+        s, i = rest(s), i - 1
+    return first(s)
+
+four = [1, [2, [3, [4, 'empty']]]]
+getitem_link(four, 1)
+</div>
+<script type="text/javascript">
+var example_5_trace = {"code": "def first(s):\n    return s[0]\ndef rest(s):\n    return s[1]\n\ndef getitem_link(s, i):\n    while i > 0:\n        s, i = rest(s), i - 1\n    return first(s)\n\nfour = [1, [2, [3, [4, 'empty']]]]\ngetitem_link(four, 1)", "trace": [{"event": "step_line", "func_name": "<module>", "globals": {}, "heap": {}, "line": 1, "ordered_globals": [], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1]}, "heap": {"1": ["FUNCTION", "first(s)", null]}, "line": 3, "ordered_globals": ["first"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null]}, "line": 6, "ordered_globals": ["first", "rest"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null]}, "line": 11, "ordered_globals": ["first", "rest", "getitem_link"], "stack_to_render": [], "stdout": ""}, {"event": "step_line", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [], "stdout": ""}, {"event": "call", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 6, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 8, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}], "stdout": ""}, {"event": "call", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 3, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "return", "func_name": "rest", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 4, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 1, "s": ["REF", 4]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 7, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "step_line", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}], "stdout": ""}, {"event": "call", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 1, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "step_line", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "first", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 2, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3"}], "stdout": ""}, {"event": "return", "func_name": "getitem_link", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 9, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": true, "is_parent": false, "is_zombie": false, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}, {"event": "return", "func_name": "<module>", "globals": {"first": ["REF", 1], "four": ["REF", 4], "getitem_link": ["REF", 3], "rest": ["REF", 2]}, "heap": {"1": ["FUNCTION", "first(s)", null], "2": ["FUNCTION", "rest(s)", null], "3": ["FUNCTION", "getitem_link(s, i)", null], "4": ["LIST", 1, ["REF", 5]], "5": ["LIST", 2, ["REF", 6]], "6": ["LIST", 3, ["REF", 7]], "7": ["LIST", 4, "empty"]}, "line": 12, "ordered_globals": ["first", "rest", "getitem_link", "four"], "stack_to_render": [{"encoded_locals": {"__return__": 2, "i": 0, "s": ["REF", 5]}, "frame_id": 1, "func_name": "getitem_link", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "i", "__return__"], "parent_frame_id_list": [], "unique_hash": "getitem_link_f1_z"}, {"encoded_locals": {"__return__": ["REF", 5], "s": ["REF", 4]}, "frame_id": 2, "func_name": "rest", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "rest_f2_z"}, {"encoded_locals": {"__return__": 2, "s": ["REF", 5]}, "frame_id": 3, "func_name": "first", "is_highlighted": false, "is_parent": false, "is_zombie": true, "ordered_varnames": ["s", "__return__"], "parent_frame_id_list": [], "unique_hash": "first_f3_z"}], "stdout": ""}]}</script>
+<p>这最后一张环境图展示了调用 <tt class="docutils literal">first</tt> 的局部帧，其中的名字 <tt class="docutils literal">s</tt> 绑定到同一个子列表。<tt class="docutils literal">first</tt> 函数选出值 2 并返回它，这个值也将由 <tt class="docutils literal">getitem_link</tt> 返回。</p>
+<p>这个例子展示了用链表计算的一种常见模式：迭代中的每一步都对原列表越来越短的后缀进行操作。为了求出链表的长度和元素，这种逐步处理确实需要一些计算时间。Python 的内置序列类型以不同的方式实现，计算序列长度或取出元素并没有这么大的开销。那种表示的细节超出了本书的范围。</p>
+<p><strong>递归操纵。</strong><tt class="docutils literal">len_link</tt> 和 <tt class="docutils literal">getitem_link</tt> 都是迭代的：它们逐层剥开嵌套的对子，直到抵达列表末尾（在 <tt class="docutils literal">len_link</tt> 中）或目标元素（在 <tt class="docutils literal">getitem_link</tt> 中）。我们也可以用递归实现长度和元素选择。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">len_link_recursive</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return the length of a linked list s."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="mi">0</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">len_link_recursive</span><span class="p">(</span><span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">getitem_link_recursive</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return the element at index i of linked list s."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">return</span> <span class="n">getitem_link_recursive</span><span class="p">(</span><span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">len_link_recursive</span><span class="p">(</span><span class="n">four</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">getitem_link_recursive</span><span class="p">(</span><span class="n">four</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+
+<p>这两个递归实现沿着对子链一路走下去，直到抵达列表末尾（在 <tt class="docutils literal">len_link_recursive</tt> 中）或目标元素（在 <tt class="docutils literal">getitem_link_recursive</tt> 中）。</p>
+<p>递归对于变换和组合链表同样有用。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">extend_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a list with the elements of s followed by those of t."""</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_link</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">t</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">link</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">extend_link</span><span class="p">(</span><span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">t</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">extend_link</span><span class="p">(</span><span class="n">four</span><span class="p">,</span> <span class="n">four</span><span class="p">)</span>
+<span class="go">[1, [2, [3, [4, [1, [2, [3, [4, 'empty']]]]]]]]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">apply_to_all_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Apply f to each element of s."""</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">link</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">)),</span> <span class="n">apply_to_all_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">)))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">apply_to_all_link</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">four</span><span class="p">)</span>
+<span class="go">[1, [4, [9, [16, 'empty']]]]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">keep_if_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a list with elements of s for which f(e) is true."""</span>
+<span class="gp">    </span>    <span class="k">assert</span> <span class="n">is_link</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">s</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">kept</span> <span class="o">=</span> <span class="n">keep_if_link</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="gp">    </span>        <span class="k">if</span> <span class="n">f</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">)):</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">link</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">kept</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>            <span class="k">return</span> <span class="n">kept</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">keep_if_link</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">four</span><span class="p">)</span>
+<span class="go">[2, [4, 'empty']]</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">join_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">separator</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a string of all elements in s separated by separator."""</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="s2">""</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="n">empty</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">+</span> <span class="n">separator</span> <span class="o">+</span> <span class="n">join_link</span><span class="p">(</span><span class="n">rest</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">separator</span><span class="p">)</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">join_link</span><span class="p">(</span><span class="n">four</span><span class="p">,</span> <span class="s2">", "</span><span class="p">)</span>
+<span class="go">'1, 2, 3, 4'</span>
+</pre></div>
+
+<p><strong>递归构造。</strong>在需要逐步构造序列时，链表尤其有用——这种情形在递归计算中经常出现。</p>
+<p>第 1 章的 <tt class="docutils literal">count_partitions</tt> 函数通过树递归过程统计了用不超过 <tt class="docutils literal">m</tt> 的部分划分整数 <tt class="docutils literal">n</tt> 的方法数。有了序列，我们还可以用类似的过程把这些划分逐一显式地枚举出来。</p>
+<p>我们采用与计数时相同的递归分析：用不超过 <tt class="docutils literal">m</tt> 的整数划分 <tt class="docutils literal">n</tt>，要么</p>
+<ol class="arabic simple">
+<li>用不超过 <tt class="docutils literal">m</tt> 的整数划分 <tt class="docutils literal"><span class="pre">n-m</span></tt>，要么</li>
+<li>用不超过 <tt class="docutils literal"><span class="pre">m-1</span></tt> 的整数划分 <tt class="docutils literal">n</tt>。</li>
+</ol>
+<p>对于基础情形，我们发现 0 有一个空划分，而划分负整数或使用小于 1 的部分都是不可能的。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="sd">"""Return a linked list of partitions of n using parts of up to m.</span>
+<span class="gp">    </span><span class="sd">    Each partition is represented as a linked list.</span>
+<span class="gp">    </span><span class="sd">    """</span>
+<span class="gp">    </span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">link</span><span class="p">(</span><span class="n">empty</span><span class="p">,</span> <span class="n">empty</span><span class="p">)</span> <span class="c1"># 一个包含空划分的列表</span>
+<span class="gp">    </span>    <span class="k">elif</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">empty</span>
+<span class="gp">    </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">    </span>        <span class="n">using_m</span> <span class="o">=</span> <span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">with_m</span> <span class="o">=</span> <span class="n">apply_to_all_link</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">link</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="n">using_m</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="n">without_m</span> <span class="o">=</span> <span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">    </span>        <span class="k">return</span> <span class="n">extend_link</span><span class="p">(</span><span class="n">with_m</span><span class="p">,</span> <span class="n">without_m</span><span class="p">)</span>
+</pre></div>
+
+<p>在递归情形中，我们构造两个划分子列表。第一个使用 <tt class="docutils literal">m</tt>，因此我们把 <tt class="docutils literal">m</tt> 添加到结果 <tt class="docutils literal">using_m</tt> 的每个元素前面，构成 <tt class="docutils literal">with_m</tt>。</p>
+<p><tt class="docutils literal">partitions</tt> 的结果是高度嵌套的：链表的链表，而每个链表又表示为嵌套的 <tt class="docutils literal">list</tt> 对子。以恰当的分隔符使用 <tt class="docutils literal">join_link</tt>，我们就能以人类可读的方式显示这些划分。</p>
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">print_partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="gp">    </span>    <span class="n">lists</span> <span class="o">=</span> <span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="n">strings</span> <span class="o">=</span> <span class="n">apply_to_all_link</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">join_link</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s2">" + "</span><span class="p">),</span> <span class="n">lists</span><span class="p">)</span>
+<span class="gp">    </span>    <span class="nb">print</span><span class="p">(</span><span class="n">join_link</span><span class="p">(</span><span class="n">strings</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">))</span>
+</pre></div>
+
+<div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">print_partitions</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">4 + 2</span>
+<span class="go">4 + 1 + 1</span>
+<span class="go">3 + 3</span>
+<span class="go">3 + 2 + 1</span>
+<span class="go">3 + 1 + 1 + 1</span>
+<span class="go">2 + 2 + 2</span>
+<span class="go">2 + 2 + 1 + 1</span>
+<span class="go">2 + 1 + 1 + 1 + 1</span>
+<span class="go">1 + 1 + 1 + 1 + 1 + 1</span>
+</pre></div>
+</div>
+</div>
+  <p><i>继续</i>：
+  	<a href="../pages/24-mutable-data.html">
+  		2.4 可变数据
+  	</a>
+
+</div>
+    </section>
+
+    <div class="wrap">
+      <footer id="contentinfo" class="body">
+        <p>《Composing Programs》 原作者 <a href="http://www.denero.org">John DeNero</a>，基于 Harold Abelson 与 Gerald Jay Sussman 的教材《<a href="http://mitpress.mit.edu/sicp/">计算机程序的构造和解释</a>（Structure and Interpretation of Computer Programs），以 <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">知识共享 署名-相同方式共享 3.0 未本地化版本许可协议</a> 发布。</p>
+        <p>本中文翻译版同样依据 CC BY-SA 3.0 协议共享，英文原文见 <a href="https://www.composingprograms.com/">composingprograms.com</a>。</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
